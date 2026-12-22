@@ -1,0 +1,47 @@
+import type { Metadata, Viewport } from 'next'
+import {
+  Grenze,
+  Noto_Sans_Buginese,
+  Noto_Sans_Javanese,
+  Plus_Jakarta_Sans,
+} from 'next/font/google'
+import { SiteFooter } from '@/components/SiteFooter'
+import { SiteHeader } from '@/components/SiteHeader'
+import '@/styles/base.css'
+import '@/styles/catalog.css'
+import '@/styles/reader.css'
+import '@/styles/forms.css'
+
+const display = Grenze({ subsets: ['latin', 'latin-ext'], weight: ['500', '600'], variable: '--font-display' })
+const body = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-body' })
+const javanese = Noto_Sans_Javanese({ subsets: ['javanese'], variable: '--font-javanese', preload: false })
+const buginese = Noto_Sans_Buginese({
+  subsets: ['buginese'],
+  weight: '400',
+  variable: '--font-buginese',
+  preload: false,
+})
+
+export const metadata: Metadata = {
+  title: { default: 'Opus, perpustakaan budaya daerah', template: '%s | Opus' },
+  description:
+    'Baca naskah, ungkapan, kriya, dan tradisi daerah dalam bahasa aslinya, lengkap dengan terjemahan, pelafalan, dan kuis.',
+}
+
+export const viewport: Viewport = { themeColor: '#232f72' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const fonts = [display, body, javanese, buginese].map((font) => font.variable).join(' ')
+  return (
+    <html lang="id" className={fonts}>
+      <body>
+        <a className="skip-link" href="#isi">
+          Langsung ke isi
+        </a>
+        <SiteHeader />
+        <main id="isi">{children}</main>
+        <SiteFooter />
+      </body>
+    </html>
+  )
+}
