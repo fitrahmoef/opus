@@ -1,0 +1,266 @@
+.archive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) clamp(2rem, 5vw, 3.5rem);
+  background: var(--nila);
+  color: var(--putih);
+}
+
+.archive-heading {
+  max-width: 46rem;
+}
+
+.archive-heading h1 {
+  margin-bottom: 1rem;
+}
+
+.archive-heading .verified {
+  margin-top: 1.25rem;
+}
+
+.archive-script {
+  flex: none;
+  color: var(--warna);
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  line-height: 1.5;
+}
+
+.motif-band {
+  height: 2.75rem;
+  background: var(--motif) center / auto 2.75rem var(--warna);
+}
+
+.archive-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  max-width: 80rem;
+  padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) 5rem;
+}
+
+.mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.mode-switch button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+}
+
+.mode-switch button:hover {
+  border-color: rgb(27 29 58 / 0.3);
+}
+
+.mode-switch button[aria-pressed='true'] {
+  border-color: var(--mengkudu);
+  font-weight: 700;
+}
+
+.listen {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.recording p {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+audio {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.listen-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.listen-controls p {
+  flex: 1 1 16rem;
+  font-size: 0.9375rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--mengkudu);
+}
+
+.lines {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.85rem 0.85rem 1.4rem;
+  border-radius: 5px;
+  background: var(--warna);
+  transition: translate 0.25s ease-out;
+}
+
+.line[data-active='true'] {
+  translate: 0.75rem 0;
+  box-shadow: inset 7px 0 0 var(--mengkudu);
+}
+
+.line-local {
+  font: 500 clamp(1.4rem, 2.6vw, 1.85rem) / 1.25 var(--display), var(--font-buginese);
+}
+
+.line-translation {
+  margin-top: 0.25rem;
+}
+
+.line-play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.line-play:hover {
+  background: var(--tinta);
+  color: var(--putih);
+}
+
+.prose {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  font-size: 1.125rem;
+}
+
+.prose p + p {
+  margin-top: 0.9rem;
+}
+
+.provenance {
+  padding: 1.4rem;
+  margin-bottom: 1.25rem;
+  border-radius: 5px;
+  background: var(--putih);
+}
+
+.provenance h2 {
+  margin-bottom: 1rem;
+}
+
+.provenance dl {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.provenance dt {
+  font-size: 0.875rem;
+}
+
+.provenance dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.provenance > p {
+  margin-top: 1rem;
+}
+
+.side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.angklung {
+  margin-top: 3rem;
+}
+
+.angklung-rack {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  padding: 0 0.75rem 1rem;
+  border-top: 10px solid var(--tinta);
+}
+
+.angklung-rack button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.4rem;
+  min-height: 13rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+}
+
+.angklung-rack svg {
+  max-width: 100%;
+  transform-origin: top center;
+}
+
+.angklung-rack .shaking {
+  animation: shake 0.09s linear 8 alternate;
+}
+
+@keyframes shake {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@media (min-width: 48rem) {
+  .prose[data-columns='true'] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 58rem) {
+  .archive-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .archive-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .angklung-rack {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+}

@@ -1,0 +1,105 @@
+import { mkdirSync } from 'node:fs'
+import path from 'node:path'
+import { createClient, type Client } from '@libsql/client'
+import { SEED_ARCHIVES } from '@/data/seed'
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS archives (
+    id TEXT PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    region TEXT NOT NULL,
+    language TEXT NOT NULL,
+    speech_lang TEXT NOT NULL,
+    script TEXT,
+    summary TEXT NOT NULL,
+    content_local TEXT NOT NULL,
+    content_id TEXT NOT NULL,
+    audio_url TEXT,
+    source_name TEXT NOT NULL,
+    source_url TEXT,
+    recorded_year INTEGER,
+    license_type TEXT NOT NULL,
+    verification_status TEXT NOT NULL DEFAULT 'pending'
+      CHECK (verification_status IN ('pending', 'verified', 'rejected')),
+    contributor_name TEXT,
+    curator_note TEXT,
+    quiz TEXT NOT NULL DEFAULT '[]',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS archives_by_status
+    ON archives (verification_status, created_at)`,
+  `CREATE TABLE IF NOT EXISTS recordings (
+    archive_id TEXT PRIMARY KEY REFERENCES archives (id) ON DELETE CASCADE,
+    mime TEXT NOT NULL,
+    data BLOB NOT NULL
+  )`,
+]
+
+function resolveDatabaseUrl(): string {
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL
+
+  // Sistem berkas Vercel hanya bisa ditulis di /tmp dan isinya sementara.
+  const directory = process.env.VERCEL ? '/tmp' : path.join(process.cwd(), 'data')
+  mkdirSync(directory, { recursive: true })
+  return `file:${path.join(directory, 'opus.db').replaceAll('\\', '/')}`
+}
+
+export async function prepareDatabase(client: Client): Promise<Client> {
+  await client.batch(SCHEMA, 'write')
+
+  // Selisih satu detik menjaga urutan koleksi awal tetap sama dengan berkas seed.
+  const baseTime = Date.UTC(2026, 11, 1)
+  await client.batch(
+    SEED_ARCHIVES.map((entry, index) => {
+      const createdAt = new Date(baseTime - index * 1000).toISOString()
+      return {
+        sql: `INSERT OR IGNORE INTO archives (
+          id, slug, title, category, region, language, speech_lang, script, summary,
+          content_local, content_id, source_name, source_url, recorded_year, license_type,
+          verification_status, quiz, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'verified', ?, ?, ?)`,
+        args: [
+          `seed-${entry.slug}`,
+          entry.slug,
+          entry.title,
+          entry.category,
+          entry.region,
+          entry.language,
+          entry.speechLang,
+          entry.script,
+          entry.summary,
+          entry.contentLocal,
+          entry.contentId,
+          entry.sourceName,
+          entry.sourceUrl,
+          entry.recordedYear,
+          entry.licenseType,
+          JSON.stringify(entry.quiz),
+          createdAt,
+          createdAt,
+        ],
+      }
+    }),
+    'write',
+  )
+  return client
+}
+
+let connection: Promise<Client> | null = null
+
+export function getDatabase(): Promise<Client> {
+  connection ??= prepareDatabase(
+    createClient({
+      url: resolveDatabaseUrl(),
+      authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
+    }),
+  ).catch((error: unknown) => {
+    // Permintaan berikutnya boleh mencoba lagi, tidak terjebak pada koneksi gagal.
+    connection = null
+    throw error
+  })
+  return connection
+}
