@@ -2,7 +2,7 @@
 
 Perpustakaan online untuk budaya dan literasi daerah. Dibuat untuk cabang Web Development, IT Competition 2026 (HIMATIF Politeknik Negeri Indramayu), subtema Budaya dan Pariwisata.
 
-- Live demo: belum tersedia
+- Live demo: https://opus-indol-pi.vercel.app
 - Repositori: https://github.com/fitrahmoef/opus
 
 ## Masalah yang dijawab
