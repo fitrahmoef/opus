@@ -1,0 +1,237 @@
+.stage {
+  position: relative;
+  height: calc(100dvh - 4.5rem);
+  min-height: 34rem;
+  overflow: hidden;
+  background: var(--nila-dalam);
+  color: var(--putih);
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.stage-canvas canvas {
+  display: block;
+  touch-action: none;
+}
+
+.stage-loading {
+  padding: 3rem var(--gutter);
+}
+
+.stage :focus-visible {
+  outline-color: var(--putih);
+}
+
+.button-light {
+  border-color: var(--putih);
+  background: var(--putih);
+  color: var(--tinta);
+}
+
+.button-light:hover {
+  border-color: var(--naskah);
+  background: var(--naskah);
+}
+
+.button-ghost {
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(24 33 90 / 0.92);
+}
+
+.button-ghost:hover {
+  border-color: var(--putih);
+}
+
+.catalog-intro .button {
+  margin-top: 1.1rem;
+}
+
+.stage-intro {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: min(38rem, 50vw);
+  padding: 2rem 3rem clamp(2rem, 9vh, 5rem) var(--gutter);
+  /* Warna langit menebal di balik teks supaya awan yang lewat tidak mengganggu bacaan. */
+  background: linear-gradient(to right, #2f3f96 70%, rgb(47 63 150 / 0));
+  pointer-events: none;
+}
+
+.stage-intro .actions {
+  pointer-events: auto;
+}
+
+.stage-intro h1 {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+}
+
+.stage-intro p {
+  margin: 0.9rem 0 1.5rem;
+  font-size: 1.125rem;
+}
+
+.stage-tools {
+  position: absolute;
+  top: 1rem;
+  right: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.stage-tools p {
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  background: var(--naskah);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.stage-panel {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 6rem;
+  display: grid;
+  gap: 0.9rem;
+  width: min(25rem, 36vw);
+  max-height: calc(100% - 8rem);
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-radius: 5px;
+  background: var(--naskah);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+}
+
+.stage-controls {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 6rem;
+  max-width: 24rem;
+  padding: 0.7rem 1rem;
+  border-radius: 4px;
+  background: rgb(24 33 90 / 0.92);
+}
+
+.stage-panel :focus-visible {
+  outline-color: var(--mengkudu);
+}
+
+.stage-panel h1 {
+  font-size: 2rem;
+}
+
+.stage-hint {
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--tali);
+  font-weight: 600;
+}
+
+.stage-steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stage-steps button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.stage-stops {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 0.4rem;
+  padding: 1rem var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stage-stops button {
+  flex: 1 0 auto;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid rgb(255 255 255 / 0.45);
+  border-radius: 4px;
+  background: rgb(24 33 90 / 0.92);
+  color: var(--putih);
+}
+
+.stage-stops button[data-collected='true'] {
+  border-color: var(--naskah);
+  background: var(--naskah);
+  color: var(--tinta);
+}
+
+.stage-stops button[aria-current] {
+  box-shadow: inset 0 -5px 0 var(--tali);
+  font-weight: 700;
+}
+
+.stage-fallback {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 50rem) {
+  .stage-intro {
+    inset: auto 0 0;
+    width: auto;
+    padding: 5rem var(--gutter) 2rem;
+    background: linear-gradient(to top, #2f3f96 72%, rgb(47 63 150 / 0));
+  }
+
+  .stage-panel {
+    inset-inline: 0.75rem;
+    bottom: 4.75rem;
+    gap: 0.6rem;
+    width: auto;
+    max-height: 48%;
+    padding: 1rem;
+  }
+
+  .stage-panel h1 {
+    font-size: 1.5rem;
+  }
+
+  .stage-summary {
+    display: none;
+  }
+
+  .stage-panel .button,
+  .stage-tools .button {
+    padding-inline: 0.8rem;
+    font-size: 0.9375rem;
+  }
+
+  .stage-tools {
+    inset-inline: 0.75rem;
+    top: 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .stage-tools p,
+  .stage-tools .button {
+    padding-inline: 0.6rem;
+    font-size: 0.875rem;
+  }
+}

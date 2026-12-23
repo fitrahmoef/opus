@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { Leaf } from '@/components/Leaf'
@@ -30,10 +31,15 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
     <div className="catalog">
       <div className="catalog-intro">
         <h1>Tarik satu bilah, baca satu warisan</h1>
-        <p>
-          Dulu pengetahuan ditoreh di daun lontar lalu diikat tali. Koleksi ini disusun dengan cara
-          yang sama: teks bahasa daerah, terjemahan, pelafalan, dan asal-usulnya.
-        </p>
+        <div>
+          <p>
+            Dulu pengetahuan ditoreh di daun lontar lalu diikat tali. Koleksi ini disusun dengan cara
+            yang sama: teks bahasa daerah, terjemahan, pelafalan, dan asal-usulnya.
+          </p>
+          <Link className="button button-light" href="/jelajah">
+            Jelajahi planet 3D
+          </Link>
+        </div>
       </div>
 
       <search className="filters">

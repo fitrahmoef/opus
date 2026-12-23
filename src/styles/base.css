@@ -276,3 +276,24 @@ h2:focus {
     transition: none !important;
   }
 }
+
+@media (max-width: 30rem) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    padding-inline: 1rem;
+  }
+
+  .wordmark {
+    font-size: 1.6rem;
+  }
+
+  .site-header nav {
+    gap: 0;
+  }
+
+  .site-header nav a {
+    padding-inline: 0.3rem;
+    font-size: 0.9375rem;
+  }
+}
