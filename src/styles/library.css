@@ -97,6 +97,27 @@
   max-width: 36rem;
 }
 
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--nila) 25%, transparent);
+}
+
+.account-tabs a {
+  padding: 0.75rem;
+  border-bottom: 3px solid transparent;
+  color: var(--nila);
+  text-align: center;
+  text-decoration: none;
+}
+
+.account-tabs a[aria-current] {
+  border-color: var(--tali);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
 .google-button {
   width: 100%;
   margin-bottom: 1.5rem;

@@ -78,15 +78,21 @@ export function detectAudioMime(bytes: Uint8Array): string | null {
   return AUDIO_SIGNATURES.find((signature) => signature.matches(bytes))?.mime ?? null
 }
 
-export const accountSchema = z.object({
-  username: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .regex(/^[a-z0-9_]{3,20}$/, 'Isi 3 sampai 20 huruf, angka, atau garis bawah, tanpa spasi.'),
-  password: z
-    .string()
-    .min(8, 'Kata sandi minimal 8 karakter.')
-    .max(128, 'Kata sandi maksimal 128 karakter.'),
-  intent: z.enum(['masuk', 'daftar']),
-})
+export const accountSchema = z
+  .object({
+    username: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .regex(/^[a-z0-9_]{3,20}$/, 'Isi 3 sampai 20 huruf, angka, atau garis bawah, tanpa spasi.'),
+    password: z
+      .string()
+      .min(8, 'Kata sandi minimal 8 karakter.')
+      .max(128, 'Kata sandi maksimal 128 karakter.'),
+    repeat: z.string().optional(),
+    intent: z.enum(['masuk', 'daftar']),
+  })
+  .refine(({ intent, password, repeat }) => intent === 'masuk' || password === repeat, {
+    path: ['repeat'],
+    message: 'Kata sandinya belum sama.',
+  })

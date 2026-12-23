@@ -31,6 +31,12 @@ export function getGoogleConfig(): GoogleConfig | null {
   return clientId && clientSecret ? { clientId, clientSecret } : null
 }
 
+/** Setiap deployment Vercel punya alamat sendiri, sedangkan Google hanya mengenal domain utama. */
+export function getSignInOrigin(origin: string): string {
+  const { VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL: domain } = process.env
+  return VERCEL_ENV === 'production' && domain ? `https://${domain}` : origin
+}
+
 export function createAttempt(): GoogleAttempt {
   const random = () => randomBytes(32).toString('base64url')
   return { state: random(), nonce: random(), verifier: random() }

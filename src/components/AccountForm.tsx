@@ -4,12 +4,24 @@ import { useActionState } from 'react'
 import { enterAccount } from '@/app/akun/actions'
 import { Field } from '@/components/Field'
 
-export function AccountForm({ returnPath }: { returnPath: string }) {
+interface AccountFormProps {
+  intent: 'masuk' | 'daftar'
+  returnPath: string
+}
+
+export function AccountForm({ intent, returnPath }: AccountFormProps) {
+  const isNew = intent === 'daftar'
   const [state, action, isPending] = useActionState(enterAccount, { username: '', errors: {}, message: null })
   return (
     <form action={action} className="form">
       <input type="hidden" name="kembali" value={returnPath} />
-      <Field name="username" label="Nama pengguna" error={state.errors.username}>
+      <input type="hidden" name="intent" value={intent} />
+      <Field
+        name="username"
+        label={isNew ? 'Pilih nama pengguna' : 'Nama pengguna'}
+        hint={isNew ? '3 sampai 20 huruf, angka, atau garis bawah' : undefined}
+        error={state.errors.username}
+      >
         {(field) => (
           <input
             {...field}
@@ -21,20 +33,29 @@ export function AccountForm({ returnPath }: { returnPath: string }) {
           />
         )}
       </Field>
-      <Field name="password" label="Kata sandi" hint="Minimal 8 karakter" error={state.errors.password}>
-        {(field) => <input {...field} type="password" autoComplete="current-password" required />}
+      <Field
+        name="password"
+        label={isNew ? 'Buat kata sandi' : 'Kata sandi'}
+        hint={isNew ? 'Minimal 8 karakter' : undefined}
+        error={state.errors.password}
+      >
+        {(field) => (
+          <input {...field} type="password" autoComplete={isNew ? 'new-password' : 'current-password'} required />
+        )}
       </Field>
+      {isNew && (
+        <Field name="repeat" label="Ulangi kata sandi" error={state.errors.repeat}>
+          {(field) => <input {...field} type="password" autoComplete="new-password" required />}
+        </Field>
+      )}
       {state.message && (
         <p className="form-message" role="alert">
           {state.message}
         </p>
       )}
       <div className="actions">
-        <button className="button" name="intent" value="masuk" disabled={isPending}>
-          Masuk
-        </button>
-        <button className="button button-outline" name="intent" value="daftar" disabled={isPending}>
-          Buat akun baru
+        <button className="button" disabled={isPending}>
+          {isNew ? 'Buat akun' : 'Masuk'}
         </button>
       </div>
     </form>
