@@ -26,9 +26,11 @@ Setiap arsip adalah satu bilah dalam bundel. Bilah bisa dicari, disaring menurut
 
 ### Ruang perpustakaan
 
-Enam rak berjejer di satu lorong, satu rak untuk tiap kawasan. Isinya 38 buku, satu dari setiap provinsi: cerita rakyat, sejarah, dan tradisi. Ketuk rak untuk mendekat, lalu ketuk sampul untuk mengambil bukunya.
+Enam rak berjejer di satu lorong, satu rak untuk tiap kawasan. Isinya 38 buku, satu dari setiap provinsi: cerita rakyat, sejarah, dan tradisi. Pengunjung berjalan di lorong bersama harimau Opus, dengan papan ketik di laptop atau joystick di ponsel. Di depan rak, ketuk sampul untuk mengambil bukunya.
 
 <img src="docs/gambar/perpustakaan.jpg" alt="Lorong perpustakaan 3D dengan enam rak dan jendela gunungan di ujungnya" width="100%">
+
+<img src="docs/gambar/jalan.jpg" alt="Pengunjung bercaping berjalan di lorong ditemani harimau" width="100%">
 
 <table>
   <tr>
@@ -178,18 +180,20 @@ Opus hanya meminta nama. Alamat surel tidak diminta dan tidak disimpan.
 5. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
 6. Kembali ke katalog. Arsip baru sudah tampil.
 
-### Kontrol di planet
+### Kontrol di perpustakaan dan planet
 
 | Cara | Hasil |
 | --- | --- |
-| Ketuk tanah atau laut | Berjalan ke titik itu, naik perahu bila menyeberang |
-| Tombol panah atau WASD | Berjalan langsung |
+| Tombol panah atau WASD | Berjalan, untuk laptop dan PC |
+| Joystick di layar | Berjalan, untuk ponsel dan tablet. Dorong sedikit untuk langkah pelan |
+| Ketuk lantai, tanah, atau laut | Berjalan ke titik itu, naik perahu bila menyeberang |
 | Geser | Memutar pandangan |
 | Ketuk pameran | Menjalankan pamerannya |
-| Tombol nama pulau | Pergi ke pulau itu |
+| Tombol nama rak atau pulau | Pergi ke sana |
+| E di depan rak | Melihat buku di rak itu |
 | Ketuk harimau | Membuatnya melompat |
 
-Bila perangkat meminta gerakan minimal, perpindahan antar pulau terjadi seketika. Tanpa WebGL, halaman menampilkan daftar arsipnya.
+Bila perangkat meminta gerakan minimal, perpindahan antar rak dan pulau terjadi seketika. Tanpa WebGL, halaman menampilkan daftar arsipnya.
 
 ### Pemeriksaan kode
 
