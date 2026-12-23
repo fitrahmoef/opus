@@ -262,6 +262,10 @@ h2:focus {
   margin-bottom: 1rem;
 }
 
+.privacy-page h2 {
+  margin: 2rem 0 0.5rem;
+}
+
 .lead {
   margin-bottom: 2rem;
   font-size: 1.125rem;
