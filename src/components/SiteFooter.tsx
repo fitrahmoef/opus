@@ -1,6 +1,11 @@
+'use client'
+
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 export function SiteFooter() {
+  // Planet 3D memenuhi layar, jadi tidak ada tempat untuk kaki halaman.
+  if (usePathname() === '/jelajah') return null
   return (
     <footer className="site-footer">
       <p>

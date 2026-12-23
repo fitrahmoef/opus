@@ -14,6 +14,7 @@ Ungkapan, naskah, dan tradisi daerah tersebar di banyak tempat. Sering kali yang
 | Halaman | Isi |
 | --- | --- |
 | `/` | Katalog berbentuk bundel lontar. Bisa dicari, disaring menurut kategori, daerah, dan simpanan. Filter tersimpan di URL sehingga bisa dibagikan. |
+| `/jelajah` | Planet 3D dengan tujuh pulau. Berjalan dan berlayar ke pameran, sentuh, lalu kumpulkan bilahnya. |
 | `/arsip/[slug]` | Teks daerah, terjemahan, atau keduanya berdampingan. Pelafalan per baris, asal-usul sumber, dan angklung yang bisa dimainkan. |
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan. |
 | `/kontribusi` | Formulir kiriman warga, termasuk merekam suara langsung dari peramban. Pengirim mendapat halaman status. |
@@ -24,6 +25,7 @@ Hanya entri berstatus `verified` yang tampil di katalog. Rekaman pada entri yang
 ## Teknologi
 
 - Next.js (App Router) dan React dengan TypeScript
+- Three.js untuk planet di `/jelajah`. Semua modelnya disusun lewat kode, tanpa aset unduhan
 - libSQL: berkas SQLite saat lokal, Turso saat di hosting
 - Zod untuk validasi, Vitest untuk pengujian
 - Web Speech API, Web Audio API, dan MediaRecorder dari peramban
@@ -54,9 +56,10 @@ Untuk membuka panel kurator, isi dua nilai ini di `.env.local`:
 ## Alur demo
 
 1. Buka katalog, cari "bambu", lalu baca arsip Angklung dan mainkan nadanya.
-2. Kirim arsip baru di `/kontribusi`, sertakan rekaman suara.
-3. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
-4. Kembali ke katalog. Arsip baru sudah tampil.
+2. Buka `/jelajah`, berlayar ke beberapa pulau, dan coba pamerannya. Bisa juga lewat tur otomatis.
+3. Kirim arsip baru di `/kontribusi`, sertakan rekaman suara.
+4. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
+5. Kembali ke katalog. Arsip baru sudah tampil.
 
 ## Pemeriksaan kode
 
@@ -83,10 +86,23 @@ Tanpa `DATABASE_URL`, situs tetap berjalan di Vercel tetapi kontribusi disimpan 
 src/app          halaman, server action, dan rute rekaman
 src/components   komponen antarmuka
 src/data         koleksi awal
+src/immersive    planet 3D: medan, pulau, pameran, kamera, dan suara
 src/lib          basis data, validasi, sesi, dan logika katalog
 src/styles       gaya per bagian
 tests            pengujian
 ```
+
+## Kontrol di planet
+
+| Cara | Hasil |
+| --- | --- |
+| Ketuk tanah atau laut | Berjalan ke titik itu, naik perahu bila menyeberang |
+| Tombol panah atau WASD | Berjalan langsung |
+| Geser | Memutar pandangan |
+| Ketuk pameran | Menjalankan pamerannya |
+| Tombol nama pulau | Pergi ke pulau itu |
+
+Bila perangkat meminta gerakan minimal, perpindahan antar pulau terjadi seketika. Tanpa WebGL, halaman menampilkan daftar arsipnya.
 
 ## Catatan pelafalan
 
