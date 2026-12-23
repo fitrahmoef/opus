@@ -57,13 +57,16 @@ const SCHEMA = [
   )`,
 ]
 
-function resolveDatabaseUrl(): string {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL
+/** Nama TURSO_ diisi otomatis oleh integrasi Turso di Vercel. */
+export function resolveDatabase(): { url: string; authToken?: string } {
+  const { DATABASE_URL, DATABASE_AUTH_TOKEN, TURSO_DATABASE_URL, TURSO_AUTH_TOKEN } = process.env
+  if (DATABASE_URL) return { url: DATABASE_URL, authToken: DATABASE_AUTH_TOKEN || undefined }
+  if (TURSO_DATABASE_URL) return { url: TURSO_DATABASE_URL, authToken: TURSO_AUTH_TOKEN || undefined }
 
   // Sistem berkas Vercel hanya bisa ditulis di /tmp dan isinya sementara.
   const directory = process.env.VERCEL ? '/tmp' : path.join(process.cwd(), 'data')
   mkdirSync(directory, { recursive: true })
-  return `file:${path.join(directory, 'opus.db').replaceAll('\\', '/')}`
+  return { url: `file:${path.join(directory, 'opus.db').replaceAll('\\', '/')}` }
 }
 
 export async function prepareDatabase(client: Client): Promise<Client> {
@@ -110,12 +113,7 @@ export async function prepareDatabase(client: Client): Promise<Client> {
 let connection: Promise<Client> | null = null
 
 export function getDatabase(): Promise<Client> {
-  connection ??= prepareDatabase(
-    createClient({
-      url: resolveDatabaseUrl(),
-      authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
-    }),
-  ).catch((error: unknown) => {
+  connection ??= prepareDatabase(createClient(resolveDatabase())).catch((error: unknown) => {
     // Permintaan berikutnya boleh mencoba lagi, tidak terjebak pada koneksi gagal.
     connection = null
     throw error

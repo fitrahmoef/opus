@@ -208,12 +208,12 @@ npm run build
 
 ## Memasang di Vercel
 
-1. Buat basis data di Turso, lalu salin URL dan tokennya.
-2. Impor repositori ini di Vercel.
-3. Isi variabel lingkungan di atas.
+1. Impor repositori ini di Vercel.
+2. Pasang [Turso Cloud](https://vercel.com/marketplace/tursocloud) dari Vercel Marketplace dan hubungkan ke proyeknya. `TURSO_DATABASE_URL` dan `TURSO_AUTH_TOKEN` terisi otomatis. Basis data Turso yang dibuat sendiri bisa dipakai lewat `DATABASE_URL` dan `DATABASE_AUTH_TOKEN`.
+3. Isi variabel lingkungan lain di atas.
 4. Setelah tersambung, setiap push ke `main` otomatis ter-deploy.
 
-Tanpa `DATABASE_URL`, situs tetap berjalan di Vercel tetapi akun, pinjaman, dan kontribusi disimpan di penyimpanan sementara dan bisa hilang sewaktu-waktu.
+Tanpa Turso, situs tetap berjalan di Vercel tetapi akun, pinjaman, dan kontribusi disimpan di penyimpanan sementara dan bisa hilang sewaktu-waktu.
 
 ## Catatan pelafalan
 

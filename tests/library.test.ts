@@ -1,9 +1,9 @@
 import { createClient, type Client } from '@libsql/client'
 import { PDFDocument } from 'pdf-lib'
-import { beforeEach, describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { BOOKS, SHELVES } from '@/data/books'
 import { createBookPdf } from '@/lib/bookPdf'
-import { prepareDatabase } from '@/lib/db'
+import { prepareDatabase, resolveDatabase } from '@/lib/db'
 import { readIdToken } from '@/lib/google'
 import { borrowBook, listLoans, LOAN_DAYS, MAX_LOANS, returnBook } from '@/lib/loans'
 import { findOrCreateGoogleReader, registerReader, signInReader } from '@/lib/readers'
@@ -133,6 +133,27 @@ describe('peminjaman', () => {
     expect(await listLoans(db, a, later)).toEqual([])
     await borrowBook(db, b, BOOKS[1].slug, later)
     expect((await db.execute('SELECT reader_id FROM loans')).rows).toHaveLength(1)
+  })
+})
+
+describe('pilihan basis data', () => {
+  beforeEach(() => {
+    for (const name of ['DATABASE_URL', 'DATABASE_AUTH_TOKEN', 'TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN']) vi.stubEnv(name, '')
+  })
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  test('memakai variabel dari integrasi Turso', () => {
+    vi.stubEnv('TURSO_DATABASE_URL', 'libsql://opus.test')
+    vi.stubEnv('TURSO_AUTH_TOKEN', 'token-uji')
+    expect(resolveDatabase()).toEqual({ url: 'libsql://opus.test', authToken: 'token-uji' })
+  })
+
+  test('DATABASE_URL yang diisi sendiri lebih diutamakan', () => {
+    vi.stubEnv('TURSO_DATABASE_URL', 'libsql://opus.test')
+    vi.stubEnv('DATABASE_URL', 'file:lain.db')
+    expect(resolveDatabase()).toEqual({ url: 'file:lain.db', authToken: undefined })
   })
 })
 
