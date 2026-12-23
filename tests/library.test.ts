@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { BOOKS, SHELVES } from '@/data/books'
 import { createBookPdf } from '@/lib/bookPdf'
 import { prepareDatabase, resolveDatabase } from '@/lib/db'
+import { countDaysLeft, suggestBooks } from '@/lib/desk'
 import { getSignInOrigin, readIdToken } from '@/lib/google'
 import { borrowBook, listLoans, LOAN_DAYS, MAX_LOANS, returnBook } from '@/lib/loans'
 import { findOrCreateGoogleReader, registerReader, signInReader } from '@/lib/readers'
@@ -98,6 +99,22 @@ test('masuk Google di Vercel selalu lewat domain utama', () => {
   vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'opus.example')
   expect(getSignInOrigin('https://opus-abc.example')).toBe('https://opus.example')
   vi.unstubAllEnvs()
+})
+
+test('sisa hari dibulatkan ke atas dan tidak pernah minus', () => {
+  const day = 24 * 60 * 60 * 1000
+  expect(countDaysLeft(7 * day, 0)).toBe(7)
+  expect(countDaysLeft(day + 1, 0)).toBe(2)
+  expect(countDaysLeft(0, day)).toBe(0)
+})
+
+test('saran bacaan mendahulukan rak yang belum dipinjam', () => {
+  const loaned = SHELVES.slice(0, 2).map(({ books }) => books[0].slug)
+  const loanedShelves = SHELVES.slice(0, 2).flatMap(({ books }) => books.map(({ slug }) => slug))
+  const slugs = suggestBooks(loaned, 4, 0).map(({ slug }) => slug)
+  expect(new Set(slugs).size).toBe(4)
+  expect(slugs.some((slug) => loanedShelves.includes(slug))).toBe(false)
+  expect(suggestBooks(loaned, 6, 0).some(({ slug }) => loaned.includes(slug))).toBe(false)
 })
 
 describe('token Google', () => {

@@ -93,7 +93,7 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | `/` | Katalog arsip dengan pencarian, filter, dan simpanan |
 | `/perpustakaan` | Ruang 3D dengan enam rak, ditambah daftar bukunya |
 | `/buku/[slug]` | Isi buku, peminjaman, dan unduhan PDF |
-| `/akun` | Masuk, daftar, dan buku yang sedang dipinjam |
+| `/akun` | Masuk dan daftar. Setelah masuk: meja baca berisi pinjaman, sisa hari, saran bacaan, dan arsip tersimpan |
 | `/jelajah` | Planet 3D dengan tujuh pulau dan pameran interaktif |
 | `/arsip/[slug]` | Teks daerah, terjemahan, pelafalan, dan asal-usul sumber |
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |

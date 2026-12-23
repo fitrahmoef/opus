@@ -1,17 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { leaveAccount } from '@/app/akun/actions'
-import { giveBack } from '@/app/buku/actions'
 import { AccountForm } from '@/components/AccountForm'
-import { findBook } from '@/data/books'
-import { GENRE_CLASS } from '@/lib/category'
-import { getDatabase } from '@/lib/db'
+import { ReadingDesk } from '@/components/ReadingDesk'
 import { getGoogleConfig } from '@/lib/google'
-import { listLoans, LOAN_DAYS, MAX_LOANS } from '@/lib/loans'
+import { LOAN_DAYS, MAX_LOANS } from '@/lib/loans'
 import { getReader } from '@/lib/readerSession'
-import type { Reader } from '@/lib/readers'
 import { toReturnPath } from '@/lib/returnPath'
-import { formatDate } from '@/lib/text'
 
 export const dynamic = 'force-dynamic'
 interface PageProps {
@@ -25,7 +19,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
 export default async function AccountPage({ searchParams }: PageProps) {
   const reader = await getReader()
-  if (reader) return <LoanShelf reader={reader} />
+  if (reader) return <ReadingDesk reader={reader} />
 
   const { kembali, gagal, mode } = await searchParams
   const returnPath = toReturnPath(kembali)
@@ -58,49 +52,6 @@ export default async function AccountPage({ searchParams }: PageProps) {
         </a>
       )}
       <AccountForm key={isNew ? 'daftar' : 'masuk'} intent={isNew ? 'daftar' : 'masuk'} returnPath={returnPath} />
-    </div>
-  )
-}
-
-async function LoanShelf({ reader }: { reader: Reader }) {
-  const loans = await listLoans(await getDatabase(), reader.id)
-  const books = loans.flatMap(({ slug, dueAt }) => {
-    const book = findBook(slug)
-    return book ? [{ book, dueAt }] : []
-  })
-
-  return (
-    <div className="narrow-page">
-      <div className="curator-heading">
-        <h1>Pinjaman {reader.name}</h1>
-        <form action={leaveAccount}>
-          <button className="button button-outline">Keluar</button>
-        </form>
-      </div>
-      <p className="lead">
-        {books.length} dari {MAX_LOANS} buku. Buku kembali sendiri ke rak setelah tenggat.
-      </p>
-      <ul className="loan-list">
-        {books.map(({ book, dueAt }) => (
-          <li key={book.slug} className={GENRE_CLASS[book.genre]}>
-            <div>
-              <h2>
-                <Link href={`/buku/${book.slug}`}>{book.title}</Link>
-              </h2>
-              <p>
-                {book.province}, sampai {formatDate(dueAt)}
-              </p>
-            </div>
-            <form action={giveBack}>
-              <input type="hidden" name="slug" value={book.slug} />
-              <button className="button button-outline">Kembalikan</button>
-            </form>
-          </li>
-        ))}
-      </ul>
-      <Link className="button" href="/perpustakaan">
-        Pilih buku di rak
-      </Link>
     </div>
   )
 }
