@@ -36,6 +36,25 @@ const SCHEMA = [
     mime TEXT NOT NULL,
     data BLOB NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS readers (
+    id TEXT PRIMARY KEY,
+    username TEXT UNIQUE,
+    google_id TEXT UNIQUE,
+    display_name TEXT NOT NULL,
+    password_hash TEXT,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS login_failures (
+    username TEXT PRIMARY KEY,
+    failures INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS loans (
+    reader_id TEXT NOT NULL REFERENCES readers (id) ON DELETE CASCADE,
+    book_slug TEXT NOT NULL,
+    due_at INTEGER NOT NULL,
+    PRIMARY KEY (reader_id, book_slug)
+  )`,
 ]
 
 function resolveDatabaseUrl(): string {

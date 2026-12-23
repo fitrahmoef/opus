@@ -12,6 +12,7 @@ import '@/styles/catalog.css'
 import '@/styles/reader.css'
 import '@/styles/forms.css'
 import '@/styles/stage.css'
+import '@/styles/library.css'
 
 const display = Grenze({ subsets: ['latin', 'latin-ext'], weight: ['500', '600'], variable: '--font-display' })
 const body = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-body' })

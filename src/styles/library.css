@@ -1,0 +1,118 @@
+.library-stage .stage-canvas canvas {
+  touch-action: pan-y;
+}
+
+.library-stage .stage-panel h2 {
+  font-size: 2rem;
+}
+
+.library-note {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 50rem) {
+  .library-stage .stage-controls {
+    right: var(--gutter);
+  }
+
+  .library-stage .stage-panel {
+    max-height: 56%;
+  }
+
+  .library-stage .stage-panel h2 {
+    font-size: 1.5rem;
+  }
+
+  .library-stage .stage-panel .button {
+    padding-inline: 0.9rem;
+  }
+}
+
+.book-index {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 80rem;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter) 5rem;
+}
+
+.book-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.book-index li {
+  position: relative;
+  padding: 0.9rem 1rem 0.9rem 1.4rem;
+  border-left: 8px solid var(--tinta);
+  border-radius: 4px;
+  background: var(--warna);
+}
+
+.book-index li:hover {
+  border-color: var(--mengkudu);
+}
+
+.book-index a {
+  display: block;
+  font: 600 1.3rem/1.15 var(--display);
+  text-decoration: none;
+}
+
+.book-index a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.book-index span {
+  font-size: 0.9375rem;
+}
+
+.book-pages {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.book-pages section p {
+  margin-top: 1rem;
+}
+
+.book-gate {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 5px;
+  background: var(--warna);
+}
+
+.account-page {
+  max-width: 36rem;
+}
+
+.google-button {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.loan-list {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.loan-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 5px;
+  background: var(--warna);
+}

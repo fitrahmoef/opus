@@ -11,6 +11,8 @@ export function SiteFooter() {
       <p>
         Tahu cerita, ungkapan, atau tradisi yang belum ada di sini?{' '}
         <Link href="/kontribusi">Kirim ke koleksi</Link>
+        {' · '}
+        <Link href="/kurator">Panel kurator</Link>
       </p>
       <p>Opus, perpustakaan budaya daerah. IT Competition 2026.</p>
     </footer>

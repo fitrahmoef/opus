@@ -130,3 +130,15 @@ export function createGlow(color: string, size: number): THREE.Sprite {
   glow.raycast = () => {}
   return glow
 }
+
+export function disposeScene(scene: THREE.Scene) {
+  scene.traverse((object) => {
+    if (!(object instanceof THREE.Mesh || object instanceof THREE.Sprite)) return
+    object.geometry.dispose()
+    const materials: THREE.Material[] = [object.material].flat()
+    for (const material of materials) {
+      if ('map' in material && material.map instanceof THREE.Texture) material.map.dispose()
+      material.dispose()
+    }
+  })
+}

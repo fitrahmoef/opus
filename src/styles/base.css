@@ -179,6 +179,10 @@ h2:focus {
   border-color: var(--tali);
 }
 
+.nav-short {
+  display: none;
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -282,6 +286,16 @@ h2:focus {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 40rem) {
+  .nav-long {
+    display: none;
+  }
+
+  .nav-short {
+    display: inline;
   }
 }
 

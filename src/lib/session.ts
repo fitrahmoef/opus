@@ -5,13 +5,17 @@ const COOKIE_NAME = 'opus_kurator'
 const SESSION_HOURS = 8
 const MIN_SECRET_LENGTH = 32
 
-export function isCuratorConfigured(): boolean {
-  return Boolean(
-    process.env.CURATOR_PASSCODE && (process.env.SESSION_SECRET?.length ?? 0) >= MIN_SECRET_LENGTH,
-  )
+/** Kunci penanda tangan cookie, atau null bila belum diisi dengan benar. */
+export function getSessionSecret(): string | null {
+  const secret = process.env.SESSION_SECRET ?? ''
+  return secret.length >= MIN_SECRET_LENGTH ? secret : null
 }
 
-function safeEqual(left: string, right: string): boolean {
+export function isCuratorConfigured(): boolean {
+  return Boolean(process.env.CURATOR_PASSCODE && getSessionSecret())
+}
+
+export function safeEqual(left: string, right: string): boolean {
   const digest = (value: string) => createHash('sha256').update(value).digest()
   return timingSafeEqual(digest(left), digest(right))
 }

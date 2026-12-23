@@ -6,9 +6,10 @@ import { TigerLogo } from '@/components/TigerLogo'
 
 const NAV_ITEMS = [
   { href: '/', label: 'Koleksi' },
+  { href: '/perpustakaan', label: 'Perpustakaan', shortLabel: 'Buku' },
   { href: '/jelajah', label: 'Jelajah' },
   { href: '/kontribusi', label: 'Kontribusi' },
-  { href: '/kurator', label: 'Kurator' },
+  { href: '/akun', label: 'Akun' },
 ]
 
 export function SiteHeader() {
@@ -20,11 +21,19 @@ export function SiteHeader() {
         <span className="wordmark-name">Opus</span>
       </Link>
       <nav aria-label="Utama">
-        {NAV_ITEMS.map(({ href, label }) => {
-          const isCurrent = href === '/' ? pathname === '/' : pathname.startsWith(href)
+        {NAV_ITEMS.map(({ href, label, shortLabel }) => {
+          const isCurrent =
+            href === '/' ? pathname === '/' : pathname.startsWith(href) || (shortLabel && pathname.startsWith('/buku'))
           return (
             <Link key={href} href={href} aria-current={isCurrent ? 'page' : undefined}>
-              {label}
+              {shortLabel ? (
+                <>
+                  <span className="nav-long">{label}</span>
+                  <span className="nav-short">{shortLabel}</span>
+                </>
+              ) : (
+                label
+              )}
             </Link>
           )
         })}
