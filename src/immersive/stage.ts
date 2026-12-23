@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { createSteering } from '@/immersive/steering'
 import { approach } from '@/immersive/toolkit'
+import { createCompanion } from '@/immersive/world/companion'
 import { createPlayer } from '@/immersive/world/figure'
 import { createInkRenderer } from '@/immersive/world/ink'
 import { createIslands } from '@/immersive/world/islands'
@@ -68,6 +69,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   const directions = islands.map((island) => island.direction)
   const planet = createPlanet(directions)
   const player = createPlayer()
+  const companion = createCompanion(directions, obstacles)
   const walker = createWalker(islands[0].standing, directions, obstacles)
   walker.face(islands[0].direction)
 
@@ -77,7 +79,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   sun.shadow.bias = -0.001
   sun.shadow.normalBias = 0.05
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 45 })
-  scene.add(planet.group, islandGroup, player.group, sun, sun.target, new THREE.AmbientLight('#cdd6ff', 1.35))
+  scene.add(planet.group, islandGroup, player.group, companion.group, sun, sun.target, new THREE.AmbientLight('#cdd6ff', 1.35))
 
   let mode: CameraMode = 'orbit'
   let near: number | null = null
@@ -226,6 +228,10 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
     player.group.visible = mode !== 'focus' || blend < 0.4
     player.group.position.copy(walker.position).multiplyScalar(height)
     player.group.quaternion.slerp(upright, 1 - Math.exp(-14 * delta))
+
+    companion.group.visible = player.group.visible
+    const { position, facing } = walker
+    companion.update({ player: player.group, position, facing, eye: camera.position, isSailing }, time, delta)
   }
 
   function updateSun() {
@@ -240,13 +246,22 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   const planetSphere = new THREE.Sphere(new THREE.Vector3(), PLANET_RADIUS)
   const exhibitGroups = islands.map(({ exhibit }) => exhibit.group)
 
-  function pickExhibit(event: PointerEvent): { index: number; object: THREE.Object3D } | null {
+  function aimAt(event: PointerEvent) {
     const bounds = canvas.getBoundingClientRect()
     const pointer = new THREE.Vector2(
       ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
       1 - ((event.clientY - bounds.top) / bounds.height) * 2,
     )
     raycaster.setFromCamera(pointer, camera)
+  }
+
+  function isTigerHit(event: PointerEvent): boolean {
+    aimAt(event)
+    return companion.group.visible && raycaster.intersectObject(companion.group, true).length > 0
+  }
+
+  function pickExhibit(event: PointerEvent): { index: number; object: THREE.Object3D } | null {
+    aimAt(event)
     const hit = raycaster.intersectObjects(exhibitGroups, true)[0]
     if (!hit) return null
     const ground = raycaster.ray.intersectSphere(planetSphere, new THREE.Vector3())
@@ -282,7 +297,9 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
 
   function handlePointerMove(event: PointerEvent) {
     if (!drag) {
-      if (event.pointerType === 'mouse' && mode !== 'orbit') canvas.style.cursor = pickExhibit(event) ? 'pointer' : 'default'
+      if (event.pointerType === 'mouse' && mode !== 'orbit') {
+        canvas.style.cursor = isTigerHit(event) || pickExhibit(event) ? 'pointer' : 'default'
+      }
       return
     }
     if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > DRAG_TOLERANCE_PX) drag.hasMoved = true
@@ -299,6 +316,10 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
     endDrag()
     if (!wasClick || mode === 'orbit') return
 
+    if (isTigerHit(event)) {
+      companion.hop()
+      return
+    }
     const picked = pickExhibit(event)
     options.onTakeover()
     if (picked && picked.index === near) {
