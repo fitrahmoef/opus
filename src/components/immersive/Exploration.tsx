@@ -146,7 +146,7 @@ export function Exploration({ texts }: { texts: StationTexts }) {
           <h1>Satu planet, tujuh pulau</h1>
           <p>
             Bilah lontar tersebar di setiap pulau. Berjalan dan berlayarlah, lalu sentuh pamerannya
-            untuk mengumpulkan semuanya.
+            untuk mengumpulkan semuanya. Harimau Opus ikut menemani.
           </p>
           <div className="actions">
             <button type="button" className="button button-light" onClick={() => enter(false)}>

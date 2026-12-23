@@ -102,8 +102,13 @@ tests            pengujian
 | Geser | Memutar pandangan |
 | Ketuk pameran | Menjalankan pamerannya |
 | Tombol nama pulau | Pergi ke pulau itu |
+| Ketuk harimau | Membuatnya melompat |
 
 Bila perangkat meminta gerakan minimal, perpindahan antar pulau terjadi seketika. Tanpa WebGL, halaman menampilkan daftar arsipnya.
+
+## Logo dan maskot
+
+Kepala harimau Opus disusun dari ragam hias: loreng dahi berbentuk tumpal, mata dari kelopak kawung, surai dari bilah lontar, dan hidung semerah tali pengikat naskah. Bentuknya disimpan di `src/lib/tigerMark.ts`, dan dipakai bersama oleh logo situs serta wajah maskot 3D. Berkas siap pakai ada di `public/logo`.
 
 ## Catatan pelafalan
 
@@ -111,4 +116,4 @@ Bila belum ada rekaman kontributor, teks dibacakan suara sintetis dari perangkat
 
 ## Sumber dan lisensi pihak ketiga
 
-Sumber setiap arsip tercantum di halamannya. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, dan Noto Sans Buginese memakai SIL Open Font License. Motif dan ilustrasi digambar untuk proyek ini.
+Sumber setiap arsip tercantum di halamannya. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, dan Noto Sans Buginese memakai SIL Open Font License. Logo, motif, dan ilustrasi digambar untuk proyek ini.

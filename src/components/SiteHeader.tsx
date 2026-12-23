@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { TigerLogo } from '@/components/TigerLogo'
 
 const NAV_ITEMS = [
   { href: '/', label: 'Koleksi' },
@@ -15,7 +16,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link href="/" className="wordmark">
-        Opus
+        <TigerLogo className="wordmark-tiger" />
+        <span className="wordmark-name">Opus</span>
       </Link>
       <nav aria-label="Utama">
         {NAV_ITEMS.map(({ href, label }) => {

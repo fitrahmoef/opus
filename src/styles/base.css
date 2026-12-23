@@ -151,8 +151,16 @@ h2:focus {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font: 600 2rem/1 var(--display);
   text-decoration: none;
+}
+
+.wordmark-tiger {
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
 .site-header nav {
@@ -284,8 +292,12 @@ h2:focus {
     padding-inline: 1rem;
   }
 
-  .wordmark {
-    font-size: 1.6rem;
+  .wordmark-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .site-header nav {
