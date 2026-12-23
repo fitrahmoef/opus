@@ -2,7 +2,7 @@
 
 Perpustakaan online untuk budaya dan literasi daerah. Dibuat untuk cabang Web Development, IT Competition 2026 (HIMATIF Politeknik Negeri Indramayu), subtema Budaya dan Pariwisata.
 
-- Live demo: https://opus-indol-pi.vercel.app
+- Live demo: https://opus-budaya.vercel.app
 - Repositori: https://github.com/fitrahmoef/opus
 
 ## Masalah yang dijawab
@@ -77,6 +77,7 @@ npm run build
 1. Buat basis data di Turso, lalu salin URL dan tokennya.
 2. Impor repositori ini di Vercel.
 3. Isi keempat variabel lingkungan di atas.
+4. Setelah tersambung, setiap push ke `main` otomatis ter-deploy.
 
 Tanpa `DATABASE_URL`, situs tetap berjalan di Vercel tetapi kontribusi disimpan di penyimpanan sementara dan bisa hilang sewaktu-waktu.
 
