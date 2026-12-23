@@ -31,3 +31,9 @@ export function pairLines(contentLocal: string, contentId: string): LinePair[] |
   if (local.length === 0 || local.length !== indonesian.length) return null
   return local.map((line, index) => ({ local: line, indonesian: indonesian[index] }))
 }
+
+const dateFormat = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' })
+
+export function formatDate(time: number): string {
+  return dateFormat.format(time)
+}

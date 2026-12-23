@@ -1,0 +1,149 @@
+import { createClient, type Client } from '@libsql/client'
+import { PDFDocument } from 'pdf-lib'
+import { beforeEach, describe, expect, test } from 'vitest'
+import { BOOKS, SHELVES } from '@/data/books'
+import { createBookPdf } from '@/lib/bookPdf'
+import { prepareDatabase } from '@/lib/db'
+import { readIdToken } from '@/lib/google'
+import { borrowBook, listLoans, LOAN_DAYS, MAX_LOANS, returnBook } from '@/lib/loans'
+import { findOrCreateGoogleReader, registerReader, signInReader } from '@/lib/readers'
+import { readReaderToken, signReaderToken } from '@/lib/readerSession'
+import { toReturnPath } from '@/lib/returnPath'
+import { isSessionValid } from '@/lib/session'
+
+const DAY_MS = 24 * 60 * 60 * 1000
+const PASSWORD = 'sandi-uji-pembaca'
+let db: Client
+
+beforeEach(async () => {
+  db = await prepareDatabase(createClient({ url: ':memory:' }))
+})
+
+describe('isi rak', () => {
+  test('memuat satu buku untuk tiap provinsi', () => {
+    expect(BOOKS).toHaveLength(38)
+    expect(new Set(BOOKS.map(({ province }) => province)).size).toBe(38)
+    expect(new Set(BOOKS.map(({ slug }) => slug)).size).toBe(38)
+  })
+
+  test('muat di sepuluh tempat sampul yang tersedia per rak', () => {
+    for (const { books } of SHELVES) expect(books.length).toBeLessThanOrEqual(10)
+  })
+
+  test('setiap buku punya bab yang terisi', () => {
+    for (const { slug, chapters } of BOOKS) {
+      expect(chapters.length, slug).toBeGreaterThanOrEqual(3)
+      for (const { title, text } of chapters) expect(title && text.length > 100, slug).toBe(true)
+    }
+  })
+
+  test('setiap buku bisa dijadikan PDF', async () => {
+    for (const book of BOOKS) {
+      const pdf = await PDFDocument.load(await createBookPdf(book, 'Pembaca Uji 読者', Date.now()))
+      expect(pdf.getPageCount(), book.slug).toBeGreaterThan(1)
+    }
+  })
+})
+
+describe('akun pembaca', () => {
+  test('mendaftar lalu masuk dengan sandi yang benar', async () => {
+    const reader = await registerReader(db, 'warga', PASSWORD)
+    expect(await signInReader(db, 'warga', PASSWORD)).toEqual({ reader })
+    expect(await signInReader(db, 'warga', 'salah-semua')).toEqual({ failure: 'wrong' })
+    expect(await signInReader(db, 'tidak-ada', PASSWORD)).toEqual({ failure: 'wrong' })
+  })
+
+  test('menolak nama yang sudah dipakai dan tidak menyimpan sandi asli', async () => {
+    await registerReader(db, 'warga', PASSWORD)
+    expect(await registerReader(db, 'warga', 'sandi-lain-lagi')).toBeNull()
+    const { rows } = await db.execute('SELECT * FROM readers')
+    expect(JSON.stringify(rows)).not.toContain(PASSWORD)
+  })
+
+  test('mengunci sementara setelah lima kali salah', async () => {
+    const now = Date.now()
+    await registerReader(db, 'warga', PASSWORD)
+    for (let attempt = 0; attempt < 5; attempt += 1) await signInReader(db, 'warga', 'salah-semua', now)
+    expect(await signInReader(db, 'warga', PASSWORD, now)).toEqual({ failure: 'locked' })
+    expect(await signInReader(db, 'warga', PASSWORD, now + 16 * 60_000)).toHaveProperty('reader')
+  })
+
+  test('akun Google yang sama tetap satu pembaca', async () => {
+    const first = await findOrCreateGoogleReader(db, 'g-1', 'Warga')
+    expect(await findOrCreateGoogleReader(db, 'g-1', 'Warga')).toEqual(first)
+    expect((await findOrCreateGoogleReader(db, 'g-2', 'Warga')).id).not.toBe(first.id)
+  })
+
+  test('token sesi menolak yang diubah, kedaluwarsa, dan tidak berlaku untuk kurator', () => {
+    const token = signReaderToken('abc', 2000, 'rahasia')
+    expect(readReaderToken(token, 'rahasia', 1000)).toBe('abc')
+    expect(readReaderToken(token, 'rahasia', 2000)).toBeNull()
+    expect(readReaderToken(token.replace('abc', 'abd'), 'rahasia', 1000)).toBeNull()
+    expect(isSessionValid(token, 'rahasia', 1000)).toBe(false)
+  })
+})
+
+describe('token Google', () => {
+  const claims = { iss: 'https://accounts.google.com', aud: 'opus', sub: '42', exp: 2000, nonce: 'n', name: 'Warga' }
+  const encode = (value: object) => `x.${Buffer.from(JSON.stringify(value)).toString('base64url')}.y`
+  const read = (change: object) => readIdToken(encode({ ...claims, ...change }), 'opus', 'n', 1_000_000)
+
+  test('menerima klaim yang cocok', () => {
+    expect(read({})).toEqual({ googleId: '42', name: 'Warga' })
+  })
+
+  test.each([{ iss: 'https://lain.test' }, { aud: 'lain' }, { nonce: 'lain' }, { exp: 900 }, { sub: '' }])(
+    'menolak %j',
+    (change) => {
+      expect(read(change)).toBeNull()
+    },
+  )
+
+  test('menolak teks yang bukan token', () => {
+    expect(readIdToken('bukan-token', 'opus', 'n', 0)).toBeNull()
+    expect(readIdToken('a.b.c', 'opus', 'n', 0)).toBeNull()
+  })
+})
+
+describe('peminjaman', () => {
+  let a: string
+  let b: string
+
+  beforeEach(async () => {
+    a = (await findOrCreateGoogleReader(db, 'g-1', 'Warga')).id
+    b = (await findOrCreateGoogleReader(db, 'g-2', 'Tetangga')).id
+  })
+
+  test('membatasi jumlah buku dan membuka jatah setelah dikembalikan', async () => {
+    const slugs = BOOKS.slice(0, MAX_LOANS + 1).map(({ slug }) => slug)
+    for (const slug of slugs.slice(0, MAX_LOANS)) expect(await borrowBook(db, a, slug)).toBe(true)
+    expect(await borrowBook(db, a, slugs[MAX_LOANS])).toBe(false)
+    expect(await borrowBook(db, a, slugs[0])).toBe(true)
+    expect(await borrowBook(db, b, slugs[MAX_LOANS])).toBe(true)
+
+    await returnBook(db, a, slugs[0])
+    expect(await borrowBook(db, a, slugs[MAX_LOANS])).toBe(true)
+    expect(await listLoans(db, a)).toHaveLength(MAX_LOANS)
+  })
+
+  test('pinjaman berakhir dan barisnya terhapus setelah tenggat', async () => {
+    const now = Date.now()
+    await borrowBook(db, a, BOOKS[0].slug, now)
+    const later = now + LOAN_DAYS * DAY_MS + 1
+    expect(await listLoans(db, a, later)).toEqual([])
+    await borrowBook(db, b, BOOKS[1].slug, later)
+    expect((await db.execute('SELECT reader_id FROM loans')).rows).toHaveLength(1)
+  })
+})
+
+describe('alamat kembali', () => {
+  test.each([
+    ['/buku/malin-kundang', '/buku/malin-kundang'],
+    ['https://lain.test', '/akun'],
+    ['//lain.test', '/akun'],
+    ['/\\lain.test', '/akun'],
+    [null, '/akun'],
+  ])('%s menjadi %s', (value, expected) => {
+    expect(toReturnPath(value)).toBe(expected)
+  })
+})
