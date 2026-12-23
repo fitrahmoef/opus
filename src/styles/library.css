@@ -37,14 +37,16 @@
   padding: clamp(2rem, 5vw, 4rem) var(--gutter) 5rem;
 }
 
-.book-index ul {
+.book-index ul,
+.card-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: 0.6rem;
   margin-top: 1rem;
 }
 
-.book-index li {
+.book-index li,
+.card-list li {
   position: relative;
   padding: 0.9rem 1rem 0.9rem 1.4rem;
   border-left: 8px solid var(--tinta);
@@ -52,23 +54,27 @@
   background: var(--warna);
 }
 
-.book-index li:hover {
+.book-index li:hover,
+.card-list li:hover {
   border-color: var(--mengkudu);
 }
 
-.book-index a {
+.book-index a,
+.card-list a {
   display: block;
   font: 600 1.3rem/1.15 var(--display);
   text-decoration: none;
 }
 
-.book-index a::after {
+.book-index a::after,
+.card-list a::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.book-index span {
+.book-index span,
+.card-list span {
   font-size: 0.9375rem;
 }
 
@@ -123,19 +129,143 @@
   margin-bottom: 1.5rem;
 }
 
-.loan-list {
-  display: grid;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
+.desk-header {
+  align-items: flex-end;
+  padding-top: clamp(2rem, 5vw, 3.5rem);
 }
 
-.loan-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
+.desk-header :focus-visible {
+  outline-color: var(--putih);
+}
+
+.desk-header .button {
+  border-color: var(--putih);
+  background: transparent;
+  color: var(--putih);
+}
+
+.desk-header .button:hover {
+  background: var(--putih);
+  color: var(--tinta);
+}
+
+.desk {
+  display: grid;
+  gap: 3.5rem;
+  max-width: 80rem;
+  padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) 5rem;
+}
+
+.desk h2 {
+  margin-bottom: 0.4rem;
+}
+
+.desk-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.desk-book,
+.desk-empty {
+  min-height: 15rem;
   border-radius: 5px;
-  background: var(--warna);
+}
+
+.desk-book {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  overflow: hidden;
+  background: var(--putih);
+}
+
+.desk-cover {
+  border-right: 6px solid var(--tinta);
+  background: var(--motif) center / 3.25rem auto var(--warna);
+}
+
+.desk-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem;
+}
+
+.desk-details h3 {
+  margin: 0;
+  font: 600 1.6rem/1.1 var(--display);
+}
+
+.desk-details h3 a {
+  text-decoration: none;
+}
+
+.desk-details h3 a:hover {
+  text-decoration: underline;
+}
+
+.desk-due {
+  margin: auto 0 0.75rem;
+  padding-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.desk-due[data-soon='true'] strong {
+  color: var(--mengkudu);
+}
+
+.desk-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+
+.desk-days span {
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(27 29 58 / 0.15);
+}
+
+.desk-days [data-left='true'] {
+  background: var(--daun);
+}
+
+.desk-due[data-soon='true'] [data-left='true'] {
+  background: var(--mengkudu);
+}
+
+.desk-details .actions {
+  gap: 0.5rem;
+}
+
+.desk-details .button {
+  padding-inline: 0.8rem;
+}
+
+.desk-empty {
+  display: grid;
+  border: 2px dashed rgb(27 29 58 / 0.35);
+}
+
+.desk-empty a {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-weight: 600;
+}
+
+.desk-empty:hover {
+  border-color: var(--mengkudu);
+}
+
+@media (max-width: 50rem) {
+  .desk-empty {
+    min-height: 5.5rem;
+  }
+
+  .desk-header {
+    align-items: flex-start;
+  }
 }
