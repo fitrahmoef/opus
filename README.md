@@ -24,6 +24,30 @@ Setiap arsip adalah satu bilah dalam bundel. Bilah bisa dicari, disaring menurut
 
 <img src="docs/gambar/katalog.jpg" alt="Katalog berbentuk bundel lontar dengan pencarian dan filter" width="100%">
 
+### Ruang perpustakaan
+
+Enam rak berjejer di satu lorong, satu rak untuk tiap kawasan. Isinya 38 buku, satu dari setiap provinsi: cerita rakyat, sejarah, dan tradisi. Ketuk rak untuk mendekat, lalu ketuk sampul untuk mengambil bukunya.
+
+<img src="docs/gambar/perpustakaan.jpg" alt="Lorong perpustakaan 3D dengan enam rak dan jendela gunungan di ujungnya" width="100%">
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/gambar/rak.jpg" alt="Rak Sulawesi dengan enam sampul menghadap depan"></td>
+    <td width="50%"><img src="docs/gambar/ambil-buku.jpg" alt="Buku Malin Kundang diambil dari rak dan mulai terbuka"></td>
+  </tr>
+</table>
+
+### Pinjam seperti di perpustakaan
+
+Bab pertama setiap buku bebas dibaca. Untuk membaca sampai selesai atau mengunduh PDF, pembaca masuk dengan nama pengguna atau akun Google, lalu meminjam. Batasnya tiga buku selama tujuh hari. Setelah tenggat, pinjaman terhapus sendiri, dan PDF disusun saat diminta tanpa disimpan, sehingga penyimpanan server tidak menumpuk.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/gambar/buku.jpg" alt="Halaman buku Laksamana Malahayati yang sedang dipinjam"></td>
+    <td width="50%"><img src="docs/gambar/pinjaman.jpg" alt="Daftar tiga buku pinjaman beserta tenggatnya"></td>
+  </tr>
+</table>
+
 ### Planet Nusantara
 
 Tujuh pulau di satu planet kecil, bisa dijelajahi dengan berjalan dan berlayar. Harimau Opus ikut menemani. Setiap pameran bereaksi saat disentuh: angklung berbunyi, kain batik tercelup, bundel lontar terbuka.
@@ -58,13 +82,16 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 
 ### Nyaman di ponsel
 
-<img src="docs/gambar/ponsel.jpg" alt="Katalog, halaman arsip, dan planet di layar ponsel" width="100%">
+<img src="docs/gambar/ponsel.jpg" alt="Katalog, rak perpustakaan, dan planet di layar ponsel" width="100%">
 
 ### Daftar halaman
 
 | Halaman | Isi |
 | --- | --- |
 | `/` | Katalog arsip dengan pencarian, filter, dan simpanan |
+| `/perpustakaan` | Ruang 3D dengan enam rak, ditambah daftar bukunya |
+| `/buku/[slug]` | Isi buku, peminjaman, dan unduhan PDF |
+| `/akun` | Masuk, daftar, dan buku yang sedang dipinjam |
 | `/jelajah` | Planet 3D dengan tujuh pulau dan pameran interaktif |
 | `/arsip/[slug]` | Teks daerah, terjemahan, pelafalan, dan asal-usul sumber |
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
@@ -79,9 +106,11 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | --- | --- |
 | [Next.js](https://nextjs.org) dan [React](https://react.dev) | Halaman disusun di server sehingga cepat terbuka, formulir memakai server action |
 | [TypeScript](https://www.typescriptlang.org) | Bentuk data sama dari basis data sampai antarmuka |
-| [Three.js](https://threejs.org) | Planet, pulau, dan maskot. Semua modelnya disusun lewat kode, tanpa aset unduhan |
+| [Three.js](https://threejs.org) | Planet, ruang perpustakaan, dan maskot. Semua modelnya disusun lewat kode, tanpa aset unduhan |
 | [libSQL](https://docs.turso.tech/libsql) dan [Turso](https://turso.tech) | SQLite saat lokal, basis data terkelola saat di hosting, tanpa mengubah kode |
 | [Zod](https://zod.dev) | Memeriksa semua isian formulir di server |
+| [pdf-lib](https://pdf-lib.js.org) | Menyusun PDF buku saat diminta |
+| scrypt dan OpenID Connect | Menyimpan kata sandi dalam bentuk hash, dan masuk lewat Google |
 | Web Audio, Web Speech, MediaRecorder | Bunyi angklung, pelafalan, dan rekaman langsung dari peramban |
 | [Vitest](https://vitest.dev) dan [ESLint](https://eslint.org) | Pengujian aturan data dan pemeriksaan gaya kode |
 
@@ -94,9 +123,10 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 ```
 src/app          halaman, server action, dan rute rekaman
 src/components   komponen antarmuka
-src/data         koleksi awal
+src/data         koleksi awal dan 38 buku
 src/immersive    planet 3D: medan, pulau, pameran, maskot, kamera, dan suara
-src/lib          basis data, validasi, sesi, dan logika katalog
+                 library/ berisi ruang perpustakaan dan bukunya
+src/lib          basis data, validasi, akun, pinjaman, PDF, dan logika katalog
 src/styles       gaya per bagian
 tests            pengujian
 ```
@@ -127,16 +157,26 @@ Buka http://localhost:3000. Tabel dan 12 arsip awal dibuat otomatis di `data/opu
 | --- | --- |
 | `CURATOR_PASSCODE` | Kata sandi masuk kurator |
 | `SESSION_SECRET` | Minimal 32 karakter acak. Perintah pembuatnya ada di `.env.example` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Opsional. Tombol masuk Google muncul bila keduanya terisi |
 | `DATABASE_URL` | Kosongkan untuk SQLite lokal, atau isi URL Turso |
 | `DATABASE_AUTH_TOKEN` | Token Turso, hanya untuk hosting |
+
+### Masuk dengan Google
+
+1. Di [Google Cloud Console](https://console.cloud.google.com/apis/credentials), buat OAuth client berjenis *Web application*.
+2. Tambahkan alamat berikut ke *Authorized redirect URIs*: `http://localhost:3000/akun/google/kembali`, dan alamat yang sama di domain hosting.
+3. Isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`.
+
+Opus hanya meminta nama. Alamat surel tidak diminta dan tidak disimpan.
 
 ### Alur demo
 
 1. Buka katalog, cari "bambu", lalu baca arsip Angklung dan mainkan nadanya.
-2. Buka `/jelajah`, berlayar ke beberapa pulau, dan coba pamerannya. Bisa juga lewat tur otomatis.
-3. Kirim arsip baru di `/kontribusi`, sertakan rekaman suara.
-4. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
-5. Kembali ke katalog. Arsip baru sudah tampil.
+2. Buka `/perpustakaan`, pilih satu rak, ambil bukunya, lalu buat akun dan pinjam. Unduh PDF-nya.
+3. Buka `/jelajah`, berlayar ke beberapa pulau, dan coba pamerannya. Bisa juga lewat tur otomatis.
+4. Kirim arsip baru di `/kontribusi`, sertakan rekaman suara.
+5. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
+6. Kembali ke katalog. Arsip baru sudah tampil.
 
 ### Kontrol di planet
 
@@ -166,10 +206,10 @@ npm run build
 
 1. Buat basis data di Turso, lalu salin URL dan tokennya.
 2. Impor repositori ini di Vercel.
-3. Isi keempat variabel lingkungan di atas.
+3. Isi variabel lingkungan di atas.
 4. Setelah tersambung, setiap push ke `main` otomatis ter-deploy.
 
-Tanpa `DATABASE_URL`, situs tetap berjalan di Vercel tetapi kontribusi disimpan di penyimpanan sementara dan bisa hilang sewaktu-waktu.
+Tanpa `DATABASE_URL`, situs tetap berjalan di Vercel tetapi akun, pinjaman, dan kontribusi disimpan di penyimpanan sementara dan bisa hilang sewaktu-waktu.
 
 ## Catatan pelafalan
 
@@ -177,4 +217,4 @@ Bila belum ada rekaman kontributor, teks dibacakan suara sintetis dari perangkat
 
 ## Sumber dan lisensi pihak ketiga
 
-Sumber setiap arsip tercantum di halamannya. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, dan Noto Sans Buginese memakai SIL Open Font License. Logo, motif, dan ilustrasi digambar untuk proyek ini.
+Sumber setiap arsip tercantum di halamannya. Isi 38 buku ditulis ulang dengan bahasa kami sendiri, dan sebagian mencantumkan bacaan lanjutan. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, dan Noto Sans Buginese memakai SIL Open Font License. Logo, motif, dan ilustrasi digambar untuk proyek ini.
