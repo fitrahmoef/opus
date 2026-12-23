@@ -94,14 +94,67 @@
   font-weight: 700;
 }
 
-.stage-panel {
+.stage-dock {
   position: absolute;
-  left: var(--gutter);
-  bottom: 6rem;
-  display: grid;
+  inset: 2rem auto 6rem var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
   gap: 0.9rem;
   width: min(25rem, 36vw);
-  max-height: calc(100% - 8rem);
+  pointer-events: none;
+}
+
+.stage-dock > * {
+  pointer-events: auto;
+}
+
+.joystick {
+  display: none;
+  flex: none;
+  place-items: center;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  border: 3px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  background: rgb(24 33 90 / 0.55);
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.joystick span {
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--naskah);
+}
+
+.for-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .joystick {
+    display: grid;
+  }
+
+  .for-touch {
+    display: inline;
+  }
+
+  .for-keyboard {
+    display: none;
+  }
+}
+
+.stage-panel {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 0;
   padding: 1.5rem;
   overflow-y: auto;
   border-radius: 5px;
@@ -111,9 +164,6 @@
 }
 
 .stage-controls {
-  position: absolute;
-  left: var(--gutter);
-  bottom: 6rem;
   max-width: 24rem;
   padding: 0.7rem 1rem;
   border-radius: 4px;
@@ -200,12 +250,15 @@
     background: linear-gradient(to top, #2f3f96 72%, rgb(47 63 150 / 0));
   }
 
-  .stage-panel {
-    inset-inline: 0.75rem;
-    bottom: 4.75rem;
+  .stage-dock {
+    inset: 4rem 0.75rem 4.75rem;
     gap: 0.6rem;
     width: auto;
-    max-height: 48%;
+  }
+
+  .stage-panel {
+    gap: 0.6rem;
+    max-height: 58%;
     padding: 1rem;
   }
 

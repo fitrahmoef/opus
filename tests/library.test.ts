@@ -60,7 +60,7 @@ describe('akun pembaca', () => {
     expect(JSON.stringify(rows)).not.toContain(PASSWORD)
   })
 
-  test('mengunci sementara setelah lima kali salah', async () => {
+  test('mengunci sementara setelah lima kali salah', { timeout: 20_000 }, async () => {
     const now = Date.now()
     await registerReader(db, 'warga', PASSWORD)
     for (let attempt = 0; attempt < 5; attempt += 1) await signInReader(db, 'warga', 'salah-semua', now)

@@ -16,6 +16,8 @@ const STUCK_SECONDS = 0.8
 export interface WalkerInput {
   /** Arah gerak dari tombol, sudah menjadi vektor singgung. Null bila tidak ditekan. */
   steer: Vector3 | null
+  /** Kecepatan dari 0 sampai 1, mengikuti dorongan joystick. */
+  pace?: number
 }
 
 /** Posisi dan arah hadap pemain di permukaan planet, tanpa urusan gambar. */
@@ -51,11 +53,11 @@ export function createWalker(start: Vector3, islands: readonly Vector3[], obstac
       facing.copy(tangentToward(position, target))
     },
     /** Mengembalikan true selama pemain bergerak. */
-    update({ steer }: WalkerInput, delta: number): boolean {
+    update({ steer, pace = 1 }: WalkerInput, delta: number): boolean {
       const speed = isSailing() ? SAIL_SPEED : WALK_SPEED
       if (steer) {
         goal = null
-        advance(steer, speed * delta, false)
+        advance(steer, speed * pace * delta, false)
         return true
       }
       if (!goal) return false

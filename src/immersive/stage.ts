@@ -33,6 +33,7 @@ export interface Stage {
   enter: () => void
   travelTo: (index: number) => void
   interact: (index: number) => void
+  steer: (sideways: number, forward: number) => void
   dispose: () => void
 }
 
@@ -201,7 +202,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
       options.onTakeover()
     }
     const wasTraveling = walker.isTraveling()
-    const isMoving = walker.update({ steer }, delta)
+    const isMoving = walker.update({ steer, pace: steering.getPace() }, delta)
     if (mode !== 'orbit') updateNear()
     if (wasTraveling && !walker.isTraveling() && near !== null) walker.face(islands[near].direction)
 
@@ -372,6 +373,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
     },
     travelTo,
     interact: (index) => interact(index),
+    steer: steering.setStick,
     dispose: () => {
       renderer.setAnimationLoop(null)
       observer.disconnect()
