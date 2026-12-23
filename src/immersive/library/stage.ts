@@ -1,6 +1,9 @@
 import * as THREE from 'three'
+import { createStroller, findNearShelf, getRoomBehind, isOnFloor, keepOnFloor } from '@/immersive/library/stroll'
 import { createRoom, type ShelfContent } from '@/immersive/library/room'
+import { createSteering } from '@/immersive/steering'
 import { approach, disposeScene } from '@/immersive/toolkit'
+import { createPlayer } from '@/immersive/world/figure'
 import { createInkRenderer } from '@/immersive/world/ink'
 import { createTiger } from '@/immersive/world/tiger'
 
@@ -10,19 +13,28 @@ const EYE_HEIGHT = 1.78
 const VIEW_OFFSET = 2.5
 const HELD_DISTANCE = 1.75
 const COVER_ANGLE = 0.95
-const TIGER_SPEED = 3.2
+const TIGER_SPEED = 4.4
+const PLAYER_SCALE = 1.3
+const CAMERA_SPEED = { settle: 3, follow: 10 }
+const FOLLOW = { distance: 3.6, height: 2.35, lookHeight: 1.35, lookAhead: 1.6 }
+const UP = new THREE.Vector3(0, 1, 0)
+/** Tempat menunggu di dekat pintu saat seluruh ruang terlihat. */
+const WELCOME = { player: new THREE.Vector3(-0.55, 0, 1.6), tiger: new THREE.Vector3(0.75, 0, 1.4) }
 
 export interface LibraryOptions {
   shelves: readonly ShelfContent[]
   displayFont: string
   prefersReducedMotion: boolean
   onShelf: (index: number) => void
+  /** Pengunjung berjalan sendiri. Isinya rak yang sedang didekati. */
+  onWalk: (nearShelf: number | null) => void
   onBook: (slug: string | null) => void
 }
 
 export interface LibraryStage {
   goTo: (shelf: number | null) => void
   hold: (slug: string | null) => void
+  steer: (sideways: number, forward: number) => void
   dispose: () => void
 }
 
@@ -46,7 +58,11 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60)
   const { group: room, cases } = createRoom(options.shelves, options.displayFont)
   const tiger = createTiger()
-  tiger.group.position.set(0.55, 0.02, 1.6)
+  tiger.group.position.copy(WELCOME.tiger)
+  const player = createPlayer()
+  player.group.scale.setScalar(PLAYER_SCALE)
+  const stroller = createStroller(WELCOME.player)
+  const shelfPositions = cases.map(({ group }) => group.position)
 
   const sun = new THREE.DirectionalLight('#fff0d6', 1.6)
   sun.position.set(1.5, 9, 12)
@@ -56,7 +72,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   sun.shadow.bias = -0.001
   sun.shadow.normalBias = 0.04
   Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 12, bottom: -12, near: 1, far: 34 })
-  scene.add(room, tiger.group, sun, sun.target, new THREE.AmbientLight('#fff0dc', 1.9))
+  scene.add(room, tiger.group, player.group, sun, sun.target, new THREE.AmbientLight('#fff0dc', 1.9))
   scene.updateMatrixWorld(true)
 
   const lamps = cases.map(({ group }) => {
@@ -68,14 +84,26 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   scene.add(...lamps)
 
   let shelf: number | null = null
+  let isWalking = false
+  let nearShelf: number | null = null
+  let cameraSpeed = CAMERA_SPEED.settle
+  const cameraHeading = new THREE.Vector3(0, 0, -1)
   let look = 0
   let panelShift = 0
   let time = 0
   const held = new Map<string, HeldBook>()
   let heldSlug: string | null = null
 
+  function getFollowView() {
+    const { position } = stroller
+    const back = cameraHeading.clone().negate()
+    const eye = position.clone().addScaledVector(back, getRoomBehind(position, back, FOLLOW.distance)).setY(FOLLOW.height)
+    const focus = position.clone().addScaledVector(cameraHeading, FOLLOW.lookAhead).setY(FOLLOW.lookHeight)
+    return { eye, rotation: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye, focus, UP)) }
+  }
+
   function getTargetView(): { eye: THREE.Vector3; rotation: THREE.Quaternion } {
-    const up = new THREE.Vector3(0, 1, 0)
+    if (isWalking) return getFollowView()
     const eye = new THREE.Vector3(0, 2.05, 6.6)
     const focus = new THREE.Vector3(0, 1.75, -6)
     if (shelf !== null) {
@@ -83,8 +111,8 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
       eye.copy(group.position).setX(-Math.sign(group.position.x) * VIEW_OFFSET).setY(EYE_HEIGHT)
       focus.copy(group.position).setY(EYE_HEIGHT)
     }
-    const rotation = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye, focus, up))
-    return { eye, rotation: rotation.premultiply(new THREE.Quaternion().setFromAxisAngle(up, look)) }
+    const rotation = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye, focus, UP))
+    return { eye, rotation: rotation.premultiply(new THREE.Quaternion().setFromAxisAngle(UP, look)) }
   }
 
   function updateProjection() {
@@ -107,6 +135,10 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     ink.resize(width, height)
     updateProjection()
   }
+
+  /** Tombol panah tetap menggulung halaman saat pengunjung sudah turun ke daftar buku. */
+  const isInView = () => container.getBoundingClientRect().bottom > window.innerHeight * 0.4
+  const steering = createSteering(isInView)
 
   function updateCamera(delta: number, speed: number) {
     const { eye, rotation } = getTargetView()
@@ -147,25 +179,84 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   }
 
   function updateTiger(delta: number) {
-    const target = new THREE.Vector3(0.75, 0.02, 1.4)
-    if (shelf !== null) {
+    const target = WELCOME.tiger.clone()
+    if (isWalking) {
+      const across = stroller.facing.clone().cross(UP)
+      const beside = (side: number) => keepOnFloor(stroller.position.clone().addScaledVector(across, side))
+      // Di dekat rak sisi kanannya bisa buntu, jadi harimau pindah ke kiri.
+      target.copy(beside(1.1).distanceTo(stroller.position) > 0.8 ? beside(1.1) : beside(-1.1))
+    } else if (shelf !== null) {
       const { position } = cases[shelf].group
-      target.set(Math.sign(position.x) * 1.75, 0.02, position.z + Math.sign(position.x) * 1.35)
+      target.set(Math.sign(position.x) * 1.75, 0, position.z + Math.sign(position.x) * 1.35)
     }
     const travel = target.clone().sub(tiger.group.position)
     const remaining = travel.length()
-    const isWalking = remaining > 0.05
+    const isMoving = remaining > 0.05
     if (options.prefersReducedMotion) tiger.group.position.copy(target)
-    else if (isWalking) tiger.group.position.addScaledVector(travel, Math.min(1, (TIGER_SPEED * delta) / remaining))
-    const direction = isWalking ? travel : camera.position.clone().sub(tiger.group.position)
+    else if (isMoving) tiger.group.position.addScaledVector(travel, Math.min(1, (TIGER_SPEED * delta) / remaining))
+    const direction = isMoving ? travel : camera.position.clone().sub(tiger.group.position)
     const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(direction.x, direction.z))
     tiger.group.quaternion.slerp(turn, 1 - Math.exp(-8 * delta))
-    tiger.animate(time, isWalking && !options.prefersReducedMotion ? 1 : 0, delta)
+    tiger.animate(time, isMoving && !options.prefersReducedMotion ? 1 : 0, delta)
+  }
+
+  /** Di sela rak, supaya tidak menutupi sampul. */
+  function getStandingSpot(index: number): THREE.Vector3 {
+    const { position } = cases[index].group
+    const side = Math.sign(position.x)
+    const spots = [2.55, -2.55].map((offset) => new THREE.Vector3(side * 2.3, 0, position.z + side * offset))
+    return spots.find(isOnFloor) ?? spots[0]
   }
 
   function goTo(next: number | null) {
     shelf = next
     look = 0
+    isWalking = false
+    nearShelf = null
+    cameraSpeed = CAMERA_SPEED.settle
+    const spot = next === null ? WELCOME.player : getStandingSpot(next)
+    if (options.prefersReducedMotion) stroller.teleport(spot)
+    else stroller.setGoal(spot)
+  }
+
+  function startWalking() {
+    if (isWalking) return
+    // Arah jalan mengikuti arah pandang terakhir, jadi tombol maju selalu berarti ke depan.
+    camera.getWorldDirection(cameraHeading).setY(0).normalize()
+    isWalking = true
+    shelf = null
+    nearShelf = null
+    heldSlug = null
+    options.onWalk(null)
+  }
+
+  function updatePlayer(delta: number) {
+    const heading = isWalking ? cameraHeading : camera.getWorldDirection(new THREE.Vector3()).setY(0).normalize()
+    const steer = steering.getTangent(UP, heading)
+    if (steer) startWalking()
+    const isMoving = stroller.update(steer, steering.getPace(), delta)
+    const { position, facing } = stroller
+
+    if (isWalking) {
+      // Berjalan mundur tidak memutar kamera, supaya arah tombolnya tetap sama.
+      const isBackingUp = steer !== null && steer.dot(cameraHeading) < -0.1
+      if (isMoving && !isBackingUp && !steering.isLooking()) {
+        cameraHeading.lerp(facing, 1 - Math.exp(-(steer ? 0.9 : 2.2) * delta))
+        if (cameraHeading.lengthSq() < 1e-4) cameraHeading.copy(facing)
+        cameraHeading.normalize()
+      }
+      const nextShelf = findNearShelf(position, shelfPositions)
+      if (nextShelf !== nearShelf) {
+        nearShelf = nextShelf
+        options.onWalk(nearShelf)
+      }
+    }
+
+    const direction = isMoving || isWalking ? facing : camera.position.clone().sub(position)
+    const turn = new THREE.Quaternion().setFromAxisAngle(UP, Math.atan2(direction.x, direction.z))
+    player.group.position.copy(position)
+    player.group.quaternion.slerp(turn, 1 - Math.exp(-12 * delta))
+    player.update(time, isMoving ? 1 : 0, false)
   }
 
   function hold(slug: string | null) {
@@ -219,6 +310,22 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
 
   let drag: { x: number; y: number; hasMoved: boolean } | null = null
 
+  function openShelf(index: number) {
+    hold(null)
+    goTo(index)
+    options.onBook(null)
+    options.onShelf(index)
+  }
+
+  function walkToward() {
+    const floor = new THREE.Plane(UP, 0)
+    const point = raycaster.ray.intersectPlane(floor, new THREE.Vector3())
+    if (!point || !isOnFloor(point)) return
+    startWalking()
+    if (options.prefersReducedMotion) stroller.teleport(point)
+    else stroller.setGoal(point)
+  }
+
   function handlePointerDown(event: PointerEvent) {
     drag = { x: event.clientX, y: event.clientY, hasMoved: false }
   }
@@ -233,37 +340,43 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     }
     if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > DRAG_TOLERANCE_PX) drag.hasMoved = true
     if (!drag.hasMoved) return
-    look = THREE.MathUtils.clamp(look + (event.clientX - drag.x) * 0.003, -0.7, 0.7)
+    steering.setLooking(true)
+    if (isWalking) cameraHeading.applyAxisAngle(UP, (event.clientX - drag.x) * 0.005)
+    else look = THREE.MathUtils.clamp(look + (event.clientX - drag.x) * 0.003, -0.7, 0.7)
     drag.x = event.clientX
     drag.y = event.clientY
   }
 
   function handlePointerUp(event: PointerEvent) {
     const wasClick = drag !== null && !drag.hasMoved
-    drag = null
+    endDrag()
     if (!wasClick) return
     const target = pick(event)
     if (target.isTiger) tiger.hop()
     // Dari ujung lorong sampul masih terlalu kecil, jadi ketukan pertama mendekat ke raknya dulu.
-    else if (target.shelf !== undefined && target.shelf !== shelf) {
-      hold(null)
-      goTo(target.shelf)
-      options.onBook(null)
-      options.onShelf(target.shelf)
-    } else if (target.slug) {
+    else if (target.shelf !== undefined && target.shelf !== shelf && target.shelf !== nearShelf) openShelf(target.shelf)
+    else if (target.slug) {
       if (target.slug === heldSlug) return
       hold(target.slug)
+      if (shelf !== null) options.onShelf(shelf)
       options.onBook(target.slug)
     } else if (heldSlug) {
       hold(null)
       options.onBook(null)
-    }
+    } else walkToward()
   }
 
-  const endDrag = () => {
+  function endDrag() {
     drag = null
+    steering.setLooking(false)
   }
 
+  function handleKeyDown(event: KeyboardEvent) {
+    if (event.code !== 'KeyE' || event.ctrlKey || event.metaKey || event.altKey) return
+    if (isWalking && nearShelf !== null && isInView()) openShelf(nearShelf)
+  }
+
+  window.addEventListener('keydown', handleKeyDown)
   canvas.addEventListener('pointerdown', handlePointerDown)
   canvas.addEventListener('pointermove', handlePointerMove)
   canvas.addEventListener('pointerup', handlePointerUp)
@@ -279,8 +392,10 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     const delta = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.1)
     previousTime = now
     if (!options.prefersReducedMotion) time += delta
-    const speed = options.prefersReducedMotion ? 1000 : 3
-    updateCamera(delta, speed)
+    const speed = options.prefersReducedMotion ? 1000 : CAMERA_SPEED.settle
+    updatePlayer(delta)
+    if (isWalking) cameraSpeed = approach(cameraSpeed, CAMERA_SPEED.follow, 1.5, delta)
+    updateCamera(delta, Math.max(speed, cameraSpeed))
     updateBooks(delta, speed)
     updateTiger(delta)
     ink.render(scene, camera)
@@ -289,8 +404,11 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   return {
     goTo,
     hold,
+    steer: steering.setStick,
     dispose: () => {
       renderer.setAnimationLoop(null)
+      window.removeEventListener('keydown', handleKeyDown)
+      steering.dispose()
       observer.disconnect()
       disposeScene(scene)
       ink.dispose()

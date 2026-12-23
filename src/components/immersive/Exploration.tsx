@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Joystick } from '@/components/immersive/Joystick'
 import { StationPanel } from '@/components/immersive/StationPanel'
 import { useStoredSlugs } from '@/components/useStoredSlugs'
 import { createSoundscape, type Soundscape } from '@/immersive/soundscape'
@@ -145,8 +146,8 @@ export function Exploration({ texts }: { texts: StationTexts }) {
         <div className="stage-intro">
           <h1>Satu planet, tujuh pulau</h1>
           <p>
-            Bilah lontar tersebar di setiap pulau. Berjalan dan berlayarlah, lalu sentuh pamerannya
-            untuk mengumpulkan semuanya. Harimau Opus ikut menemani.
+            Bilah lontar tersebar di setiap pulau. Berjalan dan berlayarlah, lalu sentuh pamerannya untuk
+            mengumpulkan semuanya. Harimau Opus ikut menemani.
           </p>
           <div className="actions">
             <button type="button" className="button button-light" onClick={() => enter(false)}>
@@ -178,26 +179,30 @@ export function Exploration({ texts }: { texts: StationTexts }) {
             </button>
           </div>
 
-          {station !== null && near !== null ? (
-            <StationPanel
-              key={station.slug}
-              station={station}
-              text={texts[station.slug]}
-              hasTouched={touchedSlug === station.slug}
-              isComplete={collectedCount === total}
-              onAction={() => {
-                setTourStop(null)
-                stageRef.current?.interact(near)
-                collect(near)
-              }}
-              onStep={(step) => travelTo(stepStation(near, step, total))}
-            />
-          ) : (
-            <p className="stage-controls">
-              Ketuk tanah untuk berjalan, geser untuk melihat sekeliling. Di papan ketik, pakai panah
-              atau WASD.
-            </p>
-          )}
+          <div className="stage-dock">
+            <Joystick onMove={(sideways, forward) => stageRef.current?.steer(sideways, forward)} />
+            {station !== null && near !== null ? (
+              <StationPanel
+                key={station.slug}
+                station={station}
+                text={texts[station.slug]}
+                hasTouched={touchedSlug === station.slug}
+                isComplete={collectedCount === total}
+                onAction={() => {
+                  setTourStop(null)
+                  stageRef.current?.interact(near)
+                  collect(near)
+                }}
+                onStep={(step) => travelTo(stepStation(near, step, total))}
+              />
+            ) : (
+              <p className="stage-controls">
+                <span className="for-keyboard">Jalan dengan tombol panah atau WASD.</span>
+                <span className="for-touch">Jalan dengan joystick.</span> Bisa juga ketuk tanah. Geser untuk
+                melihat sekeliling.
+              </p>
+            )}
+          </div>
 
           <nav className="stage-stops" aria-label="Pulau">
             {STATIONS.map(({ slug, label }, index) => (

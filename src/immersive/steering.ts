@@ -11,16 +11,23 @@ const KEY_AXES: Record<string, [forward: number, sideways: number]> = {
   ArrowRight: [0, 1],
 }
 
+const STICK_DEAD_ZONE = 0.15
+
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && target.closest('input, select, textarea') !== null
 
-/** Membaca tombol panah atau WASD menjadi arah di permukaan planet. */
-export function createSteering() {
+/**
+ * Membaca panah, WASD, dan joystick menjadi arah berjalan.
+ * `isActive` menahan tombol selagi pengunjung membaca bagian lain di halaman yang sama.
+ */
+export function createSteering(isActive: () => boolean = () => true) {
   const pressed = new Set<string>()
+  const stick = { sideways: 0, forward: 0 }
   let isLooking = false
 
   function handleDown(event: KeyboardEvent) {
     if (!(event.code in KEY_AXES) || isTyping(event.target) || event.ctrlKey || event.metaKey || event.altKey) return
+    if (!isActive()) return
     event.preventDefault()
     pressed.add(event.code)
   }
@@ -28,21 +35,31 @@ export function createSteering() {
   // Pindah jendela menelan keyup, sehingga pemain bisa berjalan tanpa henti.
   const releaseAll = () => pressed.clear()
 
+  function getAxes() {
+    let { sideways, forward } = stick
+    for (const code of pressed) {
+      forward += KEY_AXES[code][0]
+      sideways += KEY_AXES[code][1]
+    }
+    return { sideways, forward, pace: Math.min(1, Math.hypot(sideways, forward)) }
+  }
+
   window.addEventListener('keydown', handleDown)
   window.addEventListener('keyup', handleUp)
   window.addEventListener('blur', releaseAll)
 
   return {
     getTangent(up: Vector3, heading: Vector3): Vector3 | null {
-      let forward = 0
-      let sideways = 0
-      for (const code of pressed) {
-        forward += KEY_AXES[code][0]
-        sideways += KEY_AXES[code][1]
-      }
-      if (forward === 0 && sideways === 0) return null
+      const { sideways, forward, pace } = getAxes()
+      if (pace < STICK_DEAD_ZONE) return null
       const right = heading.clone().cross(up).normalize()
       return heading.clone().multiplyScalar(forward).addScaledVector(right, sideways).normalize()
+    },
+    /** Joystick yang didorong sedikit membuat langkahnya pelan. */
+    getPace: () => getAxes().pace,
+    setStick(sideways: number, forward: number) {
+      stick.sideways = sideways
+      stick.forward = forward
     },
     isLooking: () => isLooking,
     setLooking(value: boolean) {

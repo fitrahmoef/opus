@@ -6,17 +6,19 @@
   font-size: 2rem;
 }
 
+.library-stage .stage-controls {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+}
+
 .library-note {
   font-size: 0.9375rem;
 }
 
 @media (max-width: 50rem) {
-  .library-stage .stage-controls {
-    right: var(--gutter);
-  }
-
   .library-stage .stage-panel {
-    max-height: 56%;
+    max-height: 68%;
   }
 
   .library-stage .stage-panel h2 {
