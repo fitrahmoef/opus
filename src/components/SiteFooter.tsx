@@ -13,6 +13,8 @@ export function SiteFooter() {
         <Link href="/kontribusi">Kirim ke koleksi</Link>
         {' · '}
         <Link href="/kurator">Panel kurator</Link>
+        {' · '}
+        <Link href="/privasi">Privasi</Link>
       </p>
       <p>Opus, perpustakaan budaya daerah. IT Competition 2026.</p>
     </footer>

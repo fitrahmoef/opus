@@ -99,6 +99,7 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
 | `/kontribusi` | Formulir kiriman warga dan perekam suara |
 | `/kurator` | Antrean pemeriksaan kiriman |
+| `/privasi` | Data yang disimpan dan cara menghapusnya |
 
 ## Tech stack
 
@@ -168,6 +169,7 @@ Buka http://localhost:3000. Tabel dan 12 arsip awal dibuat otomatis di `data/opu
 1. Di [Google Cloud Console](https://console.cloud.google.com/apis/credentials), buat OAuth client berjenis *Web application*.
 2. Tambahkan alamat berikut ke *Authorized redirect URIs*: `http://localhost:3000/akun/google/kembali`, dan alamat yang sama di domain hosting.
 3. Isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`.
+4. Di halaman *Branding*, isi beranda dan tautan `/privasi`, lalu tekan *Publish app* di halaman *Audience*. Sebelum itu, hanya akun penguji yang bisa masuk.
 
 Opus hanya meminta nama. Alamat surel tidak diminta dan tidak disimpan.
 
