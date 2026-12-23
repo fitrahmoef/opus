@@ -1,9 +1,16 @@
-# Opus
+<p align="center">
+  <a href="https://opus-budaya.vercel.app"><img src="docs/gambar/banner.jpg" alt="Opus, perpustakaan budaya daerah" width="100%"></a>
+</p>
 
-Perpustakaan online untuk budaya dan literasi daerah. Dibuat untuk cabang Web Development, IT Competition 2026 (HIMATIF Politeknik Negeri Indramayu), subtema Budaya dan Pariwisata.
+<p align="center">
+  <a href="https://opus-budaya.vercel.app"><b>Buka situsnya</b></a> &nbsp;·&nbsp;
+  <a href="#fitur">Fitur</a> &nbsp;·&nbsp;
+  <a href="#tech-stack">Tech stack</a> &nbsp;·&nbsp;
+  <a href="#menjalankan-di-komputer-sendiri">Menjalankan</a> &nbsp;·&nbsp;
+  <a href="#identitas-visual">Identitas visual</a>
+</p>
 
-- Live demo: https://opus-budaya.vercel.app
-- Repositori: https://github.com/fitrahmoef/opus
+Opus adalah perpustakaan online untuk budaya dan literasi daerah. Kami membuatnya untuk cabang Web Development, IT Competition 2026 (HIMATIF Politeknik Negeri Indramayu), subtema Budaya dan Pariwisata.
 
 ## Masalah yang dijawab
 
@@ -11,24 +18,96 @@ Ungkapan, naskah, dan tradisi daerah tersebar di banyak tempat. Sering kali yang
 
 ## Fitur
 
+### Katalog yang ditarik seperti lontar
+
+Setiap arsip adalah satu bilah dalam bundel. Bilah bisa dicari, disaring menurut kategori dan daerah, lalu disimpan. Pilihan filter ikut tersimpan di URL sehingga bisa dibagikan.
+
+<img src="docs/gambar/katalog.jpg" alt="Katalog berbentuk bundel lontar dengan pencarian dan filter" width="100%">
+
+### Planet Nusantara
+
+Tujuh pulau di satu planet kecil, bisa dijelajahi dengan berjalan dan berlayar. Harimau Opus ikut menemani. Setiap pameran bereaksi saat disentuh: angklung berbunyi, kain batik tercelup, bundel lontar terbuka.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/gambar/angklung.jpg" alt="Pemain dan harimau di depan pameran angklung"></td>
+    <td width="50%"><img src="docs/gambar/berlayar.jpg" alt="Pemain dan harimau berlayar ke pulau berikutnya"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/gambar/batik.jpg" alt="Kain batik bermotif kawung setelah dicelup"></td>
+    <td><img src="docs/gambar/lontar.jpg" alt="Pameran bundel lontar di depan candi"></td>
+  </tr>
+</table>
+
+### Baca, dengar, lalu uji
+
+Teks daerah dan terjemahannya bisa dibaca bergantian atau berdampingan, dengan tombol dengar di tiap baris. Setelah itu ada kuis tiga soal beserta pembahasannya.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/gambar/pembaca.jpg" alt="Halaman arsip Hanacaraka dengan aksara Jawa"></td>
+    <td width="50%"><img src="docs/gambar/kuis.jpg" alt="Halaman kuis angklung"></td>
+  </tr>
+</table>
+
+### Kiriman warga, diperiksa kurator
+
+Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu memantau statusnya. Kurator menyunting, menyetujui, atau menolak dengan catatan. Hanya entri berstatus `verified` yang tampil di katalog.
+
+<img src="docs/gambar/kontribusi.jpg" alt="Formulir kontribusi" width="100%">
+
+### Nyaman di ponsel
+
+<img src="docs/gambar/ponsel.jpg" alt="Katalog, halaman arsip, dan planet di layar ponsel" width="100%">
+
+### Daftar halaman
+
 | Halaman | Isi |
 | --- | --- |
-| `/` | Katalog berbentuk bundel lontar. Bisa dicari, disaring menurut kategori, daerah, dan simpanan. Filter tersimpan di URL sehingga bisa dibagikan. |
-| `/jelajah` | Planet 3D dengan tujuh pulau. Berjalan dan berlayar ke pameran, sentuh, lalu kumpulkan bilahnya. |
-| `/arsip/[slug]` | Teks daerah, terjemahan, atau keduanya berdampingan. Pelafalan per baris, asal-usul sumber, dan angklung yang bisa dimainkan. |
-| `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan. |
-| `/kontribusi` | Formulir kiriman warga, termasuk merekam suara langsung dari peramban. Pengirim mendapat halaman status. |
-| `/kurator` | Antrean kiriman: sunting, setujui, atau tolak dengan catatan. |
+| `/` | Katalog arsip dengan pencarian, filter, dan simpanan |
+| `/jelajah` | Planet 3D dengan tujuh pulau dan pameran interaktif |
+| `/arsip/[slug]` | Teks daerah, terjemahan, pelafalan, dan asal-usul sumber |
+| `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
+| `/kontribusi` | Formulir kiriman warga dan perekam suara |
+| `/kurator` | Antrean pemeriksaan kiriman |
 
-Hanya entri berstatus `verified` yang tampil di katalog. Rekaman pada entri yang belum disetujui hanya bisa didengar kurator.
+## Tech stack
 
-## Teknologi
+<img src="docs/gambar/teknologi.png" alt="Tech stack Opus dalam bentuk bilah lontar" width="100%">
 
-- Next.js (App Router) dan React dengan TypeScript
-- Three.js untuk planet di `/jelajah`. Semua modelnya disusun lewat kode, tanpa aset unduhan
-- libSQL: berkas SQLite saat lokal, Turso saat di hosting
-- Zod untuk validasi, Vitest untuk pengujian
-- Web Speech API, Web Audio API, dan MediaRecorder dari peramban
+| Teknologi | Alasan dipakai |
+| --- | --- |
+| [Next.js](https://nextjs.org) dan [React](https://react.dev) | Halaman disusun di server sehingga cepat terbuka, formulir memakai server action |
+| [TypeScript](https://www.typescriptlang.org) | Bentuk data sama dari basis data sampai antarmuka |
+| [Three.js](https://threejs.org) | Planet, pulau, dan maskot. Semua modelnya disusun lewat kode, tanpa aset unduhan |
+| [libSQL](https://docs.turso.tech/libsql) dan [Turso](https://turso.tech) | SQLite saat lokal, basis data terkelola saat di hosting, tanpa mengubah kode |
+| [Zod](https://zod.dev) | Memeriksa semua isian formulir di server |
+| Web Audio, Web Speech, MediaRecorder | Bunyi angklung, pelafalan, dan rekaman langsung dari peramban |
+| [Vitest](https://vitest.dev) dan [ESLint](https://eslint.org) | Pengujian aturan data dan pemeriksaan gaya kode |
+
+### Aliran data
+
+<img src="docs/gambar/arsitektur.png" alt="Aliran data dari peramban ke server Next.js lalu ke basis data" width="100%">
+
+### Struktur
+
+```
+src/app          halaman, server action, dan rute rekaman
+src/components   komponen antarmuka
+src/data         koleksi awal
+src/immersive    planet 3D: medan, pulau, pameran, maskot, kamera, dan suara
+src/lib          basis data, validasi, sesi, dan logika katalog
+src/styles       gaya per bagian
+tests            pengujian
+```
+
+## Identitas visual
+
+<img src="docs/gambar/identitas.png" alt="Logo harimau, palet warna, dan empat motif batik" width="100%">
+
+Kepala harimau Opus disusun dari ragam hias: loreng dahi berbentuk tumpal, mata dari kelopak kawung, surai dari bilah lontar, dan hidung semerah tali pengikat naskah. Bentuknya disimpan di `src/lib/tigerMark.ts`, dan dipakai bersama oleh logo situs serta wajah maskot 3D. Berkas siap pakai ada di `public/logo`.
+
+Tiap kategori punya warna dan motif sendiri: kawung untuk Naskah, mega mendung untuk Bahasa & Audio, parang untuk Kriya, dan tumpal untuk Tradisi. Judul memakai fon Grenze, teks memakai Plus Jakarta Sans.
 
 ## Menjalankan di komputer sendiri
 
@@ -44,16 +123,14 @@ npm run dev
 
 Buka http://localhost:3000. Tabel dan 12 arsip awal dibuat otomatis di `data/opus.db` saat halaman pertama dibuka.
 
-Untuk membuka panel kurator, isi dua nilai ini di `.env.local`:
-
-| Variabel | Keterangan |
+| Variabel di `.env.local` | Keterangan |
 | --- | --- |
 | `CURATOR_PASSCODE` | Kata sandi masuk kurator |
 | `SESSION_SECRET` | Minimal 32 karakter acak. Perintah pembuatnya ada di `.env.example` |
 | `DATABASE_URL` | Kosongkan untuk SQLite lokal, atau isi URL Turso |
 | `DATABASE_AUTH_TOKEN` | Token Turso, hanya untuk hosting |
 
-## Alur demo
+### Alur demo
 
 1. Buka katalog, cari "bambu", lalu baca arsip Angklung dan mainkan nadanya.
 2. Buka `/jelajah`, berlayar ke beberapa pulau, dan coba pamerannya. Bisa juga lewat tur otomatis.
@@ -61,7 +138,20 @@ Untuk membuka panel kurator, isi dua nilai ini di `.env.local`:
 4. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
 5. Kembali ke katalog. Arsip baru sudah tampil.
 
-## Pemeriksaan kode
+### Kontrol di planet
+
+| Cara | Hasil |
+| --- | --- |
+| Ketuk tanah atau laut | Berjalan ke titik itu, naik perahu bila menyeberang |
+| Tombol panah atau WASD | Berjalan langsung |
+| Geser | Memutar pandangan |
+| Ketuk pameran | Menjalankan pamerannya |
+| Tombol nama pulau | Pergi ke pulau itu |
+| Ketuk harimau | Membuatnya melompat |
+
+Bila perangkat meminta gerakan minimal, perpindahan antar pulau terjadi seketika. Tanpa WebGL, halaman menampilkan daftar arsipnya.
+
+### Pemeriksaan kode
 
 ```bash
 npm run lint
@@ -80,35 +170,6 @@ npm run build
 4. Setelah tersambung, setiap push ke `main` otomatis ter-deploy.
 
 Tanpa `DATABASE_URL`, situs tetap berjalan di Vercel tetapi kontribusi disimpan di penyimpanan sementara dan bisa hilang sewaktu-waktu.
-
-## Struktur
-
-```
-src/app          halaman, server action, dan rute rekaman
-src/components   komponen antarmuka
-src/data         koleksi awal
-src/immersive    planet 3D: medan, pulau, pameran, kamera, dan suara
-src/lib          basis data, validasi, sesi, dan logika katalog
-src/styles       gaya per bagian
-tests            pengujian
-```
-
-## Kontrol di planet
-
-| Cara | Hasil |
-| --- | --- |
-| Ketuk tanah atau laut | Berjalan ke titik itu, naik perahu bila menyeberang |
-| Tombol panah atau WASD | Berjalan langsung |
-| Geser | Memutar pandangan |
-| Ketuk pameran | Menjalankan pamerannya |
-| Tombol nama pulau | Pergi ke pulau itu |
-| Ketuk harimau | Membuatnya melompat |
-
-Bila perangkat meminta gerakan minimal, perpindahan antar pulau terjadi seketika. Tanpa WebGL, halaman menampilkan daftar arsipnya.
-
-## Logo dan maskot
-
-Kepala harimau Opus disusun dari ragam hias: loreng dahi berbentuk tumpal, mata dari kelopak kawung, surai dari bilah lontar, dan hidung semerah tali pengikat naskah. Bentuknya disimpan di `src/lib/tigerMark.ts`, dan dipakai bersama oleh logo situs serta wajah maskot 3D. Berkas siap pakai ada di `public/logo`.
 
 ## Catatan pelafalan
 
