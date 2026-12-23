@@ -4,12 +4,13 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { BOOKS, SHELVES } from '@/data/books'
 import { createBookPdf } from '@/lib/bookPdf'
 import { prepareDatabase, resolveDatabase } from '@/lib/db'
-import { readIdToken } from '@/lib/google'
+import { getSignInOrigin, readIdToken } from '@/lib/google'
 import { borrowBook, listLoans, LOAN_DAYS, MAX_LOANS, returnBook } from '@/lib/loans'
 import { findOrCreateGoogleReader, registerReader, signInReader } from '@/lib/readers'
 import { readReaderToken, signReaderToken } from '@/lib/readerSession'
 import { toReturnPath } from '@/lib/returnPath'
 import { isSessionValid } from '@/lib/session'
+import { accountSchema } from '@/lib/validation'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const PASSWORD = 'sandi-uji-pembaca'
@@ -81,6 +82,22 @@ describe('akun pembaca', () => {
     expect(readReaderToken(token.replace('abc', 'abd'), 'rahasia', 1000)).toBeNull()
     expect(isSessionValid(token, 'rahasia', 1000)).toBe(false)
   })
+})
+
+test('daftar meminta kata sandi yang sama dua kali, masuk tidak', () => {
+  const input = { username: 'warga', password: 'rahasia-1' }
+  expect(accountSchema.safeParse({ ...input, intent: 'masuk' }).success).toBe(true)
+  expect(accountSchema.safeParse({ ...input, intent: 'daftar' }).success).toBe(false)
+  expect(accountSchema.safeParse({ ...input, repeat: 'rahasia-2', intent: 'daftar' }).success).toBe(false)
+  expect(accountSchema.safeParse({ ...input, repeat: 'rahasia-1', intent: 'daftar' }).success).toBe(true)
+})
+
+test('masuk Google di Vercel selalu lewat domain utama', () => {
+  expect(getSignInOrigin('http://localhost:3000')).toBe('http://localhost:3000')
+  vi.stubEnv('VERCEL_ENV', 'production')
+  vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'opus.example')
+  expect(getSignInOrigin('https://opus-abc.example')).toBe('https://opus.example')
+  vi.unstubAllEnvs()
 })
 
 describe('token Google', () => {

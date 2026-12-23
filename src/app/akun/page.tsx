@@ -14,23 +14,38 @@ import { toReturnPath } from '@/lib/returnPath'
 import { formatDate } from '@/lib/text'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Akun', robots: { index: false } }
-
 interface PageProps {
-  searchParams: Promise<{ kembali?: string; gagal?: string }>
+  searchParams: Promise<{ kembali?: string; gagal?: string; mode?: string }>
+}
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const isNew = (await searchParams).mode === 'daftar'
+  return { title: isNew ? 'Daftar' : 'Akun', robots: { index: false } }
 }
 
 export default async function AccountPage({ searchParams }: PageProps) {
   const reader = await getReader()
   if (reader) return <LoanShelf reader={reader} />
 
-  const { kembali, gagal } = await searchParams
+  const { kembali, gagal, mode } = await searchParams
   const returnPath = toReturnPath(kembali)
+  const isNew = mode === 'daftar'
+  const returnQuery = `kembali=${encodeURIComponent(returnPath)}`
   return (
     <div className="narrow-page account-page">
-      <h1>Kartu perpustakaan</h1>
+      <nav className="account-tabs" aria-label="Pilihan akun">
+        <Link href={`/akun?${returnQuery}`} aria-current={isNew ? undefined : 'page'}>
+          Masuk
+        </Link>
+        <Link href={`/akun?mode=daftar&${returnQuery}`} aria-current={isNew ? 'page' : undefined}>
+          Daftar
+        </Link>
+      </nav>
+      <h1>{isNew ? 'Buat kartu perpustakaan' : 'Masuk ke perpustakaan'}</h1>
       <p className="lead">
-        Masuk untuk meminjam buku. Sekali pinjam {LOAN_DAYS} hari, paling banyak {MAX_LOANS} buku.
+        {isNew
+          ? `Gratis, dan langsung bisa meminjam sampai ${MAX_LOANS} buku selama ${LOAN_DAYS} hari.`
+          : 'Masuk untuk melihat pinjamanmu atau mengambil buku baru.'}
       </p>
       {gagal === 'google' && (
         <p className="notice" role="alert">
@@ -38,11 +53,11 @@ export default async function AccountPage({ searchParams }: PageProps) {
         </p>
       )}
       {getGoogleConfig() && (
-        <a className="button button-outline google-button" href={`/akun/google?kembali=${encodeURIComponent(returnPath)}`}>
-          Masuk dengan Google
+        <a className="button button-outline google-button" href={`/akun/google?${returnQuery}`}>
+          {isNew ? 'Daftar dengan Google' : 'Masuk dengan Google'}
         </a>
       )}
-      <AccountForm returnPath={returnPath} />
+      <AccountForm key={isNew ? 'daftar' : 'masuk'} intent={isNew ? 'daftar' : 'masuk'} returnPath={returnPath} />
     </div>
   )
 }
