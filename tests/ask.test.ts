@@ -3,7 +3,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { BOOKS } from '@/data/books'
 import { SEED_ARCHIVES } from '@/data/seed'
 import { listArchives } from '@/lib/archives'
-import { askModel, askSchema, buildMessages, takeAskQuota, toReply } from '@/lib/ask'
+import { askModel, askSchema, buildMessages, takeAskQuota, toReply, VISITOR_LIMIT } from '@/lib/ask'
 import { searchPassages, toPassages } from '@/lib/askSearch'
 import { prepareDatabase } from '@/lib/db'
 
@@ -70,7 +70,7 @@ test('jawaban Gemini yang gagal atau kosong dianggap galat', async () => {
 
 test('kuota dihitung per pengunjung, pulih setelah jendelanya lewat, dan tidak menyimpan IP', async () => {
   const take = (address: string, now: number) => takeAskQuota(db, address, 'rahasia', now)
-  for (let use = 0; use < 12; use++) expect(await take('10.0.0.1', 1000)).toBe(true)
+  for (let use = 0; use < VISITOR_LIMIT; use++) expect(await take('10.0.0.1', 1000)).toBe(true)
   expect(await take('10.0.0.1', 1000)).toBe(false)
   expect(await take('10.0.0.2', 1000)).toBe(true)
   const { rows } = await db.execute('SELECT id FROM ask_usage')

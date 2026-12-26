@@ -4,7 +4,8 @@ import { z } from 'zod'
 import type { Passage } from '@/lib/askSearch'
 
 export const MAX_QUESTION_LENGTH = 300
-const VISITOR_LIMIT = 12
+/** Longgar karena satu kelas atau kampus sering memakai satu alamat IP. */
+export const VISITOR_LIMIT = 40
 const VISITOR_WINDOW_MS = 10 * 60_000
 const DAILY_LIMIT = 400
 const DAY_MS = 24 * 60 * 60_000
@@ -107,10 +108,15 @@ export async function askModel(
 }
 
 /** Dipakai tanpa AI: pengguna di bawah 18 tahun, Gemini belum dipasang, gangguan, atau kuota habis. */
-export function answerFromSearch(passages: readonly Passage[]): AskReply {
-  return passages.length > 0
-    ? { answer: 'Halaman ini paling dekat dengan pertanyaanmu:', sources: passages.map(toSource) }
-    : { answer: 'Saya belum menemukannya di koleksi. Coba sebut nama daerah, cerita, atau tradisinya.', sources: [] }
+export function answerFromSearch(passages: readonly Passage[], isChatDown = false): AskReply {
+  const found =
+    passages.length > 0
+      ? 'Halaman ini paling dekat dengan pertanyaanmu:'
+      : 'Saya belum menemukannya di koleksi. Coba sebut nama daerah, cerita, atau tradisinya.'
+  return {
+    answer: isChatDown ? `Saya sedang tidak bisa mengobrol, coba lagi beberapa menit lagi. ${found}` : found,
+    sources: passages.map(toSource),
+  }
 }
 
 async function countUse(db: Client, id: string, windowMs: number, now: number): Promise<number> {
