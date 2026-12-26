@@ -24,12 +24,12 @@ export async function POST(request: NextRequest) {
   const config = getModelConfig()
   const secret = getSessionSecret()
   const address = request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'lokal'
-  if (input.isAdult && config && secret && (await takeAskQuota(db, address, secret))) {
+  if (input.useAi && config && secret && (await takeAskQuota(db, address, secret))) {
     try {
       return NextResponse.json(await askModel(config, input, passages))
     } catch (error) {
       console.error('Tanya jawab gagal:', error)
     }
   }
-  return NextResponse.json(answerFromSearch(passages, input.isAdult))
+  return NextResponse.json(answerFromSearch(passages, input.useAi))
 }
