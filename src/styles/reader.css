@@ -129,7 +129,7 @@ audio {
 }
 
 .line-local {
-  font: 500 clamp(1.4rem, 2.6vw, 1.85rem) / 1.25 var(--display), var(--font-buginese);
+  font: 500 clamp(1.4rem, 2.6vw, 1.85rem) / 1.25 var(--display), var(--font-buginese), var(--font-rejang);
 }
 
 .line-translation {

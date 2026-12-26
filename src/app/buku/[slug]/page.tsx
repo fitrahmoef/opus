@@ -7,6 +7,7 @@ import type { Book } from '@/lib/bookTypes'
 import { GENRE_CLASS } from '@/lib/category'
 import { getDatabase } from '@/lib/db'
 import { listLoans, LOAN_DAYS, MAX_LOANS } from '@/lib/loans'
+import { bookNarration } from '@/lib/narration'
 import { getReader } from '@/lib/readerSession'
 import { formatDate } from '@/lib/text'
 
@@ -47,6 +48,10 @@ export default async function BookPage({ params, searchParams }: PageProps) {
 
       <div className="archive-body">
         <div className="book-pages">
+          <div className="recording">
+            <p>Dengarkan bab pertama (suara sintetis)</p>
+            <audio controls preload="none" src={bookNarration(book.slug)} />
+          </div>
           {openChapters.map((chapter) => (
             <section key={chapter.title}>
               <h2>{chapter.title}</h2>

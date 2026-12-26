@@ -10,6 +10,7 @@ import { VerifiedBadge } from '@/components/VerifiedBadge'
 import { findVerifiedArchive } from '@/lib/archives'
 import { CATEGORY_CLASS } from '@/lib/category'
 import { getDatabase } from '@/lib/db'
+import { findNarration } from '@/lib/narration'
 
 export const dynamic = 'force-dynamic'
 
@@ -55,6 +56,7 @@ export default async function ArchivePage({ params }: PageProps) {
             language={archive.language}
             speechLang={archive.speechLang}
             audioUrl={archive.audioUrl}
+            narration={findNarration(archive)}
           />
           {archive.slug === 'angklung' && <Angklung />}
         </div>

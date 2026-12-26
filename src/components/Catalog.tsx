@@ -18,6 +18,7 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
 
   const regions = [...new Set(archives.map((archive) => archive.region))].sort()
   const visibleArchives = filterArchives(archives, filter, savedSlugs)
+  const visibleRegions = new Set(visibleArchives.map((archive) => archive.region))
   const isFiltered = serializeFilter(filter) !== ''
 
   function applyFilter(changes: Partial<CatalogFilter>) {
@@ -98,7 +99,7 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
       </search>
 
       <p className="result-count" role="status">
-        {visibleArchives.length} dari {archives.length} arsip
+        {visibleArchives.length} dari {archives.length} arsip, {visibleRegions.size} provinsi
       </p>
 
       {visibleArchives.length > 0 ? (

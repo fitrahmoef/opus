@@ -1,0 +1,330 @@
+import { lines, PUBLIC_DOMAIN, TEAM_TEXT, type SeedArchive } from '@/data/archives/shared'
+
+export const SUMATRA_ARCHIVES: SeedArchive[] = [
+  {
+    slug: 'saman-gayo',
+    title: 'Saman, lima cara melagukan syair',
+    category: 'Tradisi',
+    region: 'Aceh',
+    language: 'Gayo',
+    speechLang: 'id-ID',
+    script: null,
+    summary:
+      'Para penari Gayo duduk berbanjar, menepuk dada dan tangan sambil bernyanyi. Nyanyiannya punya lima cara, masing-masing dengan nama sendiri.',
+    contentLocal: lines(
+      'Rengum',
+      'Dering',
+      'Redet',
+      'Syekh',
+      'Saur',
+    ),
+    contentId: lines(
+      'Auman yang diawali oleh pengangkat, pemimpin tari.',
+      'Rengum yang segera diikuti semua penari.',
+      'Lagu singkat bersuara pendek dari seorang penari di bagian tengah.',
+      'Lagu seorang penari dengan suara panjang dan melengking, tanda gerak akan berubah.',
+      'Lagu yang diulang bersama setelah penari tunggal selesai.',
+    ),
+    sourceName: 'UNESCO, Saman dance (Warisan Budaya Takbenda)',
+    sourceUrl:
+      'https://ich.unesco.org/en/USL/saman-dance-00509',
+    recordedYear: 2011,
+    licenseType: TEAM_TEXT,
+    quiz: [
+      {
+        question: 'Dari masyarakat mana Tari Saman berasal?',
+        options: ['Gayo', 'Batak', 'Nias', 'Mentawai'],
+        answerIndex: 0,
+        explanation: 'Saman adalah tari rakyat suku Gayo di Aceh.',
+      },
+      {
+        question: 'Apa tanda yang dibawa nyanyian "syekh"?',
+        options: ['Tari sudah selesai', 'Penonton boleh ikut', 'Gerak akan berubah', 'Penari harus berdiri'],
+        answerIndex: 2,
+        explanation: 'Suaranya panjang dan melengking supaya semua penari siap berganti gerak.',
+      },
+      {
+        question: 'Cara melagukan mana yang diulang bersama-sama?',
+        options: ['Rengum', 'Saur', 'Redet', 'Syekh'],
+        answerIndex: 1,
+        explanation: 'Saur dinyanyikan bersama setelah penari tunggal selesai.',
+      },
+    ],
+  },
+  {
+    slug: 'pacu-jalur',
+    title: 'Pacu Jalur di Batang Kuantan',
+    category: 'Tradisi',
+    region: 'Riau',
+    language: 'Melayu Kuantan',
+    speechLang: 'id-ID',
+    script: null,
+    summary:
+      'Perahu dari satu batang kayu utuh beradu cepat di Kuantan Singingi. Teks bahasa daerahnya masih kami cari.',
+    contentLocal: '',
+    contentId: lines(
+      'Pacu Jalur adalah lomba dayung perahu di Kabupaten Kuantan Singingi, Riau.',
+      'Perahunya disebut jalur dan dibuat dari satu batang kayu utuh.',
+      'Lombanya berlangsung setiap tahun di Sungai Batang Kuantan.',
+      'Dulu jalur adalah alat angkut warga menyusuri sungai.',
+    ),
+    sourceName: 'Wikipedia bahasa Indonesia, Pacu jalur',
+    sourceUrl:
+      'https://id.wikipedia.org/wiki/Pacu_jalur',
+    recordedYear: 2014,
+    licenseType: TEAM_TEXT,
+    quiz: [
+      {
+        question: 'Apa yang disebut "jalur" dalam lomba ini?',
+        options: ['Lintasan lomba', 'Perahunya', 'Dayungnya', 'Tepian sungai'],
+        answerIndex: 1,
+        explanation: 'Jalur adalah nama perahunya.',
+      },
+      {
+        question: 'Di sungai mana Pacu Jalur diadakan?',
+        options: ['Musi', 'Siak', 'Batang Kuantan', 'Batang Hari'],
+        answerIndex: 2,
+        explanation: 'Sungai Batang Kuantan melewati Teluk Kuantan, pusat perayaannya.',
+      },
+      {
+        question: 'Sebelum menjadi perahu lomba, jalur dipakai untuk apa?',
+        options: ['Alat angkut', 'Rumah', 'Panggung', 'Jembatan'],
+        answerIndex: 0,
+        explanation: 'Warga memakainya untuk menyusuri Batang Kuantan.',
+      },
+    ],
+  },
+  {
+    slug: 'seloko-jambi',
+    title: 'Seloko, petuah berima dari Jambi',
+    category: 'Bahasa & Audio',
+    region: 'Jambi',
+    language: 'Melayu Jambi',
+    speechLang: 'id-ID',
+    script: null,
+    summary:
+      'Seloko diucapkan dalam upacara adat, terutama pernikahan. Isinya nasihat dan aturan, dibungkus perumpamaan.',
+    contentLocal: lines(
+      'Titian teras batanggo batu,',
+      'cermin yang tidak kabur,',
+      'lantak nan tidak goyah,',
+      'dak lapuk dek hujan, dak lekang dek panas.',
+    ),
+    contentId: lines(
+      'Titian dari kayu teras, tangganya batu,',
+      'cermin yang tidak pernah buram,',
+      'patok yang tidak goyah,',
+      'tidak lapuk oleh hujan, tidak retak oleh panas.',
+    ),
+    sourceName: 'Wikipedia bahasa Indonesia, Seloko Jambi',
+    sourceUrl:
+      'https://id.wikipedia.org/wiki/Seloko_Jambi',
+    recordedYear: null,
+    licenseType: PUBLIC_DOMAIN,
+    quiz: [
+      {
+        question: 'Sifat apa yang dimiliki semua perumpamaan di atas?',
+        options: ['Kokoh dan tidak berubah', 'Indah tetapi rapuh', 'Mahal dan langka', 'Cepat bergerak'],
+        answerIndex: 0,
+        explanation: 'Kayu teras, batu, dan patok yang tidak goyah menggambarkan adat yang teguh.',
+      },
+      {
+        question: 'Apa arti "dak" dalam bahasa Melayu Jambi?',
+        options: ['Dan', 'Tidak', 'Seperti', 'Selalu'],
+        answerIndex: 1,
+        explanation: '"Dak lapuk" berarti tidak lapuk.',
+      },
+      {
+        question: 'Dalam acara apa seloko sering diucapkan?',
+        options: ['Lomba perahu', 'Panen ikan', 'Upacara pernikahan', 'Pasar malam'],
+        answerIndex: 2,
+        explanation: 'Seloko lazim dibawakan dalam upacara adat, termasuk pernikahan.',
+      },
+    ],
+  },
+  {
+    slug: 'aksara-rejang',
+    title: 'Kaganga, aksara Rejang',
+    category: 'Naskah',
+    region: 'Bengkulu',
+    language: 'Rejang',
+    speechLang: 'id-ID',
+    script: 'ꤰꤱꤲ',
+    summary:
+      'Garisnya tajam dan tegas. Namanya diambil dari tiga bunyi pertamanya: ka, ga, nga.',
+    contentLocal: lines(
+      'ꤰ ꤱ ꤲ (ka, ga, nga)',
+      'ꤳ ꤴ ꤵ (ta, da, na)',
+      'ꤶ ꤷ ꤸ (pa, ba, ma)',
+      'ꤹ ꤺ ꤻ (ca, ja, nya)',
+    ),
+    contentId: lines(
+      'Bunyi dari langit-langit belakang mulut.',
+      'Bunyi dari ujung lidah.',
+      'Bunyi dari kedua bibir.',
+      'Bunyi dari langit-langit keras.',
+    ),
+    sourceName: 'Standar Unicode, blok Rejang (U+A930)',
+    sourceUrl:
+      'https://www.unicode.org/charts/PDF/UA930.pdf',
+    recordedYear: null,
+    licenseType: TEAM_TEXT,
+    quiz: [
+      {
+        question: 'Dari mana nama "Kaganga" berasal?',
+        options: ['Nama raja', 'Tiga bunyi pertama aksaranya', 'Nama sungai', 'Alat tulisnya'],
+        answerIndex: 1,
+        explanation: 'Tiga aksara pertama dibaca ka, ga, nga.',
+      },
+      {
+        question: 'Aksara mana yang dibaca "ma"?',
+        options: ['ꤰ', 'ꤳ', 'ꤸ', 'ꤲ'],
+        answerIndex: 2,
+        explanation: 'ꤸ menutup baris bunyi bibir: pa, ba, ma.',
+      },
+      {
+        question: 'Baris "ta, da, na" bunyinya berasal dari mana?',
+        options: ['Ujung lidah', 'Kedua bibir', 'Tenggorokan', 'Hidung saja'],
+        answerIndex: 0,
+        explanation: 'Ucapkan pelan-pelan: ujung lidah menyentuh belakang gigi.',
+      },
+    ],
+  },
+  {
+    slug: 'songket-palembang',
+    title: 'Songket Palembang dan nama motifnya',
+    category: 'Kriya',
+    region: 'Sumatera Selatan',
+    language: 'Melayu Palembang',
+    speechLang: 'id-ID',
+    script: null,
+    summary:
+      'Benang emas diselipkan dengan tangan di sela benang tenun. Puluhan motifnya punya nama, tiga di antaranya ada di sini.',
+    contentLocal: lines(
+      'Bungo Intan',
+      'Nampan Perak',
+      'Nago Besaung',
+    ),
+    contentId: lines(
+      'Bunga intan',
+      'Baki dari perak',
+      'Naga yang bertarung',
+    ),
+    sourceName: 'Wikipedia bahasa Indonesia, Songket',
+    sourceUrl:
+      'https://id.wikipedia.org/wiki/Songket',
+    recordedYear: null,
+    licenseType: TEAM_TEXT,
+    quiz: [
+      {
+        question: 'Benang apa yang membuat songket berkilau?',
+        options: ['Benang emas dan perak', 'Benang wol', 'Serat nanas', 'Benang rami'],
+        answerIndex: 0,
+        explanation: 'Benang logam menimbulkan kilau di atas kain dasarnya.',
+      },
+      {
+        question: 'Apa arti "Nago Besaung"?',
+        options: ['Naga tidur', 'Naga terbang', 'Naga yang bertarung', 'Naga kembar'],
+        answerIndex: 2,
+        explanation: '"Nago" berarti naga, "besaung" berarti berlaga.',
+      },
+      {
+        question: 'Bagaimana benang emas dimasukkan ke kain?',
+        options: ['Dicat', 'Diselipkan saat menenun', 'Ditempel lem', 'Dicap'],
+        answerIndex: 1,
+        explanation: 'Penenun mengait sejumput benang, lalu menyelipkan benang emas.',
+      },
+    ],
+  },
+  {
+    slug: 'piil-pesenggiri',
+    title: 'Piil Pesenggiri, harga diri orang Lampung',
+    category: 'Tradisi',
+    region: 'Lampung',
+    language: 'Lampung',
+    speechLang: 'id-ID',
+    script: null,
+    summary:
+      'Harga diri dalam adat Lampung dijaga lewat empat sikap kepada orang lain.',
+    contentLocal: lines(
+      'Juluk adok',
+      'Nemui nyimah',
+      'Nengah nyappur',
+      'Sakai sambayan',
+    ),
+    contentId: lines(
+      'Memiliki gelar dan menjaga nama baiknya.',
+      'Ramah dan terbuka menerima tamu.',
+      'Bergaul dan ikut bermasyarakat.',
+      'Tolong-menolong dan bergotong royong.',
+    ),
+    sourceName: 'Wikipedia bahasa Indonesia, Piil Pesenggiri',
+    sourceUrl:
+      'https://id.wikipedia.org/wiki/Piil_Pesenggiri',
+    recordedYear: null,
+    licenseType: TEAM_TEXT,
+    quiz: [
+      {
+        question: 'Sikap mana yang berarti gotong royong?',
+        options: ['Juluk adok', 'Nemui nyimah', 'Nengah nyappur', 'Sakai sambayan'],
+        answerIndex: 3,
+        explanation: 'Sakai sambayan adalah saling membantu.',
+      },
+      {
+        question: '"Nemui nyimah" tampak ketika seseorang melakukan apa?',
+        options: ['Menerima tamu dengan ramah', 'Bekerja sendirian', 'Menyimpan rahasia', 'Berburu di hutan'],
+        answerIndex: 0,
+        explanation: '"Nemui" berkaitan dengan bertamu dan menerima tamu.',
+      },
+      {
+        question: 'Piil Pesenggiri terutama berbicara tentang apa?',
+        options: ['Cara bertani', 'Harga diri dan kehormatan', 'Cara menenun', 'Musim hujan'],
+        answerIndex: 1,
+        explanation: 'Piil berkaitan dengan kehormatan dan harga diri.',
+      },
+    ],
+  },
+  {
+    slug: 'buang-jung',
+    title: 'Buang Jung, perahu kecil untuk laut',
+    category: 'Tradisi',
+    region: 'Kepulauan Bangka Belitung',
+    language: 'Sawang',
+    speechLang: 'id-ID',
+    script: null,
+    summary:
+      'Menjelang musim barat, suku Sawang melepas perahu berisi persembahan ke laut. Teks bahasa daerahnya masih kami cari.',
+    contentLocal: '',
+    contentId: lines(
+      'Buang jung berarti melepaskan perahu ke laut.',
+      'Perahu kecilnya dihiasi daun kelapa dan diisi persembahan.',
+      'Upacara ini menghormati leluhur dan memohon keselamatan saat melaut.',
+      'Selama upacara, nelayan tidak menangkap ikan dan tidak menebang pohon.',
+    ),
+    sourceName: 'Wikipedia bahasa Indonesia, Buang jung',
+    sourceUrl:
+      'https://id.wikipedia.org/wiki/Buang_jung',
+    recordedYear: 2016,
+    licenseType: TEAM_TEXT,
+    quiz: [
+      {
+        question: 'Apa arti "jung" dalam nama upacara ini?',
+        options: ['Perahu', 'Pulau', 'Ombak', 'Jala'],
+        answerIndex: 0,
+        explanation: 'Jung adalah perahu yang dilepas ke laut.',
+      },
+      {
+        question: 'Apa yang dilarang selama upacara?',
+        options: ['Bernyanyi', 'Memasak', 'Menangkap ikan', 'Berkumpul'],
+        answerIndex: 2,
+        explanation: 'Laut dan hutan diistirahatkan selama upacara.',
+      },
+      {
+        question: 'Kapan Buang Jung diadakan?',
+        options: ['Saat panen padi', 'Menjelang musim barat', 'Setiap Jumat', 'Pada tahun baru'],
+        answerIndex: 1,
+        explanation: 'Upacara ini mendahului musim ketika ombak besar datang.',
+      },
+    ],
+  },
+]

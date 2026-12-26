@@ -154,7 +154,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Buka http://localhost:3000. Tabel dan 12 arsip awal dibuat otomatis di `data/opus.db` saat halaman pertama dibuka.
+Buka http://localhost:3000. Tabel dan 40 arsip awal dari 38 provinsi dibuat otomatis di `data/opus.db` saat halaman pertama dibuka.
 
 | Variabel di `.env.local` | Keterangan |
 | --- | --- |
@@ -219,7 +219,7 @@ Tanpa Turso, situs tetap berjalan di Vercel tetapi akun, pinjaman, dan kontribus
 
 ## Catatan pelafalan
 
-Bila belum ada rekaman kontributor, teks dibacakan suara sintetis dari perangkat pembaca. Jika suara bahasa daerahnya tidak tersedia, dipakai suara Indonesia dan halaman memberi tahu hal itu.
+Setiap baris koleksi awal, juga bab pertama tiap buku, punya berkas suara sintetis di `public/suara`. Suara itu dibuat sekali dengan `edge-tts`, jadi bisa diputar di peramban apa pun. Teks Jawa, Sunda, dan Melayu memakai suara bahasanya sendiri; bahasa lain memakai suara Indonesia dan halaman memberi tahu hal itu. Kiriman warga yang belum punya rekaman dibacakan suara dari perangkat pembaca.
 
 ## Sumber dan lisensi pihak ketiga
 

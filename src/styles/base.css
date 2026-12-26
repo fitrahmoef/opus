@@ -15,7 +15,7 @@
 
   --gutter: clamp(1rem, 4vw, 3.5rem);
   --display: var(--font-display), serif;
-  --body: var(--font-body), var(--font-javanese), var(--font-buginese), sans-serif;
+  --body: var(--font-body), var(--font-javanese), var(--font-buginese), var(--font-rejang), sans-serif;
 }
 
 .cat-naskah {
