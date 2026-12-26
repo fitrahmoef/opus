@@ -8,7 +8,7 @@ import { findNarration } from '@/lib/narration'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Jelajah planet Nusantara',
-  description: 'Berjalan dan berlayar ke tujuh pulau, sentuh pamerannya, dan kumpulkan bilah lontar.',
+  description: 'Berjalan dan berlayar dari Sumatra sampai Papua, sentuh pamerannya, dan kumpulkan bilah lontar.',
 }
 
 export default async function ExplorationPage() {

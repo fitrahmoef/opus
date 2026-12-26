@@ -8,8 +8,8 @@ import {
   type Obstacle,
 } from '@/immersive/world/terrain'
 
-const WALK_SPEED = 4
-const SAIL_SPEED = 6
+const WALK_SPEED = 4.6
+const SAIL_SPEED = 9
 const ARRIVAL_DISTANCE = 0.15
 const STUCK_SECONDS = 0.8
 
@@ -21,13 +21,13 @@ export interface WalkerInput {
 }
 
 /** Posisi dan arah hadap pemain di permukaan planet, tanpa urusan gambar. */
-export function createWalker(start: Vector3, islands: readonly Vector3[], obstacles: readonly Obstacle[]) {
+export function createWalker(start: Vector3, obstacles: readonly Obstacle[]) {
   const position = start.clone()
-  const facing = tangentToward(start, islands[0])
+  const facing = tangentToward(start, new Vector3(0, 1, 0))
   let goal: Vector3 | null = null
   let stuckFor = 0
 
-  const isSailing = () => shoreDistance(position, islands) < -0.012
+  const isSailing = () => shoreDistance(position) < -0.012
 
   function advance(tangent: Vector3, distance: number, ignoresObstacles: boolean) {
     const next = stepOnSphere(position, tangent, distance)

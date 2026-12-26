@@ -11,11 +11,13 @@ import { createRandom, type Exhibit } from '@/immersive/toolkit'
 import { BUILDINGS } from '@/immersive/world/buildings'
 import { createFigure, type FigureColors } from '@/immersive/world/figure'
 import { createPlant, type PlantKind } from '@/immersive/world/flora'
-import { PLANET_RADIUS, stationDirection, stepOnSphere, type Obstacle } from '@/immersive/world/terrain'
+import { PLANET_RADIUS, regionAt, REGIONS, shoreDistance, stationDirection, stepOnSphere, type Obstacle } from '@/immersive/world/terrain'
 
 const STANDING_DISTANCE = 2.7
 const PLANT_ATTEMPTS = 40
 const PLANTS_PER_ISLAND = 9
+const WILD_PLANTS = 44
+const WILD_ATTEMPTS = 3000
 
 interface IslandStyle {
   building: [x: number, z: number, turn: number]
@@ -88,7 +90,7 @@ export function createIslands(scriptFont: string, playNote: (frequency: number) 
   const buildings: THREE.Object3D[] = []
 
   const islands = STATIONS.map(({ slug }, index): Island => {
-    const direction = stationDirection(index, STATIONS.length)
+    const direction = stationDirection(slug)
     const frame = createFrame(direction)
     const style = STYLES[slug]
 
@@ -108,7 +110,7 @@ export function createIslands(scriptFont: string, playNote: (frequency: number) 
     obstacles.push({ center: keeperDirection, radius: 0.45 })
     group.add(exhibit.group, building, keeper.group)
 
-    for (const plant of scatterPlants(index, style)) {
+    for (const plant of scatterPlants(index, style, (x, z) => shoreDistance(directionAt(frame, x, z)) > 0.02)) {
       obstacles.push({ center: place(plant.object, frame, plant.x, plant.z, plant.turn), radius: 0.4 })
       group.add(plant.object)
     }
@@ -125,11 +127,15 @@ export function createIslands(scriptFont: string, playNote: (frequency: number) 
       },
     }
   })
+  for (const { object, direction } of scatterWilds(islands.map((island) => island.direction))) {
+    obstacles.push({ center: direction, radius: 0.4 })
+    group.add(object)
+  }
   group.updateMatrixWorld(true)
   return { group, islands, obstacles, buildings }
 }
 
-function scatterPlants(seed: number, style: IslandStyle) {
+function scatterPlants(seed: number, style: IslandStyle, isDry: (x: number, z: number) => boolean) {
   const random = createRandom(seed * 97 + 13)
   const [buildingX, buildingZ] = style.building
   const plants: { object: THREE.Object3D; x: number; z: number; turn: number }[] = []
@@ -143,9 +149,36 @@ function scatterPlants(seed: number, style: IslandStyle) {
     const isInFront = z > 0 && Math.abs(x) < 2.8
     const isInBuilding = Math.hypot(x - buildingX, z - buildingZ) < 2.1
     const isCrowded = plants.some((plant) => Math.hypot(x - plant.x, z - plant.z) < 1)
-    if (isInFront || isInBuilding || isCrowded) continue
+    if (isInFront || isInBuilding || isCrowded || !isDry(x, z)) continue
     const kind = style.plants[Math.floor(random() * style.plants.length)]
     plants.push({ object: createPlant(kind, 0.75 + random() * 0.4), x, z, turn: random() * Math.PI * 2 })
   }
   return plants
+}
+
+const WILD_KINDS: Record<string, PlantKind[]> = {
+  sumatra: ['pine', 'tree', 'palm'],
+  jawa: ['tree', 'bamboo'],
+  papua: ['pine', 'tree'],
+}
+
+/** Pohon di daratan yang tidak punya pameran, supaya semua pulau tampak hidup. */
+function scatterWilds(stations: readonly THREE.Vector3[]) {
+  const random = createRandom(712)
+  const wilds: { object: THREE.Object3D; direction: THREE.Vector3 }[] = []
+  for (let attempt = 0; attempt < WILD_ATTEMPTS && wilds.length < WILD_PLANTS; attempt += 1) {
+    const y = random() * 1.8 - 0.9
+    const angle = random() * Math.PI * 2
+    const spread = Math.sqrt(1 - y * y)
+    const direction = new THREE.Vector3(Math.cos(angle) * spread, y, Math.sin(angle) * spread)
+    const isFarFrom = (other: THREE.Vector3, distance: number) => other.angleTo(direction) * PLANET_RADIUS > distance
+    if (shoreDistance(direction) < 0.03) continue
+    if (!stations.every((station) => isFarFrom(station, 6.5))) continue
+    if (!wilds.every((wild) => isFarFrom(wild.direction, 1.8))) continue
+    const kinds = WILD_KINDS[REGIONS[regionAt(direction)]] ?? ['palm', 'tree']
+    const object = createPlant(kinds[Math.floor(random() * kinds.length)], 0.9 + random() * 0.6)
+    place(object, createFrame(direction), 0, 0, random() * Math.PI * 2)
+    wilds.push({ object, direction })
+  }
+  return wilds
 }

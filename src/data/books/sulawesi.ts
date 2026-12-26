@@ -61,7 +61,7 @@ Setiap 23 Januari Gorontalo memperingati Hari Patriotik. Pada 2003 Nani Wartabon
     title: 'Arca-arca Lembah Bada',
     province: 'Sulawesi Tengah',
     genre: 'Sejarah',
-    source: { name: 'KPKNL Palu, Merenda Sejarah di Lembah Bada', url: 'https://www.djkn.kemenkeu.go.id/kpknl-palu/baca-artikel/16571/Merenda-Sejarah-di-Lembah-Bada.html' },
+    source: { name: 'Wikipedia bahasa Indonesia, Lembah Bada', url: 'https://id.wikipedia.org/wiki/Lembah_Bada' },
     summary: 'Batu berwajah bulat berdiri miring di padang rumput, dan belum ada yang tahu pasti siapa pembuatnya.',
     chapters: [
       {

@@ -7,7 +7,7 @@ export interface StationConfig {
   outcome: string
 }
 
-/** Urutan ini juga urutan pulau di planet, lihat stationDirection di world/terrain.ts. */
+/** Urutannya mengelilingi planet sekali jalan. Letaknya diatur di world/nusantara.ts. */
 export const STATIONS = [
   {
     slug: 'angklung',
@@ -24,13 +24,6 @@ export const STATIONS = [
     outcome: 'Bagian yang tertutup malam menolak warna, lalu motifnya muncul.',
   },
   {
-    slug: 'noken-papua',
-    label: 'Noken',
-    hint: 'Tas ini dirajut tangan, tanpa jahitan.',
-    action: 'Ayunkan noken',
-    outcome: 'Jaringnya melar mengikuti isi, dari umbi sampai buku.',
-  },
-  {
     slug: 'hanacaraka',
     label: 'Lontar',
     hint: 'Bilahnya masih terikat tali.',
@@ -38,18 +31,25 @@ export const STATIONS = [
     outcome: 'Baris pertamanya terbaca: hana caraka, ada dua utusan.',
   },
   {
-    slug: 'dalihan-na-tolu',
-    label: 'Dalihan',
-    hint: 'Periuk ini ditopang tiga batu.',
-    action: 'Angkat satu batu',
-    outcome: 'Tanpa satu batu, periuknya miring. Ketiganya sama penting.',
-  },
-  {
     slug: 'subak-tri-hita-karana',
     label: 'Subak',
     hint: 'Sawah di bawah menunggu giliran air.',
     action: 'Alirkan air',
     outcome: 'Air turun dari petak ke petak sampai semua kebagian.',
+  },
+  {
+    slug: 'noken-papua',
+    label: 'Noken',
+    hint: 'Tas ini dirajut tangan, tanpa jahitan.',
+    action: 'Ayunkan noken',
+    outcome: 'Jaringnya melar mengikuti isi, dari umbi sampai buku.',
+  },
+  {
+    slug: 'dalihan-na-tolu',
+    label: 'Dalihan',
+    hint: 'Periuk ini ditopang tiga batu.',
+    action: 'Angkat satu batu',
+    outcome: 'Tanpa satu batu, periuknya miring. Ketiganya sama penting.',
   },
   {
     slug: 'pantun-gunung-daik',

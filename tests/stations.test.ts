@@ -1,10 +1,12 @@
 import { Vector3 } from 'three'
 import { expect, test } from 'vitest'
 import { SEED_ARCHIVES } from '@/data/seed'
-import { STATIONS, stepStation } from '@/immersive/stations'
+import { STATIONS, stepStation, type StationSlug } from '@/immersive/stations'
 import {
   avoidObstacles,
   PLANET_RADIUS,
+  regionAt,
+  REGIONS,
   shoreDistance,
   stationDirection,
   stepOnSphere,
@@ -12,7 +14,7 @@ import {
 } from '@/immersive/world/terrain'
 import { createWalker } from '@/immersive/world/walker'
 
-const islands = STATIONS.map((_, index) => stationDirection(index, STATIONS.length))
+const islands = STATIONS.map(({ slug }) => stationDirection(slug))
 
 test('setiap pameran punya arsip di koleksi awal', () => {
   const slugs = SEED_ARCHIVES.map((archive) => archive.slug)
@@ -25,12 +27,12 @@ test('navigasi berputar dari ujung ke awal dan sebaliknya', () => {
   expect(stepStation(0, -1, 7)).toBe(6)
 })
 
-test('setiap pulau dipisahkan laut', () => {
+test('setiap pameran di daratan dan cukup berjauhan', () => {
   islands.forEach((island, index) => {
-    expect(shoreDistance(island, islands)).toBeGreaterThan(0)
+    expect(shoreDistance(island)).toBeGreaterThan(0)
     for (const other of islands.slice(index + 1)) {
-      // Jari-jari pulau terlebar sekitar 0,457 radian, termasuk lekuk pantainya.
-      expect(island.angleTo(other)).toBeGreaterThan(2 * 0.457)
+      // Panel terbuka dalam jarak 4,2, jadi dua pameran tidak boleh berebut pengunjung.
+      expect(island.angleTo(other) * PLANET_RADIUS).toBeGreaterThan(2 * 4.2)
     }
   })
 })
@@ -52,7 +54,7 @@ test('pemain tidak bisa berdiri di dalam penghalang', () => {
 test('perjalanan otomatis sampai ke semua pulau walau jalurnya terhalang', () => {
   const obstacles = islands.map((center) => ({ center, radius: 1.75 }))
   const standing = islands.map((island) => stepOnSphere(island, tangentToward(island, new Vector3(0.3, 0.5, 0.8)), 2.7))
-  const walker = createWalker(standing[0], islands, obstacles)
+  const walker = createWalker(standing[0], obstacles)
 
   for (const target of standing) {
     walker.setGoal(target)
@@ -60,4 +62,28 @@ test('perjalanan otomatis sampai ke semua pulau walau jalurnya terhalang', () =>
     expect(walker.isTraveling()).toBe(false)
     expect(walker.position.angleTo(target) * PLANET_RADIUS).toBeLessThan(0.3)
   }
+})
+
+test('pameran berada di wilayah asalnya', () => {
+  const regions = Object.fromEntries(STATIONS.map(({ slug }) => [slug, REGIONS[regionAt(stationDirection(slug))]]))
+  expect(regions).toEqual({
+    angklung: 'jawa',
+    'batik-tulis': 'jawa',
+    'noken-papua': 'papua',
+    hanacaraka: 'jawa',
+    'dalihan-na-tolu': 'sumatra',
+    'subak-tri-hita-karana': 'bali',
+    'pantun-gunung-daik': 'lingga',
+  })
+})
+
+test('laut memisahkan Sumatra dari Jawa dan Jawa dari Bali', () => {
+  const hasSeaBetween = (from: StationSlug, to: StationSlug) => {
+    const start = stationDirection(from)
+    const path = Array.from({ length: 60 }, (_, step) => start.clone().lerp(stationDirection(to), step / 59).normalize())
+    return path.some((point) => shoreDistance(point) < 0)
+  }
+  expect(hasSeaBetween('angklung', 'dalihan-na-tolu')).toBe(true)
+  expect(hasSeaBetween('hanacaraka', 'subak-tri-hita-karana')).toBe(true)
+  expect(hasSeaBetween('angklung', 'batik-tulis')).toBe(false)
 })

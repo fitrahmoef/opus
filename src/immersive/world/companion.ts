@@ -30,7 +30,7 @@ export interface CompanionInput {
 }
 
 /** Harimau yang mengikuti pemain, lalu menoleh ke pengunjung saat berhenti. */
-export function createCompanion(islands: readonly THREE.Vector3[], obstacles: readonly Obstacle[]) {
+export function createCompanion(obstacles: readonly Obstacle[]) {
   const tiger = createTiger()
   const { group } = tiger
   const heading = new THREE.Vector3(0, 0, 1)
@@ -51,8 +51,8 @@ export function createCompanion(islands: readonly THREE.Vector3[], obstacles: re
       ),
     )
     // Di tepi pantai, pilih sisi yang masih daratan.
-    const dry = spots.find((spot) => shoreDistance(spot, islands) > 0) ?? position.clone()
-    return dry.multiplyScalar(Math.max(SEA_RADIUS, groundRadius(shoreDistance(dry, islands))))
+    const dry = spots.find((spot) => shoreDistance(spot) > 0) ?? position.clone()
+    return dry.multiplyScalar(Math.max(SEA_RADIUS, groundRadius(shoreDistance(dry))))
   }
 
   return {

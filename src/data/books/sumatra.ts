@@ -228,7 +228,7 @@ Awal Juli para pemimpin kembali ke Yogyakarta. Pesanggrahan Menumbing kini dapat
     title: 'Ular Ndaung dan Si Bungsu',
     province: 'Bengkulu',
     genre: 'Cerita rakyat',
-    source: { name: 'SEAsite, Northern Illinois University', url: 'https://seasite.niu.edu/Indonesian/Budaya_Bangsa/Cerita_Rakyat/Bengkulu_default.htm' },
+    source: { name: 'DaerahKita, Ular N\'daung dan Si Bungsu', url: 'https://daerahkita.com/cerita-rakyat/artikel/243/ular-n-daung-dan-si-bungsu-cerita-rakyat-bengkulu' },
     summary: 'Demi menyembuhkan ibunya, anak bungsu meminta bara api kepada ular penjaga gunung.',
     chapters: [
       {

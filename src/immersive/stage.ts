@@ -12,7 +12,7 @@ import { createWalker } from '@/immersive/world/walker'
 const NEAR_DISTANCE = 4.2
 const DRAG_TOLERANCE_PX = 6
 const WIDE_LAYOUT_PX = 800
-const ORBIT_DISTANCE = 52
+const ORBIT_DISTANCE = 69
 const BLEND_SECONDS = { arrival: 2.6, focus: 1 }
 const FOLLOW = { height: 3.1, distance: 5.6, lookAhead: 1.4, closest: 0.35 }
 
@@ -67,11 +67,10 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   scene.background = new THREE.Color('#2f3f96')
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 160)
   const { group: islandGroup, islands, obstacles, buildings } = createIslands(options.scriptFont, options.playNote)
-  const directions = islands.map((island) => island.direction)
-  const planet = createPlanet(directions)
+  const planet = createPlanet(islands.map((island) => island.direction))
   const player = createPlayer()
-  const companion = createCompanion(directions, obstacles)
-  const walker = createWalker(islands[0].standing, directions, obstacles)
+  const companion = createCompanion(obstacles)
+  const walker = createWalker(islands[0].standing, obstacles)
   walker.face(islands[0].direction)
 
   const sun = new THREE.DirectionalLight('#fff3dc', 2.6)
@@ -117,8 +116,9 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
 
   function getTargetView(): View {
     if (mode === 'orbit') {
-      const angle = time * 0.08
-      const eye = new THREE.Vector3(Math.cos(angle), 0.45, Math.sin(angle)).normalize().multiplyScalar(ORBIT_DISTANCE)
+      // Dimulai di atas Jawa, lalu berputar ke arah Papua.
+      const angle = 1.8 - time * 0.08
+      const eye = new THREE.Vector3(Math.cos(angle), 0.08, Math.sin(angle)).normalize().multiplyScalar(ORBIT_DISTANCE)
       return createView(eye, new THREE.Vector3(), new THREE.Vector3(0, 1, 0))
     }
     if (mode === 'focus' && near !== null) {
@@ -220,7 +220,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
     }
 
     const isSailing = walker.isSailing()
-    const height = isSailing ? SEA_RADIUS : groundRadius(shoreDistance(walker.position, directions))
+    const height = isSailing ? SEA_RADIUS : groundRadius(shoreDistance(walker.position))
     player.update(time, isMoving ? 1 : 0, isSailing)
     const right = walker.position.clone().cross(walker.facing)
     const upright = new THREE.Quaternion().setFromRotationMatrix(
