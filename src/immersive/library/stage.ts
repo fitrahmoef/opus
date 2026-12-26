@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { createCanvas, DRAG_TOLERANCE_PX, getPointer, getRotation, startLoop, turnToward, UP, WIDE_LAYOUT_PX } from '@/immersive/canvas'
 import { createStroller, findNearShelf, getRoomBehind, isOnFloor, keepOnFloor } from '@/immersive/library/stroll'
+import { BOOK_SIZE } from '@/immersive/library/book'
 import { createRoom, type ShelfContent } from '@/immersive/library/room'
 import { createSteering } from '@/immersive/steering'
 import { approach, disposeScene } from '@/immersive/toolkit'
@@ -11,6 +12,8 @@ const EYE_HEIGHT = 1.78
 const VIEW_OFFSET = 2.5
 const HELD_DISTANCE = 1.75
 const COVER_ANGLE = 0.95
+// Punggung buku sempit untuk ujung jari, jadi ketukan di sebelahnya masih dihitung.
+const TOUCH_REACH = 0.24
 const TIGER_SPEED = 4.4
 const PLAYER_SCALE = 1.3
 const CAMERA_SPEED = { settle: 3, follow: 10 }
@@ -68,7 +71,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   scene.updateMatrixWorld(true)
 
   const lamps = cases.map(({ group }) => {
-    // Cahaya kecil di depan rak, supaya sampul tetap terang walau membelakangi matahari.
+    // Cahaya kecil di depan rak, supaya judul tetap terbaca walau membelakangi matahari.
     const light = new THREE.PointLight('#ffd9a0', 2, 6, 1.4)
     light.position.copy(group.localToWorld(new THREE.Vector3(0, 2.6, 2)))
     return light
@@ -152,19 +155,22 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
       item.amount = approach(item.amount, isHeld ? 1 : 0, speed * 1.5, delta)
       const { book, home, amount } = item
       if (!isHeld && amount < 0.004) {
-        home.add(book.group)
-        book.group.position.copy(home.userData.position as THREE.Vector3)
-        book.group.quaternion.identity()
+        home.parent?.add(book.group)
+        home.removeFromParent()
+        book.group.position.copy(home.position)
+        book.group.quaternion.copy(home.quaternion)
         book.setOpen(0)
         held.delete(slug)
         continue
       }
-      const start = home.localToWorld((home.userData.position as THREE.Vector3).clone())
+      const start = home.getWorldPosition(new THREE.Vector3())
       const startRotation = home.getWorldQuaternion(new THREE.Quaternion())
       book.group.position.lerpVectors(start, front, amount)
       book.group.position.y += Math.sin(time * 1.6) * 0.012 * amount
+      // Ditarik lurus dulu dari rak, baru diputar.
+      const turned = THREE.MathUtils.smoothstep(amount, 0.2, 0.9)
       const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.22 + Math.sin(time * 0.9) * 0.05, 0))
-      book.group.quaternion.slerpQuaternions(startRotation, camera.quaternion.clone().multiply(tilt), amount)
+      book.group.quaternion.slerpQuaternions(startRotation, camera.quaternion.clone().multiply(tilt), turned)
       book.setOpen(COVER_ANGLE * THREE.MathUtils.smoothstep(amount, 0.7, 1))
     }
   }
@@ -190,7 +196,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     tiger.animate(time, isMoving && !options.prefersReducedMotion ? 1 : 0, delta)
   }
 
-  // Di sela rak, supaya tidak menutupi sampul.
+  // Di sela rak, supaya tidak menutupi buku.
   function getStandingSpot(index: number): THREE.Vector3 {
     const { position } = cases[index].group
     const side = Math.sign(position.x)
@@ -256,7 +262,8 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     if (!book) return
     goTo(index)
     const home = new THREE.Group()
-    home.userData.position = book.group.position.clone()
+    home.position.copy(book.group.position)
+    home.quaternion.copy(book.group.quaternion)
     cases[index].group.add(home)
     home.updateMatrixWorld(true)
     scene.add(book.group)
@@ -272,13 +279,23 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     return undefined
   }
 
+  function findNearestBook(index: number, point: THREE.Vector3): string | undefined {
+    const { group, books } = cases[index]
+    const local = group.worldToLocal(point.clone())
+    const distanceTo = ({ group: { position } }: (typeof books)[number]) =>
+      Math.abs(position.y - local.y) > BOOK_SIZE.height / 2 ? Infinity : Math.abs(position.x - local.x)
+    const [nearest] = books.filter(({ slug }) => !held.has(slug)).sort((one, other) => distanceTo(one) - distanceTo(other))
+    return nearest && distanceTo(nearest) < TOUCH_REACH ? nearest.slug : undefined
+  }
+
   function pick(event: PointerEvent): { slug?: string; shelf?: number; isTiger?: boolean } {
     raycaster.setFromCamera(getPointer(event, canvas), camera)
     const heldGroups = [...held.values()].map(({ book }) => book.group)
     const hit = raycaster.intersectObjects([tiger.group, ...cases.map(({ group }) => group), ...heldGroups], true)[0]
     if (!hit) return {}
-    const slug = findOwner(hit.object, 'book')
     const shelfIndex = findOwner(hit.object, 'shelf')
+    const isTouch = event.pointerType !== 'mouse' && typeof shelfIndex === 'number'
+    const slug = findOwner(hit.object, 'book') ?? (isTouch ? findNearestBook(shelfIndex, hit.point) : undefined)
     return {
       slug: typeof slug === 'string' ? slug : undefined,
       shelf: typeof shelfIndex === 'number' ? shelfIndex : undefined,
@@ -330,7 +347,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     if (!wasClick) return
     const target = pick(event)
     if (target.isTiger) tiger.hop()
-    // Dari ujung lorong sampul masih terlalu kecil, jadi ketukan pertama mendekat ke raknya dulu.
+    // Dari ujung lorong bukunya masih terlalu kecil, jadi ketukan pertama mendekat ke raknya dulu.
     else if (target.shelf !== undefined && target.shelf !== shelf && target.shelf !== nearShelf) openShelf(target.shelf)
     else if (target.slug) {
       if (target.slug === heldSlug) return

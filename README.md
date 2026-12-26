@@ -26,7 +26,7 @@ Setiap arsip adalah satu bilah dalam bundel. Bilah bisa dicari, disaring menurut
 
 ### Ruang perpustakaan
 
-Enam rak berjejer di satu lorong, satu rak untuk tiap kawasan. Isinya 38 buku, satu dari setiap provinsi: cerita rakyat, sejarah, dan tradisi. Pengunjung berjalan di lorong bersama harimau Opus, dengan papan ketik di laptop atau joystick di ponsel. Di depan rak, ketuk sampul untuk mengambil bukunya.
+Enam rak berjejer di satu lorong, satu rak untuk tiap kawasan. Isinya 38 buku, satu dari setiap provinsi: cerita rakyat, sejarah, dan tradisi. Pengunjung berjalan di lorong bersama harimau Opus, dengan papan ketik di laptop atau joystick di ponsel. Buku yang bisa dipinjam berjejer di antara buku lain dan judulnya tertulis di punggungnya. Ketuk untuk mengambilnya.
 
 <img src="docs/gambar/perpustakaan.jpg" alt="Lorong perpustakaan 3D dengan enam rak dan jendela gunungan di ujungnya" width="100%">
 
@@ -34,7 +34,7 @@ Enam rak berjejer di satu lorong, satu rak untuk tiap kawasan. Isinya 38 buku, s
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/gambar/rak.jpg" alt="Rak Sulawesi dengan enam sampul menghadap depan"></td>
+    <td width="50%"><img src="docs/gambar/rak.jpg" alt="Rak Sulawesi penuh buku, enam di antaranya berjudul"></td>
     <td width="50%"><img src="docs/gambar/ambil-buku.jpg" alt="Buku Malin Kundang diambil dari rak dan mulai terbuka"></td>
   </tr>
 </table>
