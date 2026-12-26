@@ -6,7 +6,7 @@ export const JAWA_BOOKS: Book[] = [
     title: 'Legenda Tanjung Lesung',
     province: 'Banten',
     genre: 'Cerita rakyat',
-    source: { name: 'Cerita Legenda Rakyat, Hikayat Tanjung Lesung', url: 'https://ceritalegendarakyat.blogspot.com/2010/04/hikayat-tanjung-lesung-cerita-rakyat.html' },
+    source: { name: 'Good News From Indonesia, Legenda Tanjung Lesung', url: 'https://www.goodnewsfromindonesia.id/2023/12/26/kisah-raden-budog-dan-sri-poh-haci-dalam-legenda-tanjung-lesung' },
     summary: 'Seorang pengembara tidak mau berhenti menabuh lesung meski sudah diperingatkan.',
     chapters: [
       {
