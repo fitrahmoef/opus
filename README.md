@@ -46,22 +46,22 @@ Bab pertama setiap buku bebas dibaca. Untuk membaca sampai selesai atau mengundu
 <table>
   <tr>
     <td width="50%"><img src="docs/gambar/buku.jpg" alt="Halaman buku Laksamana Malahayati yang sedang dipinjam"></td>
-    <td width="50%"><img src="docs/gambar/pinjaman.jpg" alt="Daftar tiga buku pinjaman beserta tenggatnya"></td>
+    <td width="50%"><img src="docs/gambar/pinjaman.jpg" alt="Meja baca dengan dua buku pinjaman beserta sisa harinya"></td>
   </tr>
 </table>
 
 ### Planet Nusantara
 
-Tujuh pulau di satu planet kecil, bisa dijelajahi dengan berjalan dan berlayar. Harimau Opus ikut menemani. Setiap pameran bereaksi saat disentuh: angklung berbunyi, kain batik tercelup, bundel lontar terbuka.
+Kepulauan Indonesia dibungkus menjadi satu planet kecil, dari Sumatra sampai Papua, dan bisa dijelajahi dengan berjalan dan berlayar. Tujuh pamerannya berdiri di daerah asalnya. Garis pantainya diambil dari peta sungguhan; Jawa, Bali, dan Lingga diperbesar supaya pamerannya muat. Harimau Opus ikut menemani. Setiap pameran bereaksi saat disentuh: angklung berbunyi, kain batik tercelup, bundel lontar terbuka.
 
 <table>
   <tr>
     <td width="50%"><img src="docs/gambar/angklung.jpg" alt="Pemain dan harimau di depan pameran angklung"></td>
-    <td width="50%"><img src="docs/gambar/berlayar.jpg" alt="Pemain dan harimau berlayar ke pulau berikutnya"></td>
+    <td width="50%"><img src="docs/gambar/berlayar.jpg" alt="Pemain dan harimau berlayar menuju Gunung Daik"></td>
   </tr>
   <tr>
     <td><img src="docs/gambar/batik.jpg" alt="Kain batik bermotif kawung setelah dicelup"></td>
-    <td><img src="docs/gambar/lontar.jpg" alt="Pameran bundel lontar di depan candi"></td>
+    <td><img src="docs/gambar/lontar.jpg" alt="Bundel lontar terbuka dengan empat baris aksara Jawa"></td>
   </tr>
 </table>
 
@@ -94,7 +94,7 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | `/perpustakaan` | Ruang 3D dengan enam rak, ditambah daftar bukunya |
 | `/buku/[slug]` | Isi buku, peminjaman, dan unduhan PDF |
 | `/akun` | Masuk dan daftar. Setelah masuk: meja baca berisi pinjaman, sisa hari, saran bacaan, dan arsip tersimpan |
-| `/jelajah` | Planet 3D dengan tujuh pulau dan pameran interaktif |
+| `/jelajah` | Planet 3D berbentuk kepulauan Indonesia dengan tujuh pameran interaktif |
 | `/arsip/[slug]` | Teks daerah, terjemahan, pelafalan, dan asal-usul sumber |
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
 | `/kontribusi` | Formulir kiriman warga dan perekam suara |
@@ -114,7 +114,8 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | [Zod](https://zod.dev) | Memeriksa semua isian formulir di server |
 | [pdf-lib](https://pdf-lib.js.org) | Menyusun PDF buku saat diminta |
 | scrypt dan OpenID Connect | Menyimpan kata sandi dalam bentuk hash, dan masuk lewat Google |
-| Web Audio, Web Speech, MediaRecorder | Bunyi angklung, pelafalan, dan rekaman langsung dari peramban |
+| Web Audio, Web Speech, MediaRecorder | Bunyi angklung, pembacaan kiriman warga, dan rekaman langsung dari peramban |
+| edge-tts | Berkas pelafalan koleksi awal dan bab pertama buku, dibuat sekali sebelum rilis |
 | [Vitest](https://vitest.dev) dan [ESLint](https://eslint.org) | Pengujian aturan data dan pemeriksaan gaya kode |
 
 ### Aliran data
@@ -127,7 +128,7 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 src/app          halaman, server action, dan rute rekaman
 src/components   komponen antarmuka
 src/data         koleksi awal dan 38 buku
-src/immersive    planet 3D: medan, pulau, pameran, maskot, kamera, dan suara
+src/immersive    planet 3D: peta Nusantara, medan, pameran, maskot, kamera, dan suara
                  library/ berisi ruang perpustakaan dan bukunya
 src/lib          basis data, validasi, akun, pinjaman, PDF, dan logika katalog
 src/styles       gaya per bagian
@@ -223,4 +224,4 @@ Setiap baris koleksi awal, juga bab pertama tiap buku, punya berkas suara sintet
 
 ## Sumber dan lisensi pihak ketiga
 
-Sumber setiap arsip tercantum di halamannya. Isi 38 buku ditulis ulang dengan bahasa kami sendiri, dan sebagian mencantumkan bacaan lanjutan. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, dan Noto Sans Buginese memakai SIL Open Font License. Logo, motif, dan ilustrasi digambar untuk proyek ini.
+Sumber setiap arsip tercantum di halamannya. Isi 38 buku ditulis ulang dengan bahasa kami sendiri, dan sebagian mencantumkan bacaan lanjutan. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, Noto Sans Buginese, dan Noto Sans Rejang memakai SIL Open Font License. Garis pantai planet berasal dari Natural Earth, domain publik. Logo, motif, dan ilustrasi digambar untuk proyek ini.
