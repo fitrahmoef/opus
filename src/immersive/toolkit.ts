@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 export const PALETTE = {
   nila: '#232f72',
@@ -96,6 +97,24 @@ export function addMesh(
   mesh.receiveShadow = true
   parent.add(mesh)
   return mesh
+}
+
+/** Menggabungkan bagian model yang bahannya sama, supaya planet tetap lancar walau asetnya banyak. */
+export function mergeByMaterial(model: THREE.Group): THREE.Group {
+  const parts = new Map<THREE.Material, THREE.BufferGeometry[]>()
+  model.updateMatrixWorld(true)
+  model.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return
+    const geometry: THREE.BufferGeometry = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone()
+    object.geometry.dispose()
+    parts.set(object.material, [...(parts.get(object.material) ?? []), geometry.applyMatrix4(object.matrixWorld)])
+  })
+  const merged = new THREE.Group()
+  for (const [material, geometries] of parts) {
+    addMesh(merged, mergeGeometries(geometries), material)
+    for (const geometry of geometries) geometry.dispose()
+  }
+  return merged
 }
 
 /** Mendekati target tanpa bergantung pada laju bingkai. */

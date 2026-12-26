@@ -50,7 +50,7 @@ const GUIDES: Passage[] = [
     'Jelajah',
     '/jelajah',
     'planet jelajah 3d pameran main berjalan berlayar joystick',
-    'Halaman Jelajah berisi planet 3D berbentuk kepulauan Indonesia dengan tujuh pameran. Gerakkan tokoh dengan papan ketik di laptop atau joystick di ponsel.',
+    'Halaman Jelajah berisi planet 3D berbentuk kepulauan Indonesia dengan tujuh pameran dan aset budaya dari 38 provinsi. Pilih provinsinya di bagian bawah layar. Gerakkan tokoh dengan papan ketik di laptop atau joystick di ponsel.',
   ),
   guide(
     'Koleksi',

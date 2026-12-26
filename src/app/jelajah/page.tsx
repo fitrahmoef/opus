@@ -32,9 +32,9 @@ export default async function ExplorationPage() {
     archives
       .filter((archive) => STATIONS.some((station) => station.slug === archive.slug))
       .map((archive) => {
-        const { slug, title, summary, language, speechLang, contentLocal } = archive
+        const { slug, title, region, summary, language, speechLang, contentLocal } = archive
         const files = findNarration(archive)?.local
-        return [slug, { title, summary, language, speechLang, contentLocal, files }]
+        return [slug, { title, region, summary, language, speechLang, contentLocal, files }]
       }),
   )
   return <ExplorationLoader texts={texts} assets={placedAssets} />

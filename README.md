@@ -54,6 +54,8 @@ Bab pertama setiap buku bebas dibaca. Untuk membaca sampai selesai atau mengundu
 
 Kepulauan Indonesia dibungkus menjadi satu planet kecil, dari Sumatra sampai Papua, dan bisa dijelajahi dengan berjalan dan berlayar. Tujuh pamerannya berdiri di daerah asalnya. Garis pantainya diambil dari peta sungguhan; Jawa, Bali, dan Lingga diperbesar supaya pamerannya muat. Harimau Opus ikut menemani. Setiap pameran bereaksi saat disentuh: angklung berbunyi, kain batik tercelup, bundel lontar terbuka.
 
+Di antara pameran itu berdiri 31 aset budaya, sehingga ke-38 provinsi terwakili: jalur dari Riau, reog dari Jawa Timur, tongkonan dari Sulawesi Selatan, sampai patung bisj dari Papua Selatan. Pilih provinsinya di bagian bawah layar, lalu tokohnya berjalan ke sana.
+
 <table>
   <tr>
     <td width="50%"><img src="docs/gambar/angklung.jpg" alt="Pemain dan harimau di depan pameran angklung"></td>
@@ -64,6 +66,8 @@ Kepulauan Indonesia dibungkus menjadi satu planet kecil, dari Sumatra sampai Pap
     <td><img src="docs/gambar/lontar.jpg" alt="Bundel lontar terbuka dengan empat baris aksara Jawa"></td>
   </tr>
 </table>
+
+<img src="docs/gambar/pacu-jalur.jpg" alt="Pacu Jalur mewakili Provinsi Riau di planet" width="100%">
 
 ### Baca, dengar, lalu uji
 
@@ -88,7 +92,7 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 
 ### Situs diurus dari panel kurator
 
-Setelah masuk dengan nama pengguna dan kata sandi, kurator bisa menambah, mengubah, dan menghapus arsip serta buku, mengganti tulisan, warna, logo, dan motif, juga menaruh aset budaya baru di planet. Ada 14 bentuk 3D, dari rumah gadang sampai perahu pinisi, dan papan bergambar untuk aset yang bentuknya belum tersedia.
+Setelah masuk dengan nama pengguna dan kata sandi, kurator bisa menambah, mengubah, dan menghapus arsip serta buku, mengganti tulisan, warna, logo, dan motif, juga menaruh aset budaya baru di planet. Ada 38 bentuk 3D, dari rumah gadang sampai perahu pinisi, dan papan bergambar untuk aset yang bentuknya belum tersedia.
 
 <img src="docs/gambar/kontribusi.jpg" alt="Formulir kontribusi" width="100%">
 
@@ -104,13 +108,13 @@ Setelah masuk dengan nama pengguna dan kata sandi, kurator bisa menambah, mengub
 | `/perpustakaan` | Ruang 3D dengan enam rak, ditambah daftar bukunya |
 | `/buku/[slug]` | Isi buku, peminjaman, dan unduhan PDF |
 | `/akun` | Masuk dan daftar. Setelah masuk: meja baca berisi pinjaman, sisa hari, saran bacaan, dan arsip tersimpan |
-| `/jelajah` | Planet 3D berbentuk kepulauan Indonesia dengan tujuh pameran interaktif |
+| `/jelajah` | Planet 3D berbentuk kepulauan Indonesia dengan tujuh pameran interaktif dan aset budaya 38 provinsi |
 | `/arsip/[slug]` | Teks daerah, terjemahan, pelafalan, dan asal-usul sumber |
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
 | `/kontribusi` | Formulir kiriman warga dan perekam suara |
 | `/kurator` | Antrean pemeriksaan kiriman, ringkasan angka, dan sebaran per provinsi |
 | `/kurator/arsip`, `/kurator/buku` | Tambah, ubah, dan hapus arsip atau buku |
-| `/kurator/peta` | Aset budaya tambahan di planet |
+| `/kurator/peta` | Aset budaya di planet |
 | `/kurator/tampilan` | Tulisan, warna, dan gambar situs |
 | `/kurator/akun` | Akun kurator |
 | `/privasi` | Data yang disimpan dan cara menghapusnya |

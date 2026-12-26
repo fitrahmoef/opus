@@ -155,7 +155,7 @@ const TEXTS = {
   'jelajah.judul': ['Judul', 'Nusantara dalam satu planet'],
   'jelajah.pengantar': [
     'Pengantar',
-    'Tujuh bilah lontar tersebar dari Sumatra sampai Papua. Berjalan dan berlayarlah, lalu sentuh pamerannya untuk mengumpulkan semuanya. Harimau Opus ikut menemani.',
+    'Tujuh bilah lontar tersebar dari Sumatra sampai Papua. Berjalan dan berlayarlah, lalu sentuh pamerannya untuk mengumpulkan semuanya. Di antaranya ada aset budaya dari 38 provinsi. Harimau Opus ikut menemani.',
   ],
   'jelajah.mulai': ['Tombol mulai', 'Mulai berjalan'],
   'jelajah.tonton': ['Tombol tur di awal', 'Tonton tur otomatis'],
@@ -172,6 +172,7 @@ const TEXTS = {
   'jelajah.tanpa3dIsi': ['Isi tanpa 3D', 'Peramban ini tidak menyediakan WebGL. Ketujuh arsipnya tetap bisa dibaca.'],
   'jelajah.dengar': ['Tombol dengar', 'Dengar bahasa {bahasa}'],
   'jelajah.berhenti': ['Tombol berhenti', 'Berhenti'],
+  'jelajah.pilihProvinsi': ['Pilihan provinsi', 'Pilih provinsi'],
   'jelajah.bacaArsip': ['Tombol baca arsip', 'Baca arsip'],
   'jelajah.tanpaSuara': ['Saat suara tidak tersedia', 'Peramban ini tidak punya suara bahasa Indonesia.'],
   'jelajah.lengkap': ['Saat semua bilah didapat', 'Ketujuh bilah sudah lengkap.'],

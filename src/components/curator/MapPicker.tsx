@@ -40,7 +40,7 @@ export function MapPicker({ initial, others, children }: MapPickerProps) {
           return <Taken key={slug} x={stationX} y={stationY} label={label} gap={STATION_GAP} />
         })}
         {others.map((asset) => (
-          <Taken key={asset.id} x={asset.east} y={asset.north} label={asset.name} gap={ASSET_GAP} />
+          <Taken key={asset.id} x={asset.east} y={asset.north} title={asset.name} gap={ASSET_GAP} />
         ))}
         <circle className="map-marker" cx={x} cy={-y} r="0.045" />
       </svg>
@@ -55,13 +55,17 @@ export function MapPicker({ initial, others, children }: MapPickerProps) {
   )
 }
 
-function Taken({ x, y, label, gap }: { x: number; y: number; label: string; gap: number }) {
+/** Aset hanya diberi nama saat disorot, supaya petanya tidak penuh tulisan. */
+function Taken({ x, y, label, title, gap }: { x: number; y: number; label?: string; title?: string; gap: number }) {
   return (
     <g className="map-taken">
+      {title && <title>{title}</title>}
       <circle cx={x} cy={-y} r={radiusAt(gap, y)} />
-      <text x={x} y={-y + 0.03}>
-        {label}
-      </text>
+      {label && (
+        <text x={x} y={-y + 0.03}>
+          {label}
+        </text>
+      )}
     </g>
   )
 }

@@ -4,9 +4,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { BOOKS } from '@/data/books'
 import { SEED_ARCHIVES } from '@/data/seed'
 import { createTranslate, listPlaceholders, TEXT_ENTRIES, TEXT_PAGES } from '@/data/siteText'
+import { STATIONS } from '@/immersive/stations'
 import { setAssetCourts, shoreDistance, toDirection } from '@/immersive/world/terrain'
 import { findArchiveById, findRecording, findVerifiedArchive } from '@/lib/archives'
-import { findBook, hasNarration, listBooks, removeBook, saveBook } from '@/lib/books'
+import { findBook, hasNarration, listBooks, PROVINCES, removeBook, saveBook } from '@/lib/books'
 import { removeArchive, replaceRecording, saveArchive } from '@/lib/curation'
 import { archiveFormSchema, bookFormSchema, mapAssetSchema, parseChapters, parseQuiz } from '@/lib/curatorForms'
 import { addCurator, findCurator, listCurators, removeCurator, signInCurator } from '@/lib/curators'
@@ -14,7 +15,7 @@ import { prepareDatabase } from '@/lib/db'
 import { detectImageMime, findImage, imageUrl, listImageVersions, saveImage } from '@/lib/images'
 import { borrowBook, listLoans } from '@/lib/loans'
 import { listMapAssets, removeMapAsset, saveMapAsset } from '@/lib/mapAssets'
-import { distanceBetween, findPlaceProblem, type MapAssetInput } from '@/lib/mapPlaces'
+import { distanceBetween, findPlaceProblem, suggestPlace, type MapAssetInput } from '@/lib/mapPlaces'
 import { registerReader } from '@/lib/readers'
 import { readSiteContent, saveTexts, saveTheme, toCssVariables } from '@/lib/siteContent'
 import { findUnreadable } from '@/lib/siteTheme'
@@ -206,6 +207,7 @@ describe('aset di peta', () => {
     model: 'rumah-betang',
     east: -0.5,
     north: 0.35,
+    region: 'Kalimantan Tengah',
     archiveSlug: null,
   }
 
@@ -213,10 +215,33 @@ describe('aset di peta', () => {
     const id = await saveMapAsset(db, null, asset)
     await saveMapAsset(db, id, { ...asset, east: -0.4 })
     await saveImage(db, `peta/${id}`, { mime: 'image/png', data: PNG })
-    expect(await listMapAssets(db)).toEqual([{ id, ...asset, east: -0.4 }])
+    expect((await listMapAssets(db)).find((saved) => saved.id === id)).toEqual({ id, ...asset, east: -0.4 })
     await removeMapAsset(db, id)
-    expect(await listMapAssets(db)).toEqual([])
+    expect((await listMapAssets(db)).some((saved) => saved.id === id)).toBe(false)
     expect(await findImage(db, `peta/${id}`)).toBeNull()
+  })
+
+  test('pameran dan aset awal mewakili 38 provinsi tanpa bertumpuk', async () => {
+    const seeded = await listMapAssets(db)
+    const stationRegions = SEED_ARCHIVES.filter(({ slug }) => STATIONS.some((station) => station.slug === slug)).map(({ region }) => region)
+    expect(new Set([...stationRegions, ...seeded.map(({ region }) => region)])).toEqual(new Set(PROVINCES))
+    for (const { id, east, north, archiveSlug } of seeded) {
+      expect(findPlaceProblem([east, north], seeded.filter((other) => other.id !== id))).toBeNull()
+      expect(SEED_ARCHIVES.some(({ slug }) => slug === archiveSlug)).toBe(true)
+    }
+    expect(findPlaceProblem(suggestPlace(seeded), seeded)).toBeNull()
+  })
+
+  test('aset awal yang dihapus tidak muncul lagi', async () => {
+    await removeMapAsset(db, 'peta-riau')
+    await prepareDatabase(db)
+    expect((await listMapAssets(db)).some(({ id }) => id === 'peta-riau')).toBe(false)
+  })
+
+  test('basis data lama ditambahi kolom provinsi', async () => {
+    await db.execute('ALTER TABLE map_assets DROP COLUMN region')
+    await prepareDatabase(db)
+    expect((await listMapAssets(db))[0]).toHaveProperty('region')
   })
 
   test('letak yang bertumpuk atau di luar peta ditolak', () => {

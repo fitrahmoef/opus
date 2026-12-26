@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { createClient, type Client } from '@libsql/client'
+import { SEED_MAP_ASSETS } from '@/data/mapAssets'
 import { SEED_ARCHIVES } from '@/data/seed'
 
 const SCHEMA = [
@@ -85,6 +86,7 @@ const SCHEMA = [
     model TEXT NOT NULL,
     east REAL NOT NULL,
     north REAL NOT NULL,
+    region TEXT,
     archive_slug TEXT,
     created_at TEXT NOT NULL
   )`,
@@ -107,8 +109,15 @@ export function resolveDatabase(): { url: string; authToken?: string } {
   return { url: `file:${path.join(directory, 'opus.db').replaceAll('\\', '/')}` }
 }
 
+/** Basis data yang dibuat sebelum kolom ini ada ikut ditambahi. */
+async function addMissingColumn(client: Client, table: string, column: string, type: string) {
+  const { rows } = await client.execute(`PRAGMA table_info(${table})`)
+  if (!rows.some(({ name }) => name === column)) await client.execute(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`)
+}
+
 export async function prepareDatabase(client: Client): Promise<Client> {
   await client.batch(SCHEMA, 'write')
+  await addMissingColumn(client, 'map_assets', 'region', 'TEXT')
 
   // Selisih satu detik menjaga urutan koleksi awal tetap sama dengan berkas seed.
   const baseTime = Date.UTC(2026, 11, 1)
@@ -153,6 +162,25 @@ export async function prepareDatabase(client: Client): Promise<Client> {
     SEED_ARCHIVES.map(({ slug, sourceName, sourceUrl }) => ({
       sql: 'UPDATE archives SET source_name = ?, source_url = ? WHERE id = ? AND source_url IS NULL AND updated_at = created_at',
       args: [sourceName, sourceUrl, `seed-${slug}`],
+    })),
+    'write',
+  )
+  await client.batch(
+    SEED_MAP_ASSETS.map(({ slug, name, description, model, east, north, region, archiveSlug }, index) => ({
+      sql: `INSERT OR IGNORE INTO map_assets (id, name, description, model, east, north, region, archive_slug, created_at)
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM removed_seeds WHERE id = ?)`,
+      args: [
+        `peta-${slug}`,
+        name,
+        description,
+        model,
+        east,
+        north,
+        region,
+        archiveSlug,
+        new Date(baseTime + index * 1000).toISOString(),
+        `peta-${slug}`,
+      ],
     })),
     'write',
   )

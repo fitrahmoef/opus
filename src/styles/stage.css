@@ -208,6 +208,22 @@
   scrollbar-width: none;
 }
 
+.stage-stops select {
+  flex: 0 0 auto;
+  width: min(16rem, 48vw);
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--putih);
+  border-radius: 4px;
+  background: var(--putih);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.stage-region {
+  font-weight: 700;
+}
+
 .stage-stops button {
   flex: 1 0 auto;
   min-height: 2.75rem;

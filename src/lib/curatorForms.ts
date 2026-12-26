@@ -53,6 +53,7 @@ export const mapAssetSchema = z.object({
   model: z.enum(keysOf(MAP_MODELS) as [MapModel, ...MapModel[]], 'Pilih bentuknya.'),
   east: z.coerce.number().min(MAP_BOUNDS.west).max(MAP_BOUNDS.east),
   north: z.coerce.number().min(MAP_BOUNDS.south).max(MAP_BOUNDS.north),
+  region: z.union([z.enum(PROVINCES), z.literal('').transform(() => null)], 'Pilih provinsi.'),
   archiveSlug: optionalText(100),
 })
 

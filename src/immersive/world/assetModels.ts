@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { addMesh, createToon, createWood, paintTexture, PALETTE } from '@/immersive/toolkit'
+import { addMesh, createToon, createWood, mergeByMaterial, paintTexture, PALETTE } from '@/immersive/toolkit'
 import {
   addStilts,
   createCandi,
@@ -12,6 +12,30 @@ import {
   createSaddleRoof,
   thatch,
 } from '@/immersive/world/buildings'
+import { createJalur, createKoraKora, createPadaw, createSandeq, createSmallBoat } from '@/immersive/world/assetBoats'
+import {
+  createBisj,
+  createCloth,
+  createKolintang,
+  createLembuswana,
+  createMegalit,
+  createOndelOndel,
+  createReog,
+  createSasando,
+  createSasi,
+  createSiger,
+  createTalawang,
+} from '@/immersive/world/assetCrafts'
+import {
+  createBaileo,
+  createBenteng,
+  createBubunganTinggi,
+  createKakiSeribu,
+  createLeuit,
+  createLumbung,
+  createRumohAceh,
+  createTabut,
+} from '@/immersive/world/assetHouses'
 import type { MapModel, PlacedAsset } from '@/lib/mapPlaces'
 
 const MODELS: Record<MapModel, (asset: PlacedAsset) => THREE.Group> = {
@@ -23,15 +47,40 @@ const MODELS: Record<MapModel, (asset: PlacedAsset) => THREE.Group> = {
   'julang-ngapak': createJulangNgapak,
   joglo: createJoglo,
   honai: createHonai,
-  candi: createCandi,
+  candi: () => createCandi(),
+  'candi-bata': () => createCandi({ block: '#c0694a', dark: '#7d3f2e' }),
   'candi-bentar': createCandiBentar,
   pinisi: createPinisi,
   gong: createGong,
   tifa: createTifa,
+  'rumoh-aceh': createRumohAceh,
+  'bubungan-tinggi': createBubunganTinggi,
+  leuit: createLeuit,
+  lumbung: createLumbung,
+  baileo: createBaileo,
+  'kaki-seribu': createKakiSeribu,
+  benteng: createBenteng,
+  tabut: createTabut,
+  jalur: createJalur,
+  'kora-kora': createKoraKora,
+  sandeq: createSandeq,
+  perahu: createSmallBoat,
+  padaw: createPadaw,
+  kain: createCloth,
+  siger: createSiger,
+  'ondel-ondel': createOndelOndel,
+  reog: createReog,
+  talawang: createTalawang,
+  lembuswana: createLembuswana,
+  sasando: createSasando,
+  kolintang: createKolintang,
+  megalit: createMegalit,
+  sasi: createSasi,
+  bisj: createBisj,
   papan: createBoard,
 }
 
-export const createAssetModel = (asset: PlacedAsset): THREE.Group => MODELS[asset.model](asset)
+export const createAssetModel = (asset: PlacedAsset): THREE.Group => mergeByMaterial(MODELS[asset.model](asset))
 
 function createRumahGadang(): THREE.Group {
   const group = new THREE.Group()
