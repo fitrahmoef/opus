@@ -155,7 +155,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Buka http://localhost:3000. Tabel dan 40 arsip awal dari 38 provinsi dibuat otomatis di `data/opus.db` saat halaman pertama dibuka.
+Buka http://localhost:3000. Tabel dan 40 arsip awal dari 38 provinsi dibuat otomatis di `data/opus.db` saat halaman pertama dibuka. Skema tabelnya ada di `src/lib/db.ts`, dan isi awalnya di `src/data`.
 
 | Variabel di `.env.local` | Keterangan |
 | --- | --- |
