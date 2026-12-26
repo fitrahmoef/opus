@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <h1>Privasi di Opus</h1>
       <p className="lead">
         Katalog, bab pertama buku, dan planet bisa dibuka tanpa akun. Data baru disimpan saat kamu membuat akun,
-        meminjam, atau mengirim arsip. Terakhir diperbarui 23 Desember 2026.
+        meminjam, atau mengirim arsip. Terakhir diperbarui 26 Desember 2026.
       </p>
 
       <h2>Akun pembaca</h2>
@@ -38,6 +38,17 @@ export default function PrivacyPage() {
       <p>
         Nama, tulisan, dan rekaman yang kamu kirim dibaca kurator. Bila disetujui, semuanya tampil untuk umum di halaman
         arsip, termasuk namamu sebagai kontributor.
+      </p>
+
+      <h2>Tanya Harimau</h2>
+      <p>
+        Bila kamu memilih mengobrol, pertanyaanmu dan beberapa pesan sebelumnya dikirim ke Gemini API milik Google.
+        Google bisa memakai dan meninjaunya untuk mengembangkan layanannya, jadi jangan menulis data pribadi di sana.
+        Fitur ini untuk usia 18 tahun ke atas. Pilihan mencari halaman tidak mengirim apa pun ke Google.
+      </p>
+      <p>
+        Opus tidak menyimpan isi obrolan; riwayatnya hilang saat halaman ditutup atau dimuat ulang. Untuk membatasi
+        pemakaian, alamat IP dicatat sementara dalam bentuk teracak.
       </p>
 
       <h2>Cookie dan penyimpanan peramban</h2>

@@ -76,6 +76,12 @@ Teks daerah dan terjemahannya bisa dibaca bergantian atau berdampingan, dengan t
   </tr>
 </table>
 
+### Tanya Harimau
+
+Maskot Opus bisa ditanya lewat tombol di sudut layar. Pertanyaan dicocokkan dulu dengan arsip, buku, dan panduan situs, lalu Gemini menyusun jawabannya hanya dari catatan yang ditemukan, lengkap dengan tautan halamannya. Bab lanjutan buku tidak ikut dikirim, jadi akhir ceritanya tetap ada di buku pinjaman.
+
+Sesuai syarat Gemini API, obrolan hanya untuk usia 18 tahun ke atas. Pengunjung lain memakai pencarian halaman, yang juga menjadi cadangan saat Gemini gangguan atau kuotanya habis. Batasnya 12 pertanyaan per 10 menit untuk tiap pengunjung.
+
 ### Kiriman warga, diperiksa kurator
 
 Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu memantau statusnya. Kurator menyunting, menyetujui, atau menolak dengan catatan. Hanya entri berstatus `verified` yang tampil di katalog.
@@ -112,6 +118,7 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | [Three.js](https://threejs.org) | Planet, ruang perpustakaan, dan maskot. Semua modelnya disusun lewat kode, tanpa aset unduhan |
 | [libSQL](https://docs.turso.tech/libsql) dan [Turso](https://turso.tech) | SQLite saat lokal, basis data terkelola saat di hosting, tanpa mengubah kode |
 | [Zod](https://zod.dev) | Memeriksa semua isian formulir di server |
+| [Gemini API](https://ai.google.dev) | Menyusun jawaban Tanya Harimau dari isi koleksi |
 | [pdf-lib](https://pdf-lib.js.org) | Menyusun PDF buku saat diminta |
 | scrypt dan OpenID Connect | Menyimpan kata sandi dalam bentuk hash, dan masuk lewat Google |
 | Web Audio, Web Speech, MediaRecorder | Bunyi angklung, pembacaan kiriman warga, dan rekaman langsung dari peramban |
@@ -162,6 +169,8 @@ Buka http://localhost:3000. Tabel dan 40 arsip awal dari 38 provinsi dibuat otom
 | `CURATOR_PASSCODE` | Kata sandi masuk kurator |
 | `SESSION_SECRET` | Minimal 32 karakter acak. Perintah pembuatnya ada di `.env.example` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Opsional. Tombol masuk Google muncul bila keduanya terisi |
+| `GEMINI_API_KEY` | Opsional. Kunci dari [Google AI Studio](https://aistudio.google.com/apikey) untuk Tanya Harimau. Perlu `SESSION_SECRET` juga |
+| `GEMINI_MODEL` | Opsional. Bawaannya `gemini-3.5-flash-lite` |
 | `DATABASE_URL` | Kosongkan untuk SQLite lokal, atau isi URL Turso |
 | `DATABASE_AUTH_TOKEN` | Token Turso, hanya untuk hosting |
 
@@ -179,9 +188,10 @@ Opus hanya meminta nama. Alamat surel tidak diminta dan tidak disimpan.
 1. Buka katalog, cari "bambu", lalu baca arsip Angklung dan mainkan nadanya.
 2. Buka `/perpustakaan`, pilih satu rak, ambil bukunya, lalu buat akun dan pinjam. Unduh PDF-nya.
 3. Buka `/jelajah`, berlayar ke beberapa pulau, dan coba pamerannya. Bisa juga lewat tur otomatis.
-4. Kirim arsip baru di `/kontribusi`, sertakan rekaman suara.
-5. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
-6. Kembali ke katalog. Arsip baru sudah tampil.
+4. Tekan tombol Tanya di halaman mana pun, lalu tanyakan "Apa itu Dalihan Na Tolu?".
+5. Kirim arsip baru di `/kontribusi`, sertakan rekaman suara.
+6. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
+7. Kembali ke katalog. Arsip baru sudah tampil.
 
 ### Kontrol di perpustakaan dan planet
 
