@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { createClient, type Client } from '@libsql/client'
-import { SEED_MAP_ASSETS } from '@/data/mapAssets'
+import { REPLACED_DESCRIPTIONS, SEED_MAP_ASSETS } from '@/data/mapAssets'
 import { SEED_ARCHIVES } from '@/data/seed'
 
 const SCHEMA = [
@@ -88,6 +88,8 @@ const SCHEMA = [
     north REAL NOT NULL,
     region TEXT,
     archive_slug TEXT,
+    source_name TEXT,
+    source_url TEXT,
     created_at TEXT NOT NULL
   )`,
   `CREATE TABLE IF NOT EXISTS ask_usage (
@@ -118,6 +120,8 @@ async function addMissingColumn(client: Client, table: string, column: string, t
 export async function prepareDatabase(client: Client): Promise<Client> {
   await client.batch(SCHEMA, 'write')
   await addMissingColumn(client, 'map_assets', 'region', 'TEXT')
+  await addMissingColumn(client, 'map_assets', 'source_name', 'TEXT')
+  await addMissingColumn(client, 'map_assets', 'source_url', 'TEXT')
 
   // Selisih satu detik menjaga urutan koleksi awal tetap sama dengan berkas seed.
   const baseTime = Date.UTC(2026, 11, 1)
@@ -165,10 +169,14 @@ export async function prepareDatabase(client: Client): Promise<Client> {
     })),
     'write',
   )
+  // Tautan UNESCO untuk Reog sempat memakai nomor yang salah.
+  await client.execute(
+    "UPDATE archives SET source_url = replace(source_url, 'art-02172', 'art-01969') WHERE id = 'seed-reog-ponorogo'",
+  )
   await client.batch(
-    SEED_MAP_ASSETS.map(({ slug, name, description, model, east, north, region, archiveSlug }, index) => ({
-      sql: `INSERT OR IGNORE INTO map_assets (id, name, description, model, east, north, region, archive_slug, created_at)
-        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM removed_seeds WHERE id = ?)`,
+    SEED_MAP_ASSETS.map(({ slug, name, description, model, east, north, region, archiveSlug, sourceName, sourceUrl }, index) => ({
+      sql: `INSERT OR IGNORE INTO map_assets (id, name, description, model, east, north, region, archive_slug, source_name, source_url, created_at)
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM removed_seeds WHERE id = ?)`,
       args: [
         `peta-${slug}`,
         name,
@@ -178,9 +186,20 @@ export async function prepareDatabase(client: Client): Promise<Client> {
         north,
         region,
         archiveSlug,
+        sourceName,
+        sourceUrl,
         new Date(baseTime + index * 1000).toISOString(),
         `peta-${slug}`,
       ],
+    })),
+    'write',
+  )
+  // Hanya keterangan bawaan yang diganti. Tulisan kurator dibiarkan.
+  await client.batch(
+    SEED_MAP_ASSETS.map(({ slug, description, sourceName, sourceUrl }) => ({
+      sql: `UPDATE map_assets SET description = ?, source_name = ?, source_url = ?
+        WHERE id = ? AND source_url IS NULL AND description IN (?, ?)`,
+      args: [description, sourceName, sourceUrl, `peta-${slug}`, description, REPLACED_DESCRIPTIONS[slug] ?? description],
     })),
     'write',
   )

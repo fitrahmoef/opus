@@ -119,7 +119,7 @@ export const JAWA_ARCHIVES: SeedArchive[] = [
     ),
     sourceName: 'UNESCO, Reog Ponorogo performing art (Warisan Budaya Takbenda)',
     sourceUrl:
-      'https://ich.unesco.org/en/USL/reog-ponorogo-performing-art-02172',
+      'https://ich.unesco.org/en/USL/reog-ponorogo-performing-art-01969',
     recordedYear: 2024,
     licenseType: TEAM_TEXT,
     quiz: [

@@ -55,6 +55,8 @@ export const mapAssetSchema = z.object({
   north: z.coerce.number().min(MAP_BOUNDS.south).max(MAP_BOUNDS.north),
   region: z.union([z.enum(PROVINCES), z.literal('').transform(() => null)], 'Pilih provinsi.'),
   archiveSlug: optionalText(100),
+  sourceName: requiredText('Sumber', 4, 200),
+  sourceUrl: z.string().trim().refine(isWebAddress, WEB_ADDRESS_MESSAGE),
 })
 
 type Fields = Record<string, unknown>

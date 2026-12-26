@@ -14,6 +14,14 @@ export function AssetPanel({ asset }: { asset: PlacedAsset }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {asset.image && <img className="stage-photo" src={asset.image} alt={asset.name} />}
       <p>{asset.description}</p>
+      {asset.sourceName && asset.sourceUrl && (
+        <p className="stage-source">
+          {t('arsip.sumber')}:{' '}
+          <a href={asset.sourceUrl} target="_blank" rel="noreferrer">
+            {asset.sourceName}
+          </a>
+        </p>
+      )}
       {asset.archiveSlug && (
         <div className="actions">
           <Link className="button" href={`/arsip/${asset.archiveSlug}`}>
