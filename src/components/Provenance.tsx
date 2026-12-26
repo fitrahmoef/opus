@@ -1,6 +1,9 @@
+import { findUrl } from '@/lib/text'
 import type { Archive } from '@/lib/types'
 
 export function Provenance({ archive }: { archive: Archive }) {
+  // Kontributor boleh menempel tautan langsung di kolom sumber.
+  const sourceUrl = archive.sourceUrl ?? findUrl(archive.sourceName)
   const rows = [
     ['Daerah', archive.region],
     ['Bahasa', archive.language],
@@ -15,8 +18,8 @@ export function Provenance({ archive }: { archive: Archive }) {
         <div>
           <dt>Sumber</dt>
           <dd>
-            {archive.sourceUrl ? (
-              <a href={archive.sourceUrl} target="_blank" rel="noreferrer">
+            {sourceUrl ? (
+              <a href={sourceUrl} target="_blank" rel="noreferrer">
                 {archive.sourceName}
               </a>
             ) : (

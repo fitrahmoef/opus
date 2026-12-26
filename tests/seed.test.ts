@@ -17,6 +17,11 @@ test('slug tidak ganda dan setiap teks daerah berpasangan dengan terjemahannya',
   }
 })
 
+test('setiap arsip dan buku menautkan sumbernya', () => {
+  const urls = [...SEED_ARCHIVES.map(({ sourceUrl }) => sourceUrl), ...BOOKS.map(({ source }) => source.url)]
+  expect(urls.filter((url) => !url?.startsWith('https://'))).toEqual([])
+})
+
 test('semua baris koleksi awal dan bab pertama buku punya berkas suara', () => {
   const files = SEED_ARCHIVES.flatMap((archive) => {
     const narration = findNarration(archive)

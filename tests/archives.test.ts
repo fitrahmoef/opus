@@ -49,6 +49,16 @@ describe('arsip', () => {
     expect(await listArchives(db, 'verified')).toHaveLength(SEED_ARCHIVES.length)
   })
 
+  test('arsip awal yang lama ikut mendapat tautan sumber', async () => {
+    await db.execute("UPDATE archives SET source_name = 'Tradisi lisan', source_url = NULL WHERE slug = 'ngarot-lelea'")
+    await prepareDatabase(db)
+    const seed = SEED_ARCHIVES.find(({ slug }) => slug === 'ngarot-lelea')!
+    expect(await findVerifiedArchive(db, seed.slug)).toMatchObject({
+      sourceName: seed.sourceName,
+      sourceUrl: seed.sourceUrl,
+    })
+  })
+
   test('kontribusi baru tidak tampil di katalog sebelum disetujui', async () => {
     const id = await createContribution(db, contribution, null)
     const saved = await findArchiveById(db, id)

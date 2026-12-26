@@ -6,6 +6,7 @@ export const BALI_NUSRA_BOOKS: Book[] = [
     title: 'Manik Angkeran',
     province: 'Bali',
     genre: 'Cerita rakyat',
+    source: { name: 'detikBali, Legenda Manik Angkeran', url: 'https://www.detik.com/bali/berita/d-7351353/legenda-manik-angkeran-terbentuknya-selat-bali' },
     summary: 'Keserakahan seorang anak membuat ayahnya membelah daratan dengan sebatang tongkat.',
     chapters: [
       {
@@ -33,6 +34,7 @@ Dalam perjalanan pulang, Sidi Mantra menggores tanah genting dengan tongkatnya. 
     title: 'Putri Mandalika',
     province: 'Nusa Tenggara Barat',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Bau Nyale', url: 'https://id.wikipedia.org/wiki/Bau_Nyale' },
     summary: 'Diperebutkan banyak pangeran, seorang putri memilih menjadi milik semua orang.',
     chapters: [
       {
@@ -60,6 +62,7 @@ Setiap tahun, sekitar Februari atau Maret, warga masih turun ke pantai pada dini
     title: 'Putri Naga Komodo',
     province: 'Nusa Tenggara Timur',
     genre: 'Cerita rakyat',
+    source: { name: 'Floresa, Asal-usul Komodo', url: 'https://floresa.co/perspektif/analisis/12662/2015/07/02/asal-usul-komodo-antara-cerita-rakyat-dan-fakta-ilmiah/2' },
     summary: 'Sepasang anak kembar lahir berbeda rupa: seorang bayi dan seekor anak naga.',
     chapters: [
       {

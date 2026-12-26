@@ -107,6 +107,15 @@ export async function prepareDatabase(client: Client): Promise<Client> {
     }),
     'write',
   )
+
+  // Basis data lama menyimpan beberapa arsip awal tanpa tautan sumber.
+  await client.batch(
+    SEED_ARCHIVES.map(({ slug, sourceName, sourceUrl }) => ({
+      sql: 'UPDATE archives SET source_name = ?, source_url = ? WHERE id = ? AND source_url IS NULL',
+      args: [sourceName, sourceUrl, `seed-${slug}`],
+    })),
+    'write',
+  )
   return client
 }
 

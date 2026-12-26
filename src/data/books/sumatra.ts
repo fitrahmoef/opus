@@ -6,6 +6,7 @@ export const SUMATRA_BOOKS: Book[] = [
     title: 'Laksamana Malahayati',
     province: 'Aceh',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Malahayati', url: 'https://id.wikipedia.org/wiki/Malahayati' },
     summary: 'Seorang janda perwira laut membentuk pasukan perempuan dan menjaga Selat Malaka.',
     chapters: [
       {
@@ -33,6 +34,7 @@ Sesudah itu Malahayati juga dipercaya menghadapi utusan-utusan asing. Pada 2017 
     title: 'Asal Mula Danau Toba',
     province: 'Sumatera Utara',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Legenda Danau Toba', url: 'https://id.wikipedia.org/wiki/Legenda_Danau_Toba' },
     summary: 'Seorang petani menikahi perempuan jelmaan ikan dan berjanji menyimpan rahasianya.',
     chapters: [
       {
@@ -62,6 +64,7 @@ Orang tua di sana menutup cerita ini dengan pesan pendek: marah hanya sebentar, 
     title: 'Malin Kundang',
     province: 'Sumatera Barat',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Malin Kundang', url: 'https://id.wikipedia.org/wiki/Malin_Kundang' },
     summary: 'Perantau yang pulang sebagai saudagar menolak mengakui ibunya di tepi pantai.',
     chapters: [
       {
@@ -91,6 +94,7 @@ Batu itu masih ditunjukkan kepada pengunjung Pantai Air Manis di Padang. Ombak d
     title: 'Putri Tujuh dari Dumai',
     province: 'Riau',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Putri Tujuh', url: 'https://id.wikipedia.org/wiki/Putri_Tujuh' },
     summary: 'Tujuh putri disembunyikan di dalam hutan saat perang pecah karena pinangan yang ditolak.',
     chapters: [
       {
@@ -120,6 +124,7 @@ Cerita ini diingat bukan karena siapa yang menang. Yang tinggal adalah pertanyaa
     title: 'Gurindam dari Pulau Penyengat',
     province: 'Kepulauan Riau',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Gurindam Dua Belas', url: 'https://id.wikipedia.org/wiki/Gurindam_Dua_Belas' },
     summary: 'Di pulau kecil dekat Tanjungpinang, Raja Ali Haji menata bahasa Melayu dan menulis Gurindam Dua Belas.',
     chapters: [
       {
@@ -147,6 +152,7 @@ Bahasa Melayu kemudian menjadi dasar bahasa Indonesia. Pada 2004 Raja Ali Haji d
     title: 'Candi-candi di Tepi Batanghari',
     province: 'Jambi',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Kompleks Candi Muaro Jambi', url: 'https://id.wikipedia.org/wiki/Kompleks_Candi_Muaro_Jambi' },
     summary: 'Gundukan tanah di kebun warga ternyata menyimpan salah satu kompleks candi terluas di Asia Tenggara.',
     chapters: [
       {
@@ -174,6 +180,7 @@ Menapo yang belum digali masih banyak. Setiap musim, tanah Muaro Jambi masih mun
     title: 'Sriwijaya di Tepi Musi',
     province: 'Sumatera Selatan',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Prasasti Kedukan Bukit', url: 'https://id.wikipedia.org/wiki/Prasasti_Kedukan_Bukit' },
     summary: 'Sebuah batu bertulis dari abad ke-7 membuka jejak kerajaan yang hidup dari sungai dan laut.',
     chapters: [
       {
@@ -201,6 +208,7 @@ Selama ratusan tahun namanya terlupakan, sampai para peneliti awal abad ke-20 me
     title: 'Muntok, Kota Pengasingan',
     province: 'Kepulauan Bangka Belitung',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Pesanggrahan Menumbing', url: 'https://id.wikipedia.org/wiki/Pesanggrahan_Menumbing' },
     summary: 'Kota timah di Bangka menjadi tempat para pemimpin Republik diasingkan pada 1948 dan 1949.',
     chapters: [
       {
@@ -256,6 +264,7 @@ Yang terjadi sebaliknya. Kutukan itu memang hanya bisa hilang bila ada yang memb
     title: 'Krakatau 1883',
     province: 'Lampung',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Letusan Krakatau 1883', url: 'https://id.wikipedia.org/wiki/Letusan_Krakatau_1883' },
     summary: 'Letusan di Selat Sunda terdengar ribuan kilometer jauhnya dan mengubah pesisir Lampung.',
     chapters: [
       {

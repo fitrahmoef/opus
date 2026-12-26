@@ -5,6 +5,10 @@ export function splitLines(content: string): string[] {
     .filter(Boolean)
 }
 
+export function findUrl(text: string): string | null {
+  return text.match(/https?:\/\/[^\s<>"]+[^\s<>".,;:)]/)?.[0] ?? null
+}
+
 export function slugify(title: string): string {
   const slug = title
     .normalize('NFKD')
