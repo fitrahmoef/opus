@@ -9,6 +9,7 @@ import {
   listArchives,
   reviewContribution,
 } from '@/lib/archives'
+import { countActivity, countByProvince, withdrawContribution } from '@/lib/curation'
 import { prepareDatabase } from '@/lib/db'
 import type { ContributionInput, ReviewInput } from '@/lib/validation'
 
@@ -92,12 +93,42 @@ describe('arsip', () => {
     expect(await reviewContribution(db, review(id, 'approve'))).toBe(false)
   })
 
+  test('kiriman terbit bisa ditarik ke antrean, koleksi awal tidak', async () => {
+    const id = await createContribution(db, contribution, null)
+    expect(await withdrawContribution(db, id)).toBe(false)
+    await reviewContribution(db, review(id, 'approve'))
+    const { slug } = (await findArchiveById(db, id))!
+
+    expect(await withdrawContribution(db, id)).toBe(true)
+    expect(await findVerifiedArchive(db, slug)).toBeNull()
+    expect(await listArchives(db, 'pending')).toHaveLength(1)
+    expect(await reviewContribution(db, review(id, 'approve'))).toBe(true)
+    expect(await withdrawContribution(db, `seed-${SEED_ARCHIVES[0].slug}`)).toBe(false)
+  })
+
+  test('ringkasan hanya menghitung pinjaman yang belum lewat tenggat', async () => {
+    await db.execute("INSERT INTO readers (id, display_name, created_at) VALUES ('a', 'Uji', '2026')")
+    await db.execute("INSERT INTO loans VALUES ('a', 'timun-mas', 900), ('a', 'si-pitung', 1100)")
+    expect(await countActivity(db, 1000)).toEqual({ readers: 1, activeLoans: 1 })
+  })
+
   test('rekaman tersimpan utuh', async () => {
     const data = new Uint8Array([1, 2, 3, 250])
     const id = await createContribution(db, contribution, { mime: 'audio/webm', data })
 
     expect(await findRecording(db, id)).toEqual({ mime: 'audio/webm', data })
   })
+})
+
+test('sebaran provinsi diurutkan dari yang paling sedikit', () => {
+  const { provinces, others } = countByProvince(['Bali', ' bali ', 'Riau', 'Tatar Pasundan'])
+  expect(provinces).toHaveLength(38)
+  expect(provinces[0].count).toBe(0)
+  expect(provinces.slice(-2)).toEqual([
+    { province: 'Riau', count: 1 },
+    { province: 'Bali', count: 2 },
+  ])
+  expect(others).toBe(1)
 })
 
 test('setiap kuis punya 3 sampai 5 soal dengan jawaban yang sah', () => {
