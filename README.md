@@ -80,7 +80,7 @@ Teks daerah dan terjemahannya bisa dibaca bergantian atau berdampingan, dengan t
 
 Maskot Opus bisa ditanya lewat tombol di sudut layar. Pertanyaan dicocokkan dulu dengan arsip, buku, dan panduan situs, lalu Gemini menyusun jawabannya hanya dari catatan yang ditemukan, lengkap dengan tautan halamannya. Bab lanjutan buku tidak ikut dikirim, jadi akhir ceritanya tetap ada di buku pinjaman.
 
-Sesuai syarat Gemini API, obrolan hanya untuk usia 18 tahun ke atas. Pengunjung lain memakai pencarian halaman, yang juga menjadi cadangan saat Gemini gangguan atau kuotanya habis. Batasnya 12 pertanyaan per 10 menit untuk tiap pengunjung.
+Sesuai syarat Gemini API, obrolan hanya untuk usia 18 tahun ke atas. Pengunjung lain memakai pencarian halaman, yang juga menjadi cadangan saat Gemini gangguan atau kuotanya habis. Batasnya 40 pertanyaan per 10 menit untuk tiap pengunjung.
 
 ### Kiriman warga, diperiksa kurator
 

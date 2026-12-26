@@ -31,5 +31,5 @@ export async function POST(request: NextRequest) {
       console.error('Tanya jawab gagal:', error)
     }
   }
-  return NextResponse.json(answerFromSearch(passages))
+  return NextResponse.json(answerFromSearch(passages, input.isAdult))
 }
