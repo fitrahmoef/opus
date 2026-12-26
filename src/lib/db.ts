@@ -55,6 +55,11 @@ const SCHEMA = [
     due_at INTEGER NOT NULL,
     PRIMARY KEY (reader_id, book_slug)
   )`,
+  `CREATE TABLE IF NOT EXISTS ask_usage (
+    id TEXT PRIMARY KEY,
+    uses INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+  )`,
 ]
 
 /** Nama TURSO_ diisi otomatis oleh integrasi Turso di Vercel. */

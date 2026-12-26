@@ -6,6 +6,7 @@ import {
   Noto_Sans_Rejang,
   Plus_Jakarta_Sans,
 } from 'next/font/google'
+import { AskTiger } from '@/components/AskTiger'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import '@/styles/base.css'
@@ -14,6 +15,7 @@ import '@/styles/reader.css'
 import '@/styles/forms.css'
 import '@/styles/stage.css'
 import '@/styles/library.css'
+import '@/styles/ask.css'
 
 const display = Grenze({ subsets: ['latin', 'latin-ext'], weight: ['500', '600'], variable: '--font-display' })
 const body = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-body' })
@@ -45,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="isi">{children}</main>
         <SiteFooter />
+        <AskTiger />
       </body>
     </html>
   )
