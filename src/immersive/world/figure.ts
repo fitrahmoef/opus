@@ -77,9 +77,12 @@ export function createPlayer() {
   const boat = new THREE.Group()
   const wood = createWood('#b0623c', 161)
   const hull = new THREE.SphereGeometry(0.5, 20, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)
-  const shell = addMesh(boat, hull, wood, [0, 0.16, 0])
+  const planks = createWood('#b0623c', 161)
+  planks.side = THREE.DoubleSide
+  const shell = addMesh(boat, hull, planks, [0, 0.16, 0])
   shell.scale.set(0.72, 0.62, 2.1)
-  addMesh(boat, new THREE.CylinderGeometry(0.34, 0.34, 0.03, 20), createWood(PALETTE.kayu, 162), [0, 0.1, 0]).scale.z = 2.4
+  // Geladak harus menyentuh lambung di semua sisi supaya air tidak terlihat dari dalam.
+  addMesh(boat, new THREE.CylinderGeometry(0.352, 0.352, 0.03, 20), createWood(PALETTE.kayu, 162), [0, 0.1, 0]).scale.z = 2.92
   for (const z of [-1, 1]) addMesh(boat, new THREE.ConeGeometry(0.07, 0.42, 6), wood, [0, 0.3, z * 1.02], [z * 0.5, 0, 0])
   for (const x of [-0.75, 0.75]) {
     addMesh(boat, new THREE.CylinderGeometry(0.045, 0.045, 1.5, 7), createWood(PALETTE.bambu, 163), [x, 0.02, 0], [Math.PI / 2, 0, 0])

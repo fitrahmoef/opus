@@ -106,6 +106,9 @@ export function approach(current: number, target: number, speed: number, delta: 
 /** Objek di lapisan ini tidak ikut digaris tinta. */
 export const NO_INK_LAYER = 1
 
+/** Awan: tidak digaris isinya, tapi menutupi garis tinta benda di belakangnya. */
+export const CLOUD_LAYER = 2
+
 export function createGlow(color: string, size: number): THREE.Sprite {
   const map = paintTexture(128, 128, (context) => {
     const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64)

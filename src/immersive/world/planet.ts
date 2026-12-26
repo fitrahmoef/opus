@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { createRandom, createToon, NO_INK_LAYER, paintTexture } from '@/immersive/toolkit'
+import { CLOUD_LAYER, createRandom, createToon, paintTexture } from '@/immersive/toolkit'
 import { groundRadius, PLANET_RADIUS, regionAt, SEA_RADIUS, shoreDistance } from '@/immersive/world/terrain'
 
 const SAND = '#f0d59a'
@@ -172,17 +172,21 @@ function createClouds(): THREE.Group {
       })
   })
   const group = new THREE.Group()
-  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false })
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, alphaTest: 0.5 })
   for (let index = 0; index < 16; index += 1) {
     const cloud = new THREE.Sprite(material)
     const y = 1 - (2 * (index + 0.5)) / 16
     const angle = index * 2.4 + random()
-    const distance = PLANET_RADIUS + 5 + random() * 2.5
+    const distance = PLANET_RADIUS + 7.5 + random() * 2.5
     const spread = Math.sqrt(1 - y * y)
     cloud.position.set(Math.cos(angle) * spread, y, Math.sin(angle) * spread).multiplyScalar(distance)
     const size = 4 + random() * 2.5
     cloud.scale.set(size, size / 2, 1)
-    cloud.layers.set(NO_INK_LAYER)
+    cloud.layers.set(CLOUD_LAYER)
+    // Di tahap garis tinta awan dibuat polos, supaya lapisan motifnya tidak ikut digaris.
+    cloud.onBeforeRender = (_renderer, _scene, camera) => {
+      material.color.setScalar(camera.layers.isEnabled(0) ? 1 : 0)
+    }
     group.add(cloud)
   }
   return group
