@@ -4,7 +4,7 @@ import { playAngklungNote } from '@/lib/angklungSound'
 const SLENDRO = [220, 252.7, 290.3, 333.5, 383.1]
 const MASTER_VOLUME = 0.5
 
-/** Desir air dan bilah gamelan yang jarang, seluruhnya disintesis di peramban. */
+// Desir air dan bilah gamelan yang jarang, seluruhnya disintesis di peramban.
 export function createSoundscape() {
   const context = new AudioContext()
   const master = context.createGain()

@@ -5,7 +5,6 @@ import { addMesh, createToon, createWood, PALETTE } from '@/immersive/toolkit'
 export const thatch = () => createToon({ color: '#6e5a48', side: THREE.DoubleSide })
 const stone = () => createToon({ color: '#b3a99a' })
 
-/** Rumah adat atau bangunan khas untuk tiap pulau, disederhanakan ke bentuk utamanya. */
 export const BUILDINGS: Record<StationSlug, () => THREE.Group> = {
   angklung: createJulangNgapak,
   'batik-tulis': createJoglo,
@@ -25,7 +24,6 @@ export function addStilts(group: THREE.Group, width: number, depth: number, heig
   }
 }
 
-/** Atap pelana yang bubungannya melengkung naik ke kedua ujung. */
 export function createSaddleRoof(length: number, width: number, height: number, sweep: number): THREE.BufferGeometry {
   const geometry = new THREE.PlaneGeometry(length, 2, 20, 8)
   const position = geometry.getAttribute('position')

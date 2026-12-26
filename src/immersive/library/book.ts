@@ -12,7 +12,7 @@ export const GENRE_COLORS: Record<Genre, string> = {
   Tradisi: '#93c9ba',
 }
 
-export function wrapLines(context: CanvasRenderingContext2D, text: string, width: number): string[] {
+function wrapLines(context: CanvasRenderingContext2D, text: string, width: number): string[] {
   return text.split(' ').reduce<string[]>((lines, word) => {
     const joined = lines.length > 0 ? `${lines[lines.length - 1]} ${word}` : word
     if (lines.length > 0 && context.measureText(joined).width <= width) return [...lines.slice(0, -1), joined]
@@ -68,7 +68,7 @@ function createPageTexture(card: BookCard, displayFont: string) {
 
 export type LibraryBook = ReturnType<typeof createBook>
 
-/** Buku yang bisa diambil. Titik nolnya di tengah, sampul depan menghadap +Z. */
+// Buku yang bisa diambil. Titik nolnya di tengah, sampul depan menghadap +Z.
 export function createBook(card: BookCard, displayFont: string) {
   const group = new THREE.Group()
   const { width, height, depth } = BOOK_SIZE

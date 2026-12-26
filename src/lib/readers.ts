@@ -13,7 +13,7 @@ export async function findReader(db: Client, id: string): Promise<Reader | null>
   return rows[0] ? { id: String(rows[0].id), name: String(rows[0].display_name) } : null
 }
 
-/** Mengembalikan null bila nama pengguna sudah dipakai. */
+// Mengembalikan null bila nama pengguna sudah dipakai.
 export async function registerReader(db: Client, username: string, password: string): Promise<Reader | null> {
   const id = randomUUID()
   const result = await db.execute({

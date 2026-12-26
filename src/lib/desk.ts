@@ -1,14 +1,13 @@
 import { toBookCard } from '@/data/books'
 import type { Shelf } from '@/lib/books'
 import type { BookCard } from '@/lib/bookTypes'
-
-const DAY_MS = 24 * 60 * 60 * 1000
+import { DAY_MS } from '@/lib/loans'
 
 export function countDaysLeft(dueAt: number, now = Date.now()): number {
   return Math.max(0, Math.ceil((dueAt - now) / DAY_MS))
 }
 
-/** Satu buku dari tiap rak, mendahulukan rak yang belum dipinjam. Pilihannya berganti tiap hari. */
+// Satu buku dari tiap rak, mendahulukan rak yang belum dipinjam. Pilihannya berganti tiap hari.
 export function suggestBooks(
   allShelves: readonly Shelf[],
   loanedSlugs: readonly string[],

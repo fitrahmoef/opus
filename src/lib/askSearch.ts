@@ -4,10 +4,10 @@ import type { Archive } from '@/lib/types'
 export interface Passage {
   title: string
   href: string
-  /** Daerah, bahasa, dan jenis. Lebih berbobot daripada isi. */
+  // Daerah, bahasa, dan jenis. Lebih berbobot daripada isi.
   labels: string
   text: string
-  /** Jawaban singkat yang bisa ditampilkan apa adanya tanpa AI. */
+  // Jawaban singkat yang bisa ditampilkan apa adanya tanpa AI.
   summary: string
 }
 
@@ -107,7 +107,7 @@ function toWords(text: string): string[] {
     .filter((word) => word.length > 1)
 }
 
-/** Imbuhan sederhana: "legendanya" tetap bertemu "legenda". */
+// Imbuhan sederhana: "legendanya" tetap bertemu "legenda".
 function isSameWord(left: string, right: string): boolean {
   if (left === right) return true
   const [short, long] = left.length < right.length ? [left, right] : [right, left]

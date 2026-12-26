@@ -125,14 +125,10 @@ export function Exploration({ texts, assets }: ExplorationProps) {
     if (withTour) setTourStop(0)
   }
 
-  function travelTo(index: number) {
+  function travelTo(index: number, isAsset = false) {
     setTourStop(null)
-    stageRef.current?.travelTo(index)
-  }
-
-  function travelToAsset(index: number) {
-    setTourStop(null)
-    stageRef.current?.travelToAsset(index)
+    if (isAsset) stageRef.current?.travelToAsset(index)
+    else stageRef.current?.travelTo(index)
   }
 
   function toggleSound() {
@@ -166,9 +162,7 @@ export function Exploration({ texts, assets }: ExplorationProps) {
       {status === 'ready' && !hasEntered && (
         <div className="stage-intro">
           <h1>{t('jelajah.judul')}</h1>
-          <p>
-            {t('jelajah.pengantar')}
-          </p>
+          <p>{t('jelajah.pengantar')}</p>
           <div className="actions">
             <button type="button" className="button button-light" onClick={() => enter(false)}>
               {t('jelajah.mulai')}
@@ -231,8 +225,7 @@ export function Exploration({ texts, assets }: ExplorationProps) {
               value={currentStop}
               onChange={(event) => {
                 const [kind, index] = event.target.value.split('-')
-                if (kind === 'aset') travelToAsset(Number(index))
-                else travelTo(Number(index))
+                travelTo(Number(index), kind === 'aset')
               }}
             >
               <option value="" disabled>
@@ -263,7 +256,6 @@ export function Exploration({ texts, assets }: ExplorationProps) {
   )
 }
 
-/** Semua tempat yang bisa didatangi, urut menurut provinsi. */
 function listStops(texts: StationTexts, assets: PlacedAsset[], labelOf: (slug: StationSlug) => string) {
   const stations = STATIONS.map(({ slug }, index) => ({
     value: `pameran-${index}`,

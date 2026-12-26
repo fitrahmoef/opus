@@ -25,6 +25,7 @@ export const SPEECH_LANGUAGES = {
 const keysOf = <Key extends string>(labels: Record<Key, string>) => Object.keys(labels) as [Key, ...Key[]]
 const isWebAddress = (value: string) => /^https?:\/\/\S+$/.test(value)
 const WEB_ADDRESS_MESSAGE = 'Tulis alamat lengkap yang diawali https://'
+const webAddress = z.string().trim().refine(isWebAddress, WEB_ADDRESS_MESSAGE)
 
 export const archiveFormSchema = contributionSchema.extend({
   category: z.enum(CATEGORIES, 'Pilih salah satu kategori.'),
@@ -44,7 +45,7 @@ export const bookFormSchema = z.object({
   genre: z.enum(GENRES, 'Pilih jenis buku.'),
   summary: requiredText('Ringkasan', 10, 300),
   sourceName: requiredText('Sumber', 4, 200),
-  sourceUrl: z.string().trim().refine(isWebAddress, WEB_ADDRESS_MESSAGE),
+  sourceUrl: webAddress,
 })
 
 export const mapAssetSchema = z.object({
@@ -56,14 +57,13 @@ export const mapAssetSchema = z.object({
   region: z.union([z.enum(PROVINCES), z.literal('').transform(() => null)], 'Pilih provinsi.'),
   archiveSlug: optionalText(100),
   sourceName: requiredText('Sumber', 4, 200),
-  sourceUrl: z.string().trim().refine(isWebAddress, WEB_ADDRESS_MESSAGE),
+  sourceUrl: webAddress,
 })
 
 type Fields = Record<string, unknown>
 type Parsed<T> = { data: T } | { errors: FieldErrors }
 const read = (fields: Fields, name: string) => String(fields[name] ?? '').trim()
 
-/** Nomor urut kelompok kolom yang ada di formulir, misalnya soal1, soal2, dan seterusnya. */
 function listGroups(fields: Fields, prefix: string): number[] {
   const pattern = new RegExp(`^${prefix}(\\d+)$`)
   return Object.keys(fields)
@@ -72,7 +72,7 @@ function listGroups(fields: Fields, prefix: string): number[] {
     .sort((a, b) => a - b)
 }
 
-/** Soal yang pertanyaannya dikosongkan dianggap dihapus. */
+// Soal yang pertanyaannya dikosongkan dianggap dihapus.
 export function parseQuiz(fields: Fields): Parsed<QuizQuestion[]> {
   const errors: FieldErrors = {}
   const data = listGroups(fields, 'soal').flatMap((number) => {
@@ -93,7 +93,7 @@ export function parseQuiz(fields: Fields): Parsed<QuizQuestion[]> {
   return Object.keys(errors).length > 0 ? { errors } : { data }
 }
 
-/** Bab yang judul dan isinya dikosongkan dianggap dihapus. */
+// Bab yang judul dan isinya dikosongkan dianggap dihapus.
 export function parseChapters(fields: Fields): Parsed<Chapter[]> {
   const errors: FieldErrors = {}
   const data = listGroups(fields, 'babJudul').flatMap((number) => {
@@ -108,7 +108,6 @@ export function parseChapters(fields: Fields): Parsed<Chapter[]> {
   return Object.keys(errors).length > 0 ? { errors } : { data }
 }
 
-/** Menggabungkan pesan dari kolom biasa dan kolom berkelompok, supaya semuanya tampil sekaligus. */
 export function parseWithGroup<Schema extends z.ZodType, Group>(
   schema: Schema,
   fields: Fields,

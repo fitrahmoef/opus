@@ -1,9 +1,9 @@
 import * as THREE from 'three'
+import { createCanvas, DRAG_TOLERANCE_PX, getPointer, getRotation, startLoop, UP, WIDE_LAYOUT_PX } from '@/immersive/canvas'
 import { createSteering } from '@/immersive/steering'
 import { approach, disposeScene } from '@/immersive/toolkit'
 import { createCompanion } from '@/immersive/world/companion'
 import { createPlayer } from '@/immersive/world/figure'
-import { createInkRenderer } from '@/immersive/world/ink'
 import { createIslands } from '@/immersive/world/islands'
 import { createPlanet } from '@/immersive/world/planet'
 import {
@@ -19,8 +19,6 @@ import type { PlacedAsset } from '@/lib/mapPlaces'
 
 const NEAR_DISTANCE = 4.2
 const NEAR_ASSET_DISTANCE = 3.3
-const DRAG_TOLERANCE_PX = 6
-const WIDE_LAYOUT_PX = 800
 const ORBIT_DISTANCE = 69
 const BLEND_SECONDS = { arrival: 2.6, focus: 1 }
 const FOLLOW = { height: 3.1, distance: 5.6, lookAhead: 1.4, closest: 0.35 }
@@ -30,14 +28,11 @@ type CameraMode = 'orbit' | 'follow' | 'focus'
 export interface StageOptions {
   scriptFont: string
   prefersReducedMotion: boolean
-  /** Aset budaya yang ditambahkan kurator. */
   assets: readonly PlacedAsset[]
   playNote: (frequency: number) => void
-  /** Pemain masuk atau keluar dari sekitar sebuah pameran. */
   onNear: (index: number | null) => void
   onNearAsset: (index: number | null) => void
   onInteract: (index: number) => void
-  /** Pemain mengambil kendali sendiri lewat tombol atau ketukan. */
   onTakeover: () => void
 }
 
@@ -56,11 +51,10 @@ interface View {
 }
 
 function createView(eye: THREE.Vector3, focus: THREE.Vector3, up: THREE.Vector3): View {
-  const matrix = new THREE.Matrix4().lookAt(eye, focus, up)
-  return { eye, rotation: new THREE.Quaternion().setFromRotationMatrix(matrix) }
+  return { eye, rotation: getRotation(eye, focus, up) }
 }
 
-/** Jalur melengkung mengitari planet supaya kamera tidak menembusnya. */
+// Jalur melengkung mengitari planet supaya kamera tidak menembusnya.
 function blendEye(from: THREE.Vector3, to: THREE.Vector3, progress: number): THREE.Vector3 {
   const start = from.clone().normalize()
   const turn = new THREE.Quaternion().setFromUnitVectors(start, to.clone().normalize())
@@ -69,12 +63,7 @@ function blendEye(from: THREE.Vector3, to: THREE.Vector3, progress: number): THR
 }
 
 export function createStage(container: HTMLElement, options: StageOptions): Stage {
-  const renderer = new THREE.WebGLRenderer({ powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
-  renderer.shadowMap.enabled = true
-  const canvas = renderer.domElement
-  container.append(canvas)
-  const ink = createInkRenderer(renderer)
+  const { renderer, canvas, ink } = createCanvas(container)
 
   const scene = new THREE.Scene()
   scene.background = new THREE.Color('#2f3f96')
@@ -123,7 +112,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
 
   const sightline = new THREE.Raycaster()
 
-  /** Seberapa jauh kamera boleh mundur sebelum rumah menutupi pemain, dari 0 sampai 1. */
+  // Seberapa jauh kamera boleh mundur sebelum rumah menutupi pemain, dari 0 sampai 1.
   function getClearReach(): number {
     const { position: up } = walker
     const chest = up.clone().multiplyScalar(PLANET_RADIUS + 1)
@@ -140,7 +129,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
       // Dimulai di atas Jawa, lalu berputar ke arah Papua.
       const angle = 1.8 - time * 0.08
       const eye = new THREE.Vector3(Math.cos(angle), 0.08, Math.sin(angle)).normalize().multiplyScalar(ORBIT_DISTANCE)
-      return createView(eye, new THREE.Vector3(), new THREE.Vector3(0, 1, 0))
+      return createView(eye, new THREE.Vector3(), UP)
     }
     if (mode === 'focus' && near !== null) {
       const { exhibit, direction } = islands[near]
@@ -280,12 +269,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   const exhibitGroups = islands.map(({ exhibit }) => exhibit.group)
 
   function aimAt(event: PointerEvent) {
-    const bounds = canvas.getBoundingClientRect()
-    const pointer = new THREE.Vector2(
-      ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
-      1 - ((event.clientY - bounds.top) / bounds.height) * 2,
-    )
-    raycaster.setFromCamera(pointer, camera)
+    raycaster.setFromCamera(getPointer(event, canvas), camera)
   }
 
   function isTigerHit(event: PointerEvent): boolean {
@@ -382,10 +366,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   updateCamera(0)
   resize()
 
-  let previousTime: number | null = null
-  renderer.setAnimationLoop((now: number) => {
-    const delta = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.1)
-    previousTime = now
+  startLoop(renderer, (delta, now) => {
     // Gerak latar berhenti bagi pengunjung yang meminta gerakan minimal.
     if (!options.prefersReducedMotion) time += delta
 

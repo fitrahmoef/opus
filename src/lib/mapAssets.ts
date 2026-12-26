@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import type { Client } from '@libsql/client'
 import { deleteImage } from '@/lib/images'
+import { insert, update } from '@/lib/sql'
 import type { MapAsset, MapAssetInput } from '@/lib/mapPlaces'
+
+const optional = (value: unknown) => (value === null ? null : String(value))
 
 export async function listMapAssets(db: Client): Promise<MapAsset[]> {
   const { rows } = await db.execute('SELECT * FROM map_assets ORDER BY created_at')
@@ -12,29 +15,21 @@ export async function listMapAssets(db: Client): Promise<MapAsset[]> {
     model: String(row.model) as MapAsset['model'],
     east: Number(row.east),
     north: Number(row.north),
-    region: row.region === null ? null : String(row.region),
-    archiveSlug: row.archive_slug === null ? null : String(row.archive_slug),
-    sourceName: row.source_name === null ? null : String(row.source_name),
-    sourceUrl: row.source_url === null ? null : String(row.source_url),
+    region: optional(row.region),
+    archiveSlug: optional(row.archive_slug),
+    sourceName: optional(row.source_name),
+    sourceUrl: optional(row.source_url),
   }))
 }
 
 export async function saveMapAsset(db: Client, id: string | null, input: MapAssetInput): Promise<string> {
-  const savedId = id ?? randomUUID()
-  const { name, description, model, east, north, region, archiveSlug, sourceName, sourceUrl } = input
-  await db.execute({
-    sql: `INSERT INTO map_assets (id, name, description, model, east, north, region, archive_slug, source_name, source_url, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT (id) DO UPDATE SET name = excluded.name, description = excluded.description,
-        model = excluded.model, east = excluded.east, north = excluded.north,
-        region = excluded.region, archive_slug = excluded.archive_slug,
-        source_name = excluded.source_name, source_url = excluded.source_url`,
-    args: [
-      savedId, name, description, model, east, north, region, archiveSlug, sourceName, sourceUrl,
-      new Date().toISOString(),
-    ],
-  })
-  return savedId
+  if (id) {
+    await db.execute(update('map_assets', id, { ...input }))
+    return id
+  }
+  const newId = randomUUID()
+  await db.execute(insert('map_assets', { ...input, id: newId, createdAt: new Date().toISOString() }))
+  return newId
 }
 
 export async function removeMapAsset(db: Client, id: string): Promise<void> {

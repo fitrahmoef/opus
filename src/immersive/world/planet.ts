@@ -149,7 +149,7 @@ function createSea() {
   )
 }
 
-/** Awan berlapis seperti motif mega mendung dari Cirebon. */
+// Awan berlapis seperti motif mega mendung dari Cirebon.
 function createClouds(): THREE.Group {
   const random = createRandom(33)
   const layers = ['#f7f4ff', '#c4cdf5', '#8fa0e6', '#5f74cf']

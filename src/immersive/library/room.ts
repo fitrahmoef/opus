@@ -12,7 +12,7 @@ const HALL = { halfWidth: 3.55, front: 7.5, back: -14.2, height: 5.2 }
 const CASE = { width: 4.5, depth: 0.5, spacing: 5.3 }
 const COVER_SLOTS = 5
 const BOARD = 0.06
-/** Dari bawah ke atas: punggung buku, dua baris sampul, lalu punggung buku lagi. */
+// Dari bawah ke atas: punggung buku, dua baris sampul, lalu punggung buku lagi.
 const ROWS = [
   { height: 0.62, hasCovers: false },
   { height: 0.96, hasCovers: true },
@@ -22,7 +22,6 @@ const ROWS = [
 const BASE_HEIGHT = 0.16
 const SPINE_COLORS = [PALETTE.nila, '#7c2033', PALETTE.lontar, '#5d8f82', '#c98580', '#3d2a5c', PALETTE.kayu, '#c77f45']
 
-/** Letak sampul supaya rak yang isinya sedikit tetap seimbang. */
 const SLOTS_BY_COUNT = [[], [2], [1, 3], [0, 2, 4], [0, 1, 3, 4], [0, 1, 2, 3, 4]]
 
 interface Spine {
@@ -116,7 +115,7 @@ function createBookcase(content: ShelfContent, displayFont: string, random: () =
   return { group, books, spines }
 }
 
-/** Ratusan punggung buku digambar dalam dua panggilan saja. */
+// Ratusan punggung buku digambar dalam dua panggilan saja.
 function createSpineMeshes(spines: Spine[]): THREE.InstancedMesh[] {
   const box = new THREE.BoxGeometry(1, 1, 1)
   const covers = new THREE.InstancedMesh(box, createToon({}), spines.length)

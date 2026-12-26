@@ -1,4 +1,4 @@
-/** Tulisan dari kurator: baris kosong memisahkan paragraf, ## membuat judul, alamat web jadi tautan. */
+// Tulisan dari kurator: baris kosong memisahkan paragraf, ## membuat judul, alamat web jadi tautan.
 export function LinkedText({ content }: { content: string }) {
   return content
     .split(/\r?\n/)

@@ -8,7 +8,7 @@ import { ASSET_GAP, findPlaceProblem, latitudeOf, MAP_BOUNDS, STATION_GAP, type 
 interface MapPickerProps {
   initial: MapPoint
   others: MapAsset[]
-  /** Garis pantai digambar di server supaya datanya tidak ikut terkirim dua kali. */
+  // Garis pantai digambar di server supaya datanya tidak ikut terkirim dua kali.
   children: React.ReactNode
 }
 
@@ -55,7 +55,7 @@ export function MapPicker({ initial, others, children }: MapPickerProps) {
   )
 }
 
-/** Aset hanya diberi nama saat disorot, supaya petanya tidak penuh tulisan. */
+// Aset hanya diberi nama saat disorot, supaya petanya tidak penuh tulisan.
 function Taken({ x, y, label, title, gap }: { x: number; y: number; label?: string; title?: string; gap: number }) {
   return (
     <g className="map-taken">

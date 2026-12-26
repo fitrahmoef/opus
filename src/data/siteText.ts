@@ -1,6 +1,5 @@
 import { STATIONS, type StationSlug } from '@/immersive/stations'
 
-/** Halaman publik yang tulisannya bisa diganti kurator, urut seperti di panel. */
 export const TEXT_PAGES = [
   { id: 'beranda', label: 'Beranda', path: '/' },
   { id: 'umum', label: 'Menu dan kaki halaman', path: '/' },
@@ -15,9 +14,9 @@ export const TEXT_PAGES = [
   { id: 'tanya', label: 'Tanya Harimau', path: '/' },
   { id: 'privasi', label: 'Privasi', path: '/privasi' },
 ] as const
-export type TextPageId = (typeof TEXT_PAGES)[number]['id']
+type TextPageId = (typeof TEXT_PAGES)[number]['id']
 
-/** Label di panel, lalu tulisan bawaan. Kata dalam kurung kurawal diisi angka atau nama oleh situs. */
+// Label di panel, lalu tulisan bawaan. Kata dalam kurung kurawal diisi angka atau nama oleh situs.
 const TEXTS = {
   'umum.menuKoleksi': ['Menu koleksi', 'Koleksi'],
   'umum.menuPerpustakaan': ['Menu perpustakaan', 'Perpustakaan'],
@@ -304,7 +303,7 @@ export const TEXT_ENTRIES: readonly { key: TextKey; label: string; text: string 
 const DEFAULTS = new Map<string, string>(TEXT_ENTRIES.map(({ key, text }) => [key, text]))
 
 export type TextOverrides = Record<string, string>
-export type TextValues = Record<string, string | number>
+type TextValues = Record<string, string | number>
 export type Translate = (key: TextKey, values?: TextValues) => string
 
 export const listPlaceholders = (text: string): string[] => text.match(/\{[a-z]+\}/g) ?? []

@@ -10,7 +10,7 @@ export interface GoogleConfig {
   clientSecret: string
 }
 
-/** Nilai sekali pakai yang disimpan di cookie selama pengunjung berada di halaman Google. */
+// Nilai sekali pakai yang disimpan di cookie selama pengunjung berada di halaman Google.
 export interface GoogleAttempt {
   state: string
   nonce: string
@@ -31,7 +31,7 @@ export function getGoogleConfig(): GoogleConfig | null {
   return clientId && clientSecret ? { clientId, clientSecret } : null
 }
 
-/** Setiap deployment Vercel punya alamat sendiri, sedangkan Google hanya mengenal domain utama. */
+// Setiap deployment Vercel punya alamat sendiri, sedangkan Google hanya mengenal domain utama.
 export function getSignInOrigin(origin: string): string {
   const { VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL: domain } = process.env
   return VERCEL_ENV === 'production' && domain ? `https://${domain}` : origin
@@ -79,7 +79,7 @@ export function readIdToken(
   return isValid ? { googleId: sub, name: name?.trim().slice(0, 60) || 'Pembaca' } : null
 }
 
-/** Token diambil langsung dari Google lewat HTTPS, jadi yang diperiksa cukup isi klaimnya. */
+// Token diambil langsung dari Google lewat HTTPS, jadi yang diperiksa cukup isi klaimnya.
 export async function exchangeCode(config: GoogleConfig, attempt: GoogleAttempt, code: string, redirectUri: string) {
   const response = await fetch(TOKEN_URL, {
     method: 'POST',

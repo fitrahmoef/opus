@@ -4,7 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState } from 're
 import { Field } from '@/components/Field'
 import type { FormState } from '@/lib/curatorForms'
 
-/** Vercel menolak kiriman di atas 4,5 MB, dan batas formulir di next.config 3 MB. */
+// Vercel menolak kiriman di atas 4,5 MB, dan batas formulir di next.config 3 MB.
 const MAX_UPLOAD_BYTES = 2.6 * 1024 * 1024
 
 export interface FormField {
@@ -15,7 +15,6 @@ export interface FormField {
   value?: string | null
   rows?: number
   options?: { value: string; label: string }[]
-  /** Gambar yang sedang dipakai. */
   preview?: string | null
 }
 

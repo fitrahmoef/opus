@@ -12,7 +12,7 @@ export function isCuratorConfigured(): boolean {
   return Boolean(process.env.CURATOR_PASSCODE && getSessionSecret())
 }
 
-/** Akunnya dicek ke basis data, jadi kurator yang dihapus langsung kehilangan akses. */
+// Akunnya dicek ke basis data, jadi kurator yang dihapus langsung kehilangan akses.
 export const getCurator = cache(async (): Promise<Curator | null> => {
   const secret = getSessionSecret()
   const token = (await cookies()).get(COOKIE_NAME)?.value
@@ -20,7 +20,6 @@ export const getCurator = cache(async (): Promise<Curator | null> => {
   return id ? findCurator(await getDatabase(), id) : null
 })
 
-/** Dipanggil di setiap halaman dan aksi kurator selain halaman masuk. */
 export async function requireCurator(): Promise<Curator> {
   return (await getCurator()) ?? redirect('/kurator')
 }

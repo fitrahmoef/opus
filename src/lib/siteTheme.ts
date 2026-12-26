@@ -23,7 +23,6 @@ export const SITE_IMAGES = {
 export type SiteImage = keyof typeof SITE_IMAGES
 export const SITE_IMAGE_NAMES = Object.keys(SITE_IMAGES) as SiteImage[]
 
-/** Batas keterbacaan teks biasa menurut WCAG AA. */
 const MIN_CONTRAST = 4.5
 
 function luminance(hex: string): number {
@@ -34,12 +33,11 @@ function luminance(hex: string): number {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
-export function contrastRatio(first: string, second: string): number {
+function contrastRatio(first: string, second: string): number {
   const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a)
   return (light + 0.05) / (dark + 0.05)
 }
 
-/** Nama warna yang membuat tulisan di atasnya sulit dibaca. */
 export function findUnreadable(theme: ThemeOverrides): ThemeColor[] {
   const colorOf = (name: ThemeColor) => theme[name] ?? THEME_COLORS[name].color
   return THEME_NAMES.filter((name) => {

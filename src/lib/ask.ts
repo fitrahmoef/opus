@@ -2,18 +2,18 @@ import { createHmac } from 'node:crypto'
 import type { Client } from '@libsql/client'
 import { z } from 'zod'
 import { ABOUT, type Passage } from '@/lib/askSearch'
+import { DAY_MS } from '@/lib/loans'
 
-export const MAX_QUESTION_LENGTH = 300
-/** Longgar karena satu kelas atau kampus sering memakai satu alamat IP. */
+const MAX_QUESTION_LENGTH = 300
+// Longgar karena satu kelas atau kampus sering memakai satu alamat IP.
 export const VISITOR_LIMIT = 40
 const VISITOR_WINDOW_MS = 10 * 60_000
 const DAILY_LIMIT = 400
-const DAY_MS = 24 * 60 * 60_000
 const PASSAGE_LENGTH = 1600
 
 export const askSchema = z.object({
   question: z.string().trim().min(2).max(MAX_QUESTION_LENGTH),
-  /** Pilihan pengunjung. Syarat Gemini API: hanya untuk usia 18 tahun ke atas. */
+  // Pilihan pengunjung. Syarat Gemini API: hanya untuk usia 18 tahun ke atas.
   useAi: z.boolean(),
   currentPath: z.string().max(200).default('/'),
   history: z
@@ -72,7 +72,7 @@ export function buildMessages({ question, history }: AskInput, passages: readonl
 
 const toSource = ({ title, href }: Passage) => ({ title, href })
 
-/** Nomor catatan diganti tautan, jadi alamatnya selalu dari koleksi dan bukan karangan model. */
+// Nomor catatan diganti tautan, jadi alamatnya selalu dari koleksi dan bukan karangan model.
 export function toReply(content: string, passages: readonly Passage[]): AskReply {
   const cited = new Set<number>()
   const answer = content
@@ -112,7 +112,7 @@ export async function askModel(
   return toReply(choices[0].message.content, passages)
 }
 
-/** Jawaban tanpa AI, langsung dari koleksi. Juga menjadi cadangan saat Gemini gangguan atau kuotanya habis. */
+// Dipakai juga saat Gemini gangguan atau kuotanya habis.
 export function answerFromSearch(passages: readonly Passage[], isChatDown = false): AskReply {
   const [best] = passages
   const found = !best
@@ -138,7 +138,7 @@ async function countUse(db: Client, id: string, windowMs: number, now: number): 
   return Number(rows[0].uses)
 }
 
-/** Alamat IP hanya disimpan sebagai sidik acak, dan terhapus setelah jendelanya lewat. */
+// Alamat IP hanya disimpan sebagai sidik acak, dan terhapus setelah jendelanya lewat.
 export async function takeAskQuota(db: Client, address: string, secret: string, now = Date.now()): Promise<boolean> {
   await db.execute({ sql: 'DELETE FROM ask_usage WHERE expires_at <= ?', args: [now] })
   const visitor = createHmac('sha256', secret).update(`tanya.${address}`).digest('hex')

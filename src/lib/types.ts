@@ -17,9 +17,8 @@ export interface Archive {
   category: Category
   region: string
   language: string
-  /** Tag BCP 47 untuk pelafalan, misalnya jv-ID atau su-ID. */
+  // Tag BCP 47 untuk pelafalan, misalnya jv-ID atau su-ID.
   speechLang: string
-  /** Petikan aksara asli yang ditampilkan besar di halaman detail. */
   script: string | null
   summary: string
   contentLocal: string

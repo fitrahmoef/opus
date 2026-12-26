@@ -25,10 +25,7 @@ export interface LinePair {
   indonesian: string
 }
 
-/**
- * Memasangkan baris daerah dan Indonesia. Kontribusi warga kadang jumlah barisnya
- * tidak sama, jadi null menandakan teks harus ditampilkan sebagai dua blok utuh.
- */
+// Null bila jumlah barisnya beda. Teksnya lalu ditampilkan sebagai dua blok.
 export function pairLines(contentLocal: string, contentId: string): LinePair[] | null {
   const local = splitLines(contentLocal)
   const indonesian = splitLines(contentId)

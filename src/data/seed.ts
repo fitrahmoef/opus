@@ -6,7 +6,6 @@ import { SULAWESI_ARCHIVES } from '@/data/archives/sulawesi'
 import { SUMATRA_ARCHIVES } from '@/data/archives/sumatra'
 import { lines, PUBLIC_DOMAIN, TEAM_TEXT, type SeedArchive } from '@/data/archives/shared'
 
-/** Koleksi pertama. Tujuh di antaranya punya pulau sendiri di planet 3D. */
 const FIRST_ARCHIVES: SeedArchive[] = [
   {
     slug: 'ngarot-lelea',

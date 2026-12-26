@@ -73,7 +73,7 @@ function ascii(bytes: Uint8Array, start: number, end: number): string {
   return String.fromCharCode(...bytes.subarray(start, end))
 }
 
-/** Jenis berkas dibaca dari isinya karena tipe kiriman peramban bisa dipalsukan. */
+// Jenis berkas dibaca dari isinya karena tipe kiriman peramban bisa dipalsukan.
 export function detectAudioMime(bytes: Uint8Array): string | null {
   return AUDIO_SIGNATURES.find((signature) => signature.matches(bytes))?.mime ?? null
 }

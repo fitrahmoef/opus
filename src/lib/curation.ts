@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import type { Client } from '@libsql/client'
 import { BOOKS } from '@/data/books'
-import { listArchives } from '@/lib/archives'
+import { insertRecording, listArchives } from '@/lib/archives'
 import type { ArchiveInput } from '@/lib/curatorForms'
 import { deleteImage } from '@/lib/images'
+import { insert, update } from '@/lib/sql'
 import { slugify } from '@/lib/text'
 import type { Archive, Recording } from '@/lib/types'
 
@@ -28,7 +29,7 @@ export interface ProvinceCount {
 
 const toKey = (region: string) => region.trim().toLowerCase().replace(/\s+/g, ' ')
 
-/** Dari yang paling sedikit. Daerah kiriman ditulis bebas, jadi yang tidak dikenali dihitung terpisah. */
+// Daerah kiriman ditulis bebas, jadi yang tidak dikenali dihitung terpisah.
 export function countByProvince(regions: readonly string[]): { provinces: ProvinceCount[]; others: number } {
   const counts = new Map(BOOKS.map(({ province }) => [toKey(province), { province, count: 0 }]))
   let others = 0
@@ -43,7 +44,7 @@ export function countByProvince(regions: readonly string[]): { provinces: Provin
   return { provinces, others }
 }
 
-/** Mengembalikan kiriman warga ke antrean. Koleksi awal dan entri yang belum terbit tidak tersentuh. */
+// Hanya kiriman warga yang bisa dikembalikan ke antrean.
 export async function withdrawContribution(db: Client, id: string): Promise<boolean> {
   const result = await db.execute({
     sql: `UPDATE archives SET verification_status = 'pending', updated_at = ?
@@ -58,42 +59,17 @@ export async function listAllArchives(db: Client): Promise<Archive[]> {
   return groups.flat()
 }
 
-/** Id null berarti arsip baru. Slug lama dipertahankan supaya tautannya tetap berlaku. */
+// Slug lama dipertahankan supaya tautannya tetap berlaku.
 export async function saveArchive(db: Client, id: string | null, input: ArchiveInput): Promise<string> {
   const now = new Date().toISOString()
-  const fields = {
-    title: input.title,
-    category: input.category,
-    region: input.region,
-    language: input.language,
-    speech_lang: input.speechLang,
-    script: input.script,
-    summary: input.summary,
-    content_local: input.contentLocal,
-    content_id: input.contentId,
-    source_name: input.sourceName,
-    source_url: input.sourceUrl,
-    recorded_year: input.recordedYear,
-    license_type: input.licenseType,
-    verification_status: input.verificationStatus,
-    contributor_name: input.contributorName,
-    curator_note: input.curatorNote,
-    quiz: JSON.stringify(input.quiz),
-    updated_at: now,
-  }
+  const fields = { ...input, quiz: JSON.stringify(input.quiz), updatedAt: now }
   if (id) {
-    await db.execute({
-      sql: `UPDATE archives SET ${Object.keys(fields).map((column) => `${column} = ?`).join(', ')} WHERE id = ?`,
-      args: [...Object.values(fields), id],
-    })
+    await db.execute(update('archives', id, fields))
     return id
   }
   const newId = randomUUID()
-  const row = { id: newId, slug: `${slugify(input.title)}-${newId.slice(0, 6)}`, created_at: now, ...fields }
-  await db.execute({
-    sql: `INSERT INTO archives (${Object.keys(row).join(', ')}) VALUES (${Object.keys(row).map(() => '?').join(', ')})`,
-    args: Object.values(row),
-  })
+  const slug = `${slugify(input.title)}-${newId.slice(0, 6)}`
+  await db.execute(insert('archives', { id: newId, slug, createdAt: now, ...fields }))
   return newId
 }
 
@@ -109,21 +85,14 @@ export async function removeArchive(db: Client, id: string): Promise<void> {
   )
 }
 
-/** Rekaman null menghapus rekaman yang ada. */
+// Rekaman null menghapus rekaman yang ada.
 export async function replaceRecording(db: Client, id: string, recording: Recording | null): Promise<void> {
   // Penanda waktu membuat peramban mengambil rekaman yang baru, bukan simpanannya.
   const url = recording ? `/api/rekaman/${id}?v=${Date.now()}` : null
   await db.batch(
     [
       { sql: 'DELETE FROM recordings WHERE archive_id = ?', args: [id] },
-      ...(recording
-        ? [
-            {
-              sql: 'INSERT INTO recordings (archive_id, mime, data) VALUES (?, ?, ?)',
-              args: [id, recording.mime, recording.data],
-            },
-          ]
-        : []),
+      ...(recording ? [insertRecording(id, recording)] : []),
       { sql: 'UPDATE archives SET audio_url = ? WHERE id = ?', args: [url, id] },
     ],
     'write',

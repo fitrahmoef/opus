@@ -62,7 +62,6 @@ export function createAngklung(playNote: (frequency: number) => void): Exhibit {
   }
 }
 
-/** Tabung bambu dengan ujung atas terpotong miring seperti lidah. */
 function createTube(height: number): THREE.BufferGeometry {
   const geometry = new THREE.CylinderGeometry(0.052, 0.052, height, 16, 8, true)
   geometry.translate(0, height / 2, 0)

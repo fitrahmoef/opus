@@ -4,7 +4,6 @@ import type { Book } from '@/lib/bookTypes'
 import { deleteImage } from '@/lib/images'
 import { slugify } from '@/lib/text'
 
-/** Tiap rak di ruang 3D hanya muat sepuluh buku. */
 export const MAX_BOOKS_PER_SHELF = 10
 
 export interface Shelf {
@@ -16,7 +15,7 @@ export const PROVINCES = BOOKS.map(({ province }) => province)
 
 const shelfOf = (province: string) => SHELVES.findIndex(({ books }) => books.some((book) => book.province === province))
 
-/** Buku bawaan digabung dengan suntingan kurator. Data kosong berarti bukunya dihapus. */
+// Buku bawaan digabung dengan suntingan kurator. Data kosong berarti bukunya dihapus.
 export async function loadShelves(db: Client): Promise<Shelf[]> {
   const { rows } = await db.execute('SELECT slug, data FROM book_edits ORDER BY created_at')
   const edits = new Map(rows.map((row) => [String(row.slug), row.data ? (JSON.parse(String(row.data)) as Book) : null]))
@@ -40,7 +39,6 @@ export async function findBook(db: Client, slug: string): Promise<Book | null> {
 
 export type SaveBookResult = { slug: string } | { error: 'full' | 'missing' }
 
-/** Slug null berarti buku baru. */
 export async function saveBook(db: Client, slug: string | null, input: Omit<Book, 'slug'>): Promise<SaveBookResult> {
   const shelves = await loadShelves(db)
   const books = shelves.flatMap((shelf) => shelf.books)
@@ -58,7 +56,7 @@ export async function saveBook(db: Client, slug: string | null, input: Omit<Book
   return { slug: savedSlug }
 }
 
-/** Slug buku yang sudah dihapus tidak dipakai lagi, karena berkas suaranya masih ada. */
+// Slug buku yang sudah dihapus tidak dipakai lagi, karena berkas suaranya masih ada.
 async function findFreeSlug(db: Client, base: string): Promise<string> {
   const { rows } = await db.execute('SELECT slug FROM book_edits')
   const used = new Set([...BOOKS.map(({ slug }) => slug), ...rows.map((row) => String(row.slug))])
@@ -83,7 +81,7 @@ export async function removeBook(db: Client, slug: string): Promise<void> {
   )
 }
 
-/** Suara bab pertama hanya cocok selama teks bawaannya belum disunting. */
+// Suara bab pertama hanya cocok selama teks bawaannya belum disunting.
 export function hasNarration(book: Book): boolean {
   const original = BOOKS.find(({ slug }) => slug === book.slug)
   return original?.chapters[0].text === book.chapters[0].text

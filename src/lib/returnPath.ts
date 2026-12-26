@@ -1,6 +1,6 @@
 const FALLBACK = '/akun'
 
-/** Hanya menerima alamat di situs ini, supaya tautan masuk tidak bisa mengarahkan ke situs lain. */
+// Hanya menerima alamat di situs ini, supaya tautan masuk tidak bisa mengarahkan ke situs lain.
 export function toReturnPath(value: unknown): string {
   if (typeof value !== 'string' || !value.startsWith('/')) return FALLBACK
   const base = 'http://opus.invalid'

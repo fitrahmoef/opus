@@ -4,7 +4,7 @@ import { hashPassword, verifyPassword } from '@/lib/password'
 import { safeEqual } from '@/lib/session'
 import { attemptSignIn, UNKNOWN_HASH, type SignInFailure } from '@/lib/signIn'
 
-/** Kurator utama berasal dari variabel lingkungan, jadi selalu ada walau tabelnya kosong. */
+// Kurator utama berasal dari variabel lingkungan, jadi selalu ada walau tabelnya kosong.
 export const MAIN_CURATOR_ID = 'utama'
 
 export interface Curator {
@@ -12,7 +12,7 @@ export interface Curator {
   username: string
 }
 
-export function getMainCurator(): Curator | null {
+function getMainCurator(): Curator | null {
   if (!process.env.CURATOR_PASSCODE) return null
   return { id: MAIN_CURATOR_ID, username: (process.env.CURATOR_USERNAME || 'kurator').trim().toLowerCase() }
 }
@@ -29,7 +29,7 @@ export async function listCurators(db: Client): Promise<Curator[]> {
   return [...(main ? [main] : []), ...rows.map((row) => ({ id: String(row.id), username: String(row.username) }))]
 }
 
-/** Mengembalikan false bila nama pengguna sudah dipakai kurator lain. */
+// Mengembalikan false bila nama pengguna sudah dipakai kurator lain.
 export async function addCurator(db: Client, username: string, password: string): Promise<boolean> {
   if (username === getMainCurator()?.username) return false
   const result = await db.execute({

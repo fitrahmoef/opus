@@ -2,10 +2,9 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 
 const MIN_SECRET_LENGTH = 32
 
-/** Peran ikut ditandatangani, jadi sesi pembaca tidak bisa dipakai sebagai sesi kurator. */
+// Peran ikut ditandatangani, jadi sesi pembaca tidak bisa dipakai sebagai sesi kurator.
 export type SessionRole = 'pembaca' | 'kurator'
 
-/** Kunci penanda tangan cookie, atau null bila belum diisi dengan benar. */
 export function getSessionSecret(): string | null {
   const secret = process.env.SESSION_SECRET ?? ''
   return secret.length >= MIN_SECRET_LENGTH ? secret : null
@@ -21,7 +20,7 @@ export function signToken(role: SessionRole, userId: string, expiresAt: number, 
   return `${payload}.${createHmac('sha256', secret).update(`${role}.${payload}`).digest('hex')}`
 }
 
-/** Mengembalikan id pengguna, atau null bila token diubah atau kedaluwarsa. */
+// Mengembalikan id pengguna, atau null bila token diubah atau kedaluwarsa.
 export function readToken(role: SessionRole, token: string, secret: string, now: number): string | null {
   const [userId, expires] = token.split('.')
   const expiresAt = Number(expires)

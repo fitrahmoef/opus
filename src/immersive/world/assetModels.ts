@@ -91,7 +91,6 @@ function createRumahGadang(): THREE.Group {
   const window = createToon({ color: PALETTE.tinta })
   for (const x of [-0.95, -0.45, 0.45, 0.95]) addMesh(group, new THREE.BoxGeometry(0.26, 0.4, 0.06), window, [x, 1.1, 0.7])
   addMesh(group, new THREE.BoxGeometry(0.36, 0.66, 0.06), createWood(PALETTE.kayu, 161), [0, 0.98, 0.71])
-  // Gonjong bersusun dua, ujungnya melengkung seperti tanduk kerbau.
   addMesh(group, createSaddleRoof(3.2, 1.9, 0.9, 0.95), thatch(), [0, 1.5, 0])
   addMesh(group, createSaddleRoof(1.9, 1.3, 0.8, 0.8), thatch(), [0, 1.95, 0])
   return group
@@ -198,7 +197,7 @@ function createBoard({ name, image }: PlacedAsset): THREE.Group {
   return group
 }
 
-/** Foto dipotong di tengah supaya pas dengan papan tanpa gepeng. */
+// Foto dipotong di tengah supaya pas dengan papan tanpa gepeng.
 function loadPhoto(url: string): THREE.Texture {
   return new THREE.TextureLoader().load(url, (texture) => {
     texture.colorSpace = THREE.SRGBColorSpace

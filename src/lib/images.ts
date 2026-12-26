@@ -2,7 +2,6 @@ import { randomBytes } from 'node:crypto'
 import type { Client, InStatement } from '@libsql/client'
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024
-/** Pemilik gambar, misalnya situs/logo, arsip/seed-angklung, atau peta/<id>. */
 export type ImageOwner = `situs/${string}` | `arsip/${string}` | `buku/${string}` | `peta/${string}`
 export type ImageVersions = Record<string, string>
 
@@ -14,7 +13,7 @@ export interface StoredImage {
 const startsWith = (bytes: Uint8Array, signature: number[], offset = 0) =>
   signature.every((byte, index) => bytes[offset + index] === byte)
 
-/** SVG sengaja tidak diterima karena bisa memuat skrip. */
+// SVG sengaja tidak diterima karena bisa memuat skrip.
 export function detectImageMime(bytes: Uint8Array): string | null {
   if (startsWith(bytes, [0xff, 0xd8, 0xff])) return 'image/jpeg'
   if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47])) return 'image/png'

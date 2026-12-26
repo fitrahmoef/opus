@@ -20,7 +20,6 @@ function pickVoice(lang: string): SpeechSynthesisVoice | undefined {
 // Mesin suara tidak mengenal aksara daerah, jadi hanya bagian Latin yang dibacakan.
 const toSpeakable = (line: string) => line.replace(/[^\p{Script=Latin}\p{P}\p{M}\d\s]/gu, '')
 
-/** Memutar berkas suara bila ada, selain itu meminta suara dari perangkat pembaca. */
 export function useSpeech(lines: string[], lang: string, files: string[] = []) {
   const [state, setState] = useState<SpeechState>({ status: 'idle' })
   const audio = useRef<HTMLAudioElement | null>(null)

@@ -1,9 +1,6 @@
 import type { MapAssetInput } from '@/lib/mapPlaces'
 
-/**
- * Satu aset untuk tiap provinsi yang belum diwakili tujuh pameran. Letaknya mengikuti peta,
- * digeser seperlunya supaya ada jarak untuk berjalan.
- */
+// Satu aset untuk tiap provinsi di luar tujuh pameran.
 export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
   {
     slug: 'aceh',
@@ -410,7 +407,7 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
   },
 ]
 
-/** Tautan lama yang sudah diganti dengan sumber yang lebih kuat. */
+// Tautan lama yang sudah diganti dengan sumber yang lebih kuat.
 export const REPLACED_SOURCES: Readonly<Record<string, string>> = {
   bengkulu:
     'https://caribengkulu.com/post/apa-itu-festival-tabot-bengkulu-panduan-lengkap-sejarah-ritual-dan-maknanya.html',
@@ -418,7 +415,7 @@ export const REPLACED_SOURCES: Readonly<Record<string, string>> = {
     'https://warisanbangsa.com/bale-lumbung-sasak-bangunan-sederhana-yang-menyimpan-cara-leluhur-menjaga-pangan/',
 }
 
-/** Keterangan lama yang sudah diperbaiki, supaya basis data yang terisi lebih dulu ikut diperbarui. */
+// Keterangan lama yang sudah diperbaiki, supaya basis data yang terisi lebih dulu ikut diperbarui.
 export const REPLACED_DESCRIPTIONS: Readonly<Record<string, string>> = {
   aceh:
     'Rumah panggung Aceh dari kayu. Kolong di bawahnya dipakai untuk menyimpan barang dan berkumpul.',

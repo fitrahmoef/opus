@@ -6,7 +6,7 @@ export interface FigureColors {
   cloth: string
 }
 
-/** Tokoh bercaping dan bersarung. Tinggi sekitar 1,2 satuan, menghadap +Z. */
+// Tokoh bercaping dan bersarung. Tinggi sekitar 1,2 satuan, menghadap +Z.
 export function createFigure({ shirt, cloth }: FigureColors) {
   const group = new THREE.Group()
   const body = new THREE.Group()
@@ -63,7 +63,6 @@ export function createFigure({ shirt, cloth }: FigureColors) {
   }
 }
 
-/** Pemain: tokoh bertas bilah lontar yang naik perahu saat berada di laut. */
 export function createPlayer() {
   const figure = createFigure({ shirt: '#f4f1e8', cloth: PALETTE.tali })
   const satchel = new THREE.Group()
@@ -81,7 +80,6 @@ export function createPlayer() {
   planks.side = THREE.DoubleSide
   const shell = addMesh(boat, hull, planks, [0, 0.16, 0])
   shell.scale.set(0.72, 0.62, 2.1)
-  // Geladak harus menyentuh lambung di semua sisi supaya air tidak terlihat dari dalam.
   addMesh(boat, new THREE.CylinderGeometry(0.352, 0.352, 0.03, 20), createWood(PALETTE.kayu, 162), [0, 0.1, 0]).scale.z = 2.92
   for (const z of [-1, 1]) addMesh(boat, new THREE.ConeGeometry(0.07, 0.42, 6), wood, [0, 0.3, z * 1.02], [z * 0.5, 0, 0])
   for (const x of [-0.75, 0.75]) {

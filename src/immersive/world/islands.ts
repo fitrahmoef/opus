@@ -27,9 +27,9 @@ import type { PlacedAsset } from '@/lib/mapPlaces'
 const STANDING_DISTANCE = 2.7
 const ASSET_STANDING_DISTANCE = 2.6
 const ASSET_SCALE = 0.85
-/** Jarak pohon liar dari pameran dan dari aset tambahan. */
+// Jarak pohon liar dari pameran dan dari aset tambahan.
 const WILD_GAP = { station: 6.5, asset: 3.8 }
-/** Titik kamera saat pemain memandang aset. Pohon di sini akan menutupi layar. */
+// Titik kamera saat pemain memandang aset. Pohon di sini akan menutupi layar.
 const ASSET_CAMERA_DISTANCE = 6.5
 const PLANT_ATTEMPTS = 40
 const PLANTS_PER_ISLAND = 9
@@ -55,12 +55,10 @@ const STYLES: Record<StationSlug, IslandStyle> = {
 export interface Island {
   exhibit: Exhibit
   direction: THREE.Vector3
-  /** Tempat pemain berdiri menghadap pameran. */
   standing: THREE.Vector3
   update: (time: number, delta: number, player: THREE.Vector3) => void
 }
 
-/** Aset tambahan dari kurator: bisa didatangi, tanpa interaksi seperti pameran. */
 export interface AssetPlace {
   direction: THREE.Vector3
   standing: THREE.Vector3
@@ -86,7 +84,6 @@ function directionAt({ up, right, front }: Frame, x: number, z: number): THREE.V
   return stepOnSphere(up, tangent, distance)
 }
 
-/** Menaruh objek di permukaan, tegak terhadap planet dan menghadap depan pulau. */
 function place(object: THREE.Object3D, frame: Frame, x: number, z: number, turn: number): THREE.Vector3 {
   const direction = directionAt(frame, x, z)
   const base = new THREE.Quaternion().setFromRotationMatrix(
@@ -214,7 +211,7 @@ const WILD_KINDS: Record<string, PlantKind[]> = {
   papua: ['pine', 'tree'],
 }
 
-/** Pohon di daratan yang tidak punya pameran, supaya semua pulau tampak hidup. */
+// Pohon di daratan yang tidak punya pameran, supaya semua pulau tampak hidup.
 function scatterWilds(taken: readonly { direction: THREE.Vector3; gap: number }[]) {
   const random = createRandom(712)
   const wilds: { object: THREE.Object3D; direction: THREE.Vector3 }[] = []

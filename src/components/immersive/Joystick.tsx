@@ -3,11 +3,11 @@
 import { useEffect, useRef, type PointerEvent } from 'react'
 
 interface JoystickProps {
-  /** Arah tuas dari -1 sampai 1. Keduanya nol saat dilepas. */
+  // Arah tuas dari -1 sampai 1. Keduanya nol saat dilepas.
   onMove: (sideways: number, forward: number) => void
 }
 
-/** Tuas arah untuk layar sentuh. Di laptop perannya digantikan papan ketik, jadi CSS menyembunyikannya. */
+// Tuas arah untuk layar sentuh. Di laptop perannya digantikan papan ketik, jadi CSS menyembunyikannya.
 export function Joystick({ onMove }: JoystickProps) {
   const knobRef = useRef<HTMLSpanElement>(null)
   const gripRef = useRef({ x: 0, y: 0, radius: 1 })
