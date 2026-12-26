@@ -6,6 +6,7 @@ export const MALUKU_PAPUA_BOOKS: Book[] = [
     title: 'Pala dari Banda',
     province: 'Maluku',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Banda Neira', url: 'https://id.wikipedia.org/wiki/Banda_Neira' },
     summary: 'Biji kecil dari kepulauan kecil pernah membuat bangsa-bangsa berlayar mengelilingi dunia.',
     chapters: [
       {
@@ -33,6 +34,7 @@ Pada abad ke-20 Banda Neira menjadi tempat pembuangan Mohammad Hatta dan Sutan S
     title: 'Telaga Biru di Galela',
     province: 'Maluku Utara',
     genre: 'Cerita rakyat',
+    source: { name: 'Indonesia Kaya, Legenda Telaga Biru', url: 'https://indonesiakaya.com/pustaka-indonesia/cerita-rakyat-maluku-utara-legenda-telaga-biru/' },
     summary: 'Mata air yang jernih muncul di antara bekuan lahar, tempat seorang gadis menunggu kekasihnya.',
     chapters: [
       {
@@ -62,6 +64,7 @@ Telaga Biru masih ada. Orang tidak mencuci di sana, dan airnya tetap jernih.`,
     title: 'Manarmakeri dan Bintang Pagi',
     province: 'Papua',
     genre: 'Cerita rakyat',
+    source: { name: 'Universitas Oxford, dokumentasi bahasa Biak: Fafyar Beba', url: 'https://biak.clp.ox.ac.uk/text_7_fafyar_beba.html' },
     summary: 'Lelaki tua berkudis dari Biak menangkap pencuri niranya, yang ternyata bintang fajar.',
     chapters: [
       {
@@ -89,6 +92,7 @@ Keluarga itu berlayar dari pulau ke pulau, menawarkan negeri tanpa sakit dan tan
     title: 'Kweiya, Asal Burung Cenderawasih',
     province: 'Papua Barat',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Kweiya', url: 'https://id.wikipedia.org/wiki/Kweiya' },
     summary: 'Seorang anak yang disakiti saudaranya memintal benang, lalu terbang dengan sayap itu.',
     chapters: [
       {
@@ -174,6 +178,7 @@ Ukiran Kamoro kini juga dibuat untuk dijual dan dipamerkan. Namun mbitoro tetap 
     title: 'Honai dan Bakar Batu',
     province: 'Papua Pegunungan',
     genre: 'Tradisi',
+    source: { name: 'Wikipedia bahasa Indonesia, Rumah Honai', url: 'https://id.wikipedia.org/wiki/Rumah_Honai' },
     summary: 'Di Lembah Baliem, rumah bundar menahan dingin dan batu panas mempertemukan orang.',
     chapters: [
       {
@@ -201,6 +206,7 @@ Setelah konflik, makan bersama seperti ini menjadi tanda bahwa perselisihan suda
     title: 'Fumeripits, Sang Pengukir',
     province: 'Papua Selatan',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Fumeripits', url: 'https://id.wikipedia.org/wiki/Fumeripits' },
     summary: 'Kesepian di rumah panjang, seorang pengukir membuat patung lalu menabuh tifa sampai mereka menari.',
     chapters: [
       {

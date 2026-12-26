@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { filterArchives, parseFilter, serializeFilter } from '@/lib/catalog'
 import { isSessionValid, signSession } from '@/lib/session'
-import { pairLines, slugify } from '@/lib/text'
+import { findUrl, pairLines, slugify } from '@/lib/text'
 import type { ArchiveSummary } from '@/lib/types'
 import { contributionSchema, detectAudioMime, toFieldErrors } from '@/lib/validation'
 
@@ -32,6 +32,11 @@ test('filter kategori, daerah, dan simpanan bisa digabung', () => {
   const filter = { ...emptyFilter, category: 'Kriya', region: 'DI Yogyakarta', savedOnly: true } as const
   expect(filterArchives(archives, filter, ['a']).map((item) => item.slug)).toEqual(['a'])
   expect(filterArchives(archives, filter, ['b'])).toEqual([])
+})
+
+test('tautan di kolom sumber dikenali tanpa tanda baca penutup', () => {
+  expect(findUrl('Buku desa (https://contoh.id/nadran?hal=2).')).toBe('https://contoh.id/nadran?hal=2')
+  expect(findUrl('Ibu Sari, javascript:alert(1)')).toBeNull()
 })
 
 test('filter bertahan melalui alamat URL', () => {

@@ -224,4 +224,4 @@ Setiap baris koleksi awal, juga bab pertama tiap buku, punya berkas suara sintet
 
 ## Sumber dan lisensi pihak ketiga
 
-Sumber setiap arsip tercantum di halamannya. Isi 38 buku ditulis ulang dengan bahasa kami sendiri, dan sebagian mencantumkan bacaan lanjutan. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, Noto Sans Buginese, dan Noto Sans Rejang memakai SIL Open Font License. Garis pantai planet berasal dari Natural Earth, domain publik. Logo, motif, dan ilustrasi digambar untuk proyek ini.
+Sumber setiap arsip tercantum di halamannya dan bisa dibuka langsung. Isi 38 buku ditulis ulang dengan bahasa kami sendiri, dan setiap buku menautkan sumber bacaannya. Fon Grenze, Plus Jakarta Sans, Noto Sans Javanese, Noto Sans Buginese, dan Noto Sans Rejang memakai SIL Open Font License. Garis pantai planet berasal dari Natural Earth, domain publik. Logo, motif, dan ilustrasi digambar untuk proyek ini.

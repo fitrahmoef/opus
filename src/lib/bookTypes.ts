@@ -14,7 +14,7 @@ export interface Book {
   genre: Genre
   summary: string
   chapters: Chapter[]
-  source?: { name: string; url: string }
+  source: { name: string; url: string }
 }
 
 /** Yang dikirim ke ruang 3D. Isi buku tidak ikut supaya hanya peminjam yang menerimanya. */

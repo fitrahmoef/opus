@@ -127,16 +127,14 @@ function BookFacts({ book }: { book: Book }) {
               : 'Ringkasan pengantar oleh tim Opus.'}
           </dd>
         </div>
-        {book.source && (
-          <div>
-            <dt>Bacaan lanjutan</dt>
-            <dd>
-              <a href={book.source.url} rel="noreferrer">
-                {book.source.name}
-              </a>
-            </dd>
-          </div>
-        )}
+        <div>
+          <dt>Sumber bacaan</dt>
+          <dd>
+            <a href={book.source.url} target="_blank" rel="noreferrer">
+              {book.source.name}
+            </a>
+          </dd>
+        </div>
       </dl>
     </section>
   )

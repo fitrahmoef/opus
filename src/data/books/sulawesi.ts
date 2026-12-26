@@ -6,6 +6,7 @@ export const SULAWESI_BOOKS: Book[] = [
     title: 'Toar dan Lumimuut',
     province: 'Sulawesi Utara',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Toar dan Lumimuut', url: 'https://id.wikipedia.org/wiki/Toar_dan_Lumimuut' },
     summary: 'Dua orang berjalan ke arah berlawanan mengelilingi gunung, masing-masing membawa tongkat.',
     chapters: [
       {
@@ -89,6 +90,7 @@ Siapa yang memahatnya, dengan alat apa, dan bagaimana batu sebesar itu dipindahk
     title: 'Sandeq, Perahu Tajam dari Mandar',
     province: 'Sulawesi Barat',
     genre: 'Tradisi',
+    source: { name: 'Wikipedia bahasa Indonesia, Sandeq', url: 'https://id.wikipedia.org/wiki/Sandeq' },
     summary: 'Perahu ramping bercadik ini membawa nelayan Mandar jauh ke laut dengan tenaga angin.',
     chapters: [
       {
@@ -116,6 +118,7 @@ Di garis akhir, penonton bersorak untuk semua perahu. Yang dirayakan adalah keny
     title: 'Sawerigading Mencari Jodoh',
     province: 'Sulawesi Selatan',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Sawerigading', url: 'https://id.wikipedia.org/wiki/Sawerigading' },
     summary: 'Petikan kisah I La Galigo tentang pangeran yang menebang pohon raksasa demi berlayar.',
     chapters: [
       {
@@ -143,6 +146,7 @@ Naskahnya ditulis dalam aksara Lontara dan termasuk karya sastra terpanjang di d
     title: 'Benteng Keraton Buton',
     province: 'Sulawesi Tenggara',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Benteng Keraton Buton', url: 'https://id.wikipedia.org/wiki/Benteng_Keraton_Buton' },
     summary: 'Tembok batu karang di atas bukit Baubau melindungi kesultanan dengan undang-undangnya sendiri.',
     chapters: [
       {

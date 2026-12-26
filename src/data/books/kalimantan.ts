@@ -6,6 +6,7 @@ export const KALIMANTAN_BOOKS: Book[] = [
     title: 'Batu Menangis',
     province: 'Kalimantan Barat',
     genre: 'Cerita rakyat',
+    source: { name: 'Katadata, Legenda Batu Menangis dari Kalimantan Barat', url: 'https://katadata.co.id/lifestyle/varia/66d57bd2d862a/legenda-cerita-rakyat-batu-menangis-dari-kalimantan-barat' },
     summary: 'Seorang gadis menyebut ibunya sebagai pembantu di sepanjang jalan ke pasar.',
     chapters: [
       {
@@ -35,6 +36,7 @@ Orang menyebutnya batu menangis.`,
     title: 'Huma Betang, Rumah Seribu Langkah',
     province: 'Kalimantan Tengah',
     genre: 'Tradisi',
+    source: { name: 'Wikipedia bahasa Indonesia, Rumah Betang', url: 'https://id.wikipedia.org/wiki/Rumah_Betang' },
     summary: 'Di rumah panjang Dayak, puluhan keluarga berbagi satu atap dan satu aturan hidup.',
     chapters: [
       {
@@ -62,6 +64,7 @@ Banyak betang sudah tua. Beberapa, seperti Betang Tumbang Gagu dan Betang Toyoi 
     title: 'Putri Junjung Buih',
     province: 'Kalimantan Selatan',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Putri Junjung Buih', url: 'https://id.wikipedia.org/wiki/Putri_Junjung_Buih' },
     summary: 'Dari buih di tengah sungai muncul seorang putri yang meminta kain selesai dalam sehari.',
     chapters: [
       {
@@ -89,6 +92,7 @@ Kisah ini tercatat dalam Hikayat Banjar. Bagi orang Banjar, ia menjelaskan bahwa
     title: 'Tujuh Yupa dari Kutai',
     province: 'Kalimantan Timur',
     genre: 'Sejarah',
+    source: { name: 'Wikipedia bahasa Indonesia, Prasasti Yupa', url: 'https://id.wikipedia.org/wiki/Prasasti_Yupa' },
     summary: 'Tiang batu di Muara Kaman menyimpan tulisan tertua yang ditemukan di Nusantara.',
     chapters: [
       {

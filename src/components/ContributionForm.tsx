@@ -79,7 +79,7 @@ export function ContributionForm() {
 
       <fieldset>
         <legend>Asal-usul</legend>
-        <Field name="sourceName" label="Sumber" hint="Nama narasumber, buku, atau lembaga" error={errors.sourceName}>
+        <Field name="sourceName" label="Sumber" hint="Nama narasumber, buku, atau lembaga. Sertakan tautannya kalau ada." error={errors.sourceName}>
           {(field) => <input {...field} maxLength={200} />}
         </Field>
         <div className="field-row">

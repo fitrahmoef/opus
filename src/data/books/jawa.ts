@@ -6,6 +6,7 @@ export const JAWA_BOOKS: Book[] = [
     title: 'Legenda Tanjung Lesung',
     province: 'Banten',
     genre: 'Cerita rakyat',
+    source: { name: 'Cerita Legenda Rakyat, Hikayat Tanjung Lesung', url: 'https://ceritalegendarakyat.blogspot.com/2010/04/hikayat-tanjung-lesung-cerita-rakyat.html' },
     summary: 'Seorang pengembara tidak mau berhenti menabuh lesung meski sudah diperingatkan.',
     chapters: [
       {
@@ -33,6 +34,7 @@ Ketika sadar akan rupanya, ia lari ke hutan. Sri Poh Haci pergi karena malu, dan
     title: 'Si Pitung dari Rawa Belong',
     province: 'DKI Jakarta',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Si Pitung', url: 'https://id.wikipedia.org/wiki/Si_Pitung' },
     summary: 'Pemuda Betawi menguras harta tuan tanah dan membagikannya kepada orang kampung.',
     chapters: [
       {
@@ -60,6 +62,7 @@ Surat kabar masa itu memang mencatat nama Pitung sebagai buronan. Lenong dan ran
     title: 'Sangkuriang',
     province: 'Jawa Barat',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Sangkuriang (legenda)', url: 'https://id.wikipedia.org/wiki/Sangkuriang_(legenda)' },
     summary: 'Perahu raksasa harus selesai sebelum fajar. Yang memintanya berharap itu gagal.',
     chapters: [
       {
@@ -89,6 +92,7 @@ Perahu terbalik itu kini disebut Gunung Tangkuban Parahu.`,
     title: 'Timun Mas',
     province: 'Jawa Tengah',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Timun Mas', url: 'https://id.wikipedia.org/wiki/Timun_Mas' },
     summary: 'Empat bungkusan kecil menjadi satu-satunya bekal gadis yang dikejar raksasa.',
     chapters: [
       {
@@ -118,6 +122,7 @@ Ia pulang berjalan kaki. Di depan pintu, Mbok Srini sudah berdiri sejak pagi.`,
     title: 'Roro Jonggrang',
     province: 'DI Yogyakarta',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Rara Jonggrang', url: 'https://id.wikipedia.org/wiki/Rara_Jonggrang' },
     summary: 'Seribu candi diminta dalam semalam, dan yang terakhir dibuat dari kemarahan.',
     chapters: [
       {
@@ -145,6 +150,7 @@ Orang mengaitkan arca itu dengan patung Durga di candi utama Prambanan, dan cand
     title: 'Keong Mas',
     province: 'Jawa Timur',
     genre: 'Cerita rakyat',
+    source: { name: 'Wikipedia bahasa Indonesia, Keong Mas', url: 'https://id.wikipedia.org/wiki/Keong_Mas' },
     summary: 'Putri yang dikutuk menjadi keong diam-diam memasak untuk nenek yang menolongnya.',
     chapters: [
       {
