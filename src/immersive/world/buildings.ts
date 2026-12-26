@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import type { StationSlug } from '@/immersive/stations'
 import { addMesh, createToon, createWood, PALETTE } from '@/immersive/toolkit'
 
-const thatch = () => createToon({ color: '#6e5a48', side: THREE.DoubleSide })
+export const thatch = () => createToon({ color: '#6e5a48', side: THREE.DoubleSide })
 const stone = () => createToon({ color: '#b3a99a' })
 
 /** Rumah adat atau bangunan khas untuk tiap pulau, disederhanakan ke bentuk utamanya. */
@@ -16,7 +16,7 @@ export const BUILDINGS: Record<StationSlug, () => THREE.Group> = {
   'pantun-gunung-daik': createRumahPanggung,
 }
 
-function addStilts(group: THREE.Group, width: number, depth: number, height: number) {
+export function addStilts(group: THREE.Group, width: number, depth: number, height: number) {
   const wood = createWood(PALETTE.kayu, 101)
   for (const x of [-0.5, 0, 0.5]) {
     for (const z of [-0.5, 0.5]) {
@@ -26,7 +26,7 @@ function addStilts(group: THREE.Group, width: number, depth: number, height: num
 }
 
 /** Atap pelana yang bubungannya melengkung naik ke kedua ujung. */
-function createSaddleRoof(length: number, width: number, height: number, sweep: number): THREE.BufferGeometry {
+export function createSaddleRoof(length: number, width: number, height: number, sweep: number): THREE.BufferGeometry {
   const geometry = new THREE.PlaneGeometry(length, 2, 20, 8)
   const position = geometry.getAttribute('position')
   for (let index = 0; index < position.count; index += 1) {
@@ -45,7 +45,7 @@ function createSaddleRoof(length: number, width: number, height: number, sweep: 
   return geometry
 }
 
-function createJulangNgapak(): THREE.Group {
+export function createJulangNgapak(): THREE.Group {
   const group = new THREE.Group()
   addStilts(group, 2.1, 1.5, 0.5)
   addMesh(group, new THREE.BoxGeometry(2.3, 0.1, 1.8), createWood(PALETTE.kayu, 102), [0, 0.52, 0])
@@ -61,7 +61,7 @@ function createJulangNgapak(): THREE.Group {
   return group
 }
 
-function createJoglo(): THREE.Group {
+export function createJoglo(): THREE.Group {
   const group = new THREE.Group()
   const wood = createWood(PALETTE.kayu, 111)
   addMesh(group, new THREE.BoxGeometry(3, 0.3, 2.6), stone(), [0, 0.05, 0])
@@ -77,7 +77,7 @@ function createJoglo(): THREE.Group {
   return group
 }
 
-function createHonai(): THREE.Group {
+export function createHonai(): THREE.Group {
   const group = new THREE.Group()
   addMesh(group, new THREE.CylinderGeometry(0.95, 0.95, 1.1, 18), createWood(PALETTE.kayuTerang, 121), [0, 0.45, 0])
   const dome = new THREE.LatheGeometry(
@@ -89,7 +89,7 @@ function createHonai(): THREE.Group {
   return group
 }
 
-function createCandi(): THREE.Group {
+export function createCandi(): THREE.Group {
   const group = new THREE.Group()
   const block = stone()
   const dark = createToon({ color: '#8d8478' })
@@ -112,7 +112,7 @@ function createCandi(): THREE.Group {
   return group
 }
 
-function createRumahBolon(): THREE.Group {
+export function createRumahBolon(): THREE.Group {
   const group = new THREE.Group()
   addStilts(group, 1.2, 1.9, 0.6)
   const red = createToon({ color: '#a83a32' })
@@ -128,7 +128,7 @@ function createRumahBolon(): THREE.Group {
   return group
 }
 
-function createCandiBentar(): THREE.Group {
+export function createCandiBentar(): THREE.Group {
   const group = new THREE.Group()
   const brick = createToon({ color: '#cf7a4c' })
   const trim = createToon({ color: '#d9cdb8' })
@@ -143,7 +143,7 @@ function createCandiBentar(): THREE.Group {
   return group
 }
 
-function createRumahPanggung(): THREE.Group {
+export function createRumahPanggung(): THREE.Group {
   const group = new THREE.Group()
   addStilts(group, 2, 1.4, 0.6)
   addMesh(group, new THREE.BoxGeometry(2.3, 0.1, 2), createWood(PALETTE.kayu, 151), [0, 0.62, 0.1])

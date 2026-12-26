@@ -3,11 +3,9 @@
 import { redirect } from 'next/navigation'
 import { createContribution } from '@/lib/archives'
 import { getDatabase } from '@/lib/db'
-import type { Recording } from '@/lib/types'
+import { readRecording } from '@/lib/uploads'
 import {
   contributionSchema,
-  detectAudioMime,
-  MAX_RECORDING_BYTES,
   toFieldErrors,
   type FieldErrors,
 } from '@/lib/validation'
@@ -15,19 +13,6 @@ import {
 export interface ContributionState {
   errors: FieldErrors
   message: string | null
-}
-
-type RecordingResult = { recording: Recording | null } | { error: string }
-
-async function readRecording(value: FormDataEntryValue | null): Promise<RecordingResult> {
-  if (!(value instanceof File) || value.size === 0) return { recording: null }
-  if (value.size > MAX_RECORDING_BYTES) return { error: 'Rekaman maksimal 2 MB.' }
-
-  const data = new Uint8Array(await value.arrayBuffer())
-  const mime = detectAudioMime(data)
-  return mime
-    ? { recording: { mime, data } }
-    : { error: 'Berkas ini bukan audio yang didukung. Pakai MP3, M4A, OGG, WAV, atau WebM.' }
 }
 
 export async function submitContribution(
@@ -49,7 +34,7 @@ export async function submitContribution(
 
   let id: string
   try {
-    id = await createContribution(await getDatabase(), parsed.data, recordingResult.recording)
+    id = await createContribution(await getDatabase(), parsed.data, recordingResult.file)
   } catch (error) {
     console.error('Gagal menyimpan kontribusi:', error)
     return { errors: {}, message: 'Kontribusi gagal disimpan. Isianmu masih ada, coba kirim lagi.' }

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useId } from 'react'
 import { SaveButton } from '@/components/SaveButton'
+import { useText } from '@/components/SiteContent'
 import { VerifiedBadge } from '@/components/VerifiedBadge'
 import { CATEGORY_CLASS } from '@/lib/category'
 import type { ArchiveSummary } from '@/lib/types'
@@ -14,6 +15,7 @@ interface LeafProps {
 }
 
 export function Leaf({ archive, isOpen, onToggle }: LeafProps) {
+  const t = useText()
   const panelId = useId()
   return (
     <li className={`leaf ${CATEGORY_CLASS[archive.category]}`} data-open={isOpen}>
@@ -41,7 +43,7 @@ export function Leaf({ archive, isOpen, onToggle }: LeafProps) {
               {archive.openingLine && (
                 <p className="leaf-opening">
                   {archive.openingLine}
-                  <span>Bahasa {archive.language}</span>
+                  <span>{t('beranda.bahasa', { bahasa: archive.language })}</span>
                 </p>
               )}
               <p>{archive.summary}</p>
@@ -49,11 +51,11 @@ export function Leaf({ archive, isOpen, onToggle }: LeafProps) {
             <div className="leaf-actions">
               <VerifiedBadge />
               <Link className="button" href={`/arsip/${archive.slug}`}>
-                Baca arsip
+                {t('beranda.bacaArsip')}
               </Link>
               {archive.hasQuiz && (
                 <Link className="button button-outline" href={`/kuis/${archive.slug}`}>
-                  Ikuti kuis
+                  {t('beranda.ikutiKuis')}
                 </Link>
               )}
               <SaveButton slug={archive.slug} />

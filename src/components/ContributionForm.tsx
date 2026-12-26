@@ -4,12 +4,14 @@ import { startTransition, useActionState, useEffect, useRef, useState } from 're
 import { submitContribution, type ContributionState } from '@/app/kontribusi/actions'
 import { AudioRecorder } from '@/components/AudioRecorder'
 import { Field } from '@/components/Field'
+import { useText } from '@/components/SiteContent'
 import { CATEGORIES } from '@/lib/types'
 import { LICENSES } from '@/lib/validation'
 
 const INITIAL_STATE: ContributionState = { errors: {}, message: null }
 
 export function ContributionForm() {
+  const t = useText()
   const [state, dispatch, isPending] = useActionState(submitContribution, INITIAL_STATE)
   const [recording, setRecording] = useState<Blob | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
@@ -32,15 +34,15 @@ export function ContributionForm() {
   return (
     <form ref={formRef} className="form" action={dispatch} onSubmit={handleSubmit} noValidate>
       <fieldset>
-        <legend>Tentang arsip</legend>
-        <Field name="title" label="Judul" error={errors.title}>
+        <legend>{t('kontribusi.bagianArsip')}</legend>
+        <Field name="title" label={t('kontribusi.namaArsip')} error={errors.title}>
           {(field) => <input {...field} maxLength={100} />}
         </Field>
-        <Field name="category" label="Kategori" error={errors.category}>
+        <Field name="category" label={t('kontribusi.kategori')} error={errors.category}>
           {(field) => (
             <select {...field} defaultValue="">
               <option value="" disabled>
-                Pilih kategori
+                {t('kontribusi.pilihKategori')}
               </option>
               {CATEGORIES.map((category) => (
                 <option key={category}>{category}</option>
@@ -49,44 +51,44 @@ export function ContributionForm() {
           )}
         </Field>
         <div className="field-row">
-          <Field name="region" label="Daerah asal" hint="Misalnya Jawa Barat" error={errors.region}>
+          <Field name="region" label={t('kontribusi.daerah')} hint={t('kontribusi.contohDaerah')} error={errors.region}>
             {(field) => <input {...field} maxLength={60} />}
           </Field>
-          <Field name="language" label="Bahasa daerah" hint="Misalnya Sunda" error={errors.language}>
+          <Field name="language" label={t('kontribusi.bahasa')} hint={t('kontribusi.contohBahasa')} error={errors.language}>
             {(field) => <input {...field} maxLength={60} />}
           </Field>
         </div>
-        <Field name="summary" label="Ringkasan" hint="Satu atau dua kalimat, 20 sampai 300 karakter" error={errors.summary}>
+        <Field name="summary" label={t('kontribusi.ringkasan')} hint={t('kontribusi.petunjukRingkasan')} error={errors.summary}>
           {(field) => <textarea {...field} rows={2} maxLength={300} />}
         </Field>
       </fieldset>
 
       <fieldset>
-        <legend>Isi</legend>
+        <legend>{t('kontribusi.bagianIsi')}</legend>
         <Field
           name="contentLocal"
-          label="Teks bahasa daerah (boleh kosong)"
-          hint="Tulis satu kalimat per baris. Jika jumlah baris sama dengan terjemahan, keduanya tampil berpasangan."
+          label={t('kontribusi.teksDaerah')}
+          hint={t('kontribusi.petunjukTeks')}
           error={errors.contentLocal}
         >
           {(field) => <textarea {...field} rows={5} maxLength={4000} />}
         </Field>
-        <Field name="contentId" label="Teks bahasa Indonesia" error={errors.contentId}>
+        <Field name="contentId" label={t('kontribusi.teksIndonesia')} error={errors.contentId}>
           {(field) => <textarea {...field} rows={5} maxLength={4000} />}
         </Field>
         <AudioRecorder recording={recording} onChange={setRecording} error={errors.recording} />
       </fieldset>
 
       <fieldset>
-        <legend>Asal-usul</legend>
-        <Field name="sourceName" label="Sumber" hint="Nama narasumber, buku, atau lembaga. Sertakan tautannya kalau ada." error={errors.sourceName}>
+        <legend>{t('kontribusi.bagianAsal')}</legend>
+        <Field name="sourceName" label={t('kontribusi.sumber')} hint={t('kontribusi.petunjukSumber')} error={errors.sourceName}>
           {(field) => <input {...field} maxLength={200} />}
         </Field>
         <div className="field-row">
-          <Field name="recordedYear" label="Tahun dicatat (boleh kosong)" error={errors.recordedYear}>
+          <Field name="recordedYear" label={t('kontribusi.tahun')} error={errors.recordedYear}>
             {(field) => <input {...field} inputMode="numeric" maxLength={4} />}
           </Field>
-          <Field name="licenseType" label="Lisensi" error={errors.licenseType}>
+          <Field name="licenseType" label={t('kontribusi.lisensi')} error={errors.licenseType}>
             {(field) => (
               <select {...field} defaultValue="CC BY 4.0">
                 {LICENSES.map((license) => (
@@ -98,8 +100,8 @@ export function ContributionForm() {
         </div>
         <Field
           name="contributorName"
-          label="Namamu"
-          hint="Ditampilkan di halaman arsip setelah terbit"
+          label={t('kontribusi.namamu')}
+          hint={t('kontribusi.petunjukNama')}
           error={errors.contributorName}
         >
           {(field) => <input {...field} autoComplete="name" maxLength={80} />}
@@ -114,7 +116,7 @@ export function ContributionForm() {
         </p>
       )}
       <button type="submit" className="button" disabled={isPending}>
-        {isPending ? 'Mengirim...' : 'Kirim kontribusi'}
+        {isPending ? 'Mengirim...' : t('kontribusi.kirim')}
       </button>
     </form>
   )

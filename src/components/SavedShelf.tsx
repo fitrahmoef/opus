@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useText } from '@/components/SiteContent'
 import { useSavedArchives } from '@/components/useSavedArchives'
 import { CATEGORY_CLASS } from '@/lib/category'
 import type { ArchiveSummary } from '@/lib/types'
@@ -8,14 +9,14 @@ import type { ArchiveSummary } from '@/lib/types'
 type SavedArchive = Pick<ArchiveSummary, 'slug' | 'title' | 'region' | 'category'>
 
 export function SavedShelf({ archives }: { archives: SavedArchive[] }) {
+  const t = useText()
   const { savedSlugs } = useSavedArchives()
   const saved = archives.filter(({ slug }) => savedSlugs.includes(slug))
 
   if (saved.length === 0) {
     return (
       <p>
-        Belum ada arsip yang disimpan. Buka <Link href="/">koleksi</Link>, lalu tekan Simpan di arsip yang ingin kamu
-        baca lagi.
+        {t('akun.simpananKosong')} <Link href="/">{t('umum.lihatKoleksi')}</Link>
       </p>
     )
   }

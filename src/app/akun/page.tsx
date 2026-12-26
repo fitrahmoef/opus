@@ -6,6 +6,7 @@ import { getGoogleConfig } from '@/lib/google'
 import { LOAN_DAYS, MAX_LOANS } from '@/lib/loans'
 import { getReader } from '@/lib/readerSession'
 import { toReturnPath } from '@/lib/returnPath'
+import { getText } from '@/lib/siteContent'
 
 export const dynamic = 'force-dynamic'
 interface PageProps {
@@ -18,6 +19,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default async function AccountPage({ searchParams }: PageProps) {
+  const t = await getText()
   const reader = await getReader()
   if (reader) return <ReadingDesk reader={reader} />
 
@@ -29,26 +31,26 @@ export default async function AccountPage({ searchParams }: PageProps) {
     <div className="narrow-page account-page">
       <nav className="account-tabs" aria-label="Pilihan akun">
         <Link href={`/akun?${returnQuery}`} aria-current={isNew ? undefined : 'page'}>
-          Masuk
+          {t('akun.tabMasuk')}
         </Link>
         <Link href={`/akun?mode=daftar&${returnQuery}`} aria-current={isNew ? 'page' : undefined}>
-          Daftar
+          {t('akun.tabDaftar')}
         </Link>
       </nav>
-      <h1>{isNew ? 'Buat kartu perpustakaan' : 'Masuk ke perpustakaan'}</h1>
+      <h1>{isNew ? t('akun.daftarJudul') : t('akun.masukJudul')}</h1>
       <p className="lead">
         {isNew
-          ? `Gratis, dan langsung bisa meminjam sampai ${MAX_LOANS} buku selama ${LOAN_DAYS} hari.`
-          : 'Masuk untuk melihat pinjamanmu atau mengambil buku baru.'}
+          ? t('akun.daftarIsi', { buku: MAX_LOANS, hari: LOAN_DAYS })
+          : t('akun.masukIsi')}
       </p>
       {gagal === 'google' && (
         <p className="notice" role="alert">
-          Masuk dengan Google belum berhasil. Coba lagi, atau pakai nama pengguna.
+          {t('akun.googleGagal')}
         </p>
       )}
       {getGoogleConfig() && (
         <a className="button button-outline google-button" href={`/akun/google?${returnQuery}`}>
-          {isNew ? 'Daftar dengan Google' : 'Masuk dengan Google'}
+          {isNew ? t('akun.googleDaftar') : t('akun.googleMasuk')}
         </a>
       )}
       <AccountForm key={isNew ? 'daftar' : 'masuk'} intent={isNew ? 'daftar' : 'masuk'} returnPath={returnPath} />

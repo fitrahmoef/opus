@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { findBook } from '@/data/books'
 import { createBookPdf } from '@/lib/bookPdf'
+import { findBook } from '@/lib/books'
 import { getDatabase } from '@/lib/db'
 import { listLoans } from '@/lib/loans'
 import { getReader } from '@/lib/readerSession'
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const book = findBook(slug)
+  const book = await findBook(await getDatabase(), slug)
   if (!book) return new NextResponse('Buku tidak ditemukan', { status: 404 })
 
   const reader = await getReader()

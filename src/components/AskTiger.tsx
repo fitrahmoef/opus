@@ -3,12 +3,13 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { useText } from '@/components/SiteContent'
 import { TigerLogo } from '@/components/TigerLogo'
 import type { AskReply } from '@/lib/ask'
 
 /** Di halaman ini sudut bawah layar dipakai joystick dan panel 3D, atau khusus kurator. */
 const HIDDEN_ON = ['/jelajah', '/perpustakaan', '/kurator']
-const EXAMPLES = ['Apa itu Dalihan Na Tolu?', 'Cerita rakyat dari Papua', 'Opus ini untuk apa?']
+const EXAMPLES = ['tanya.contoh1', 'tanya.contoh2', 'tanya.contoh3'] as const
 const HISTORY_LENGTH = 6
 
 interface Message {
@@ -29,6 +30,7 @@ async function requestReply(question: string, useAi: boolean, currentPath: strin
 }
 
 export function AskTiger() {
+  const t = useText()
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const [useAi, setUseAi] = useState(false)
@@ -83,7 +85,7 @@ export function AskTiger() {
         >
           <header>
             <TigerLogo />
-            <h2>Tanya Harimau</h2>
+            <h2>{t('tanya.judul')}</h2>
             <button type="button" onClick={close}>
               Tutup
             </button>
@@ -91,15 +93,15 @@ export function AskTiger() {
 
           <label className="ask-mode">
             <input type="checkbox" checked={useAi} onChange={(event) => setUseAi(event.target.checked)} />
-            Jawab dengan AI Gemini (18 tahun ke atas)
+            {t('tanya.pilihanAi')}
           </label>
           <div className="ask-log" role="log" aria-live="polite" ref={log}>
             {messages.length === 0 && (
               <div className="ask-examples">
-                <p>Halo, saya Harimau Opus. Tanya soal budaya daerah atau situs ini.</p>
+                <p>{t('tanya.sapaan')}</p>
                 {EXAMPLES.map((example) => (
-                  <button type="button" key={example} onClick={() => ask(example)}>
-                    {example}
+                  <button type="button" key={example} onClick={() => ask(t(example))}>
+                    {t(example)}
                   </button>
                 ))}
               </div>
@@ -120,7 +122,7 @@ export function AskTiger() {
                 )}
               </div>
             ))}
-            {isWaiting && <p className="ask-waiting">Harimau membuka catatan…</p>}
+            {isWaiting && <p className="ask-waiting">{t('tanya.menunggu')}</p>}
           </div>
           <form
             onSubmit={(event) => {
@@ -128,7 +130,7 @@ export function AskTiger() {
               void ask(draft)
             }}
           >
-            <label htmlFor="pertanyaan">Pertanyaanmu</label>
+            <label htmlFor="pertanyaan">{t('tanya.kolom')}</label>
             <div>
               <input
                 id="pertanyaan"
@@ -139,12 +141,12 @@ export function AskTiger() {
                 onChange={(event) => setDraft(event.target.value)}
               />
               <button className="button" disabled={isWaiting}>
-                Kirim
+                {t('tanya.kirim')}
               </button>
             </div>
             {useAi && (
               <p className="ask-note">
-                Pertanyaan dikirim ke Google dan jawabannya bisa keliru.{' '}
+                {t('tanya.catatanAi')}{' '}
                 <Link href="/privasi" onClick={() => setIsOpen(false)}>
                   Privasi
                 </Link>
@@ -161,7 +163,7 @@ export function AskTiger() {
         onClick={() => setIsOpen(!isOpen)}
       >
         <TigerLogo />
-        <span>Tanya</span>
+        <span>{t('tanya.tombol')}</span>
       </button>
     </div>
   )

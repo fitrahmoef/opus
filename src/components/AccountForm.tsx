@@ -3,6 +3,7 @@
 import { useActionState } from 'react'
 import { enterAccount } from '@/app/akun/actions'
 import { Field } from '@/components/Field'
+import { useText } from '@/components/SiteContent'
 
 interface AccountFormProps {
   intent: 'masuk' | 'daftar'
@@ -10,6 +11,7 @@ interface AccountFormProps {
 }
 
 export function AccountForm({ intent, returnPath }: AccountFormProps) {
+  const t = useText()
   const isNew = intent === 'daftar'
   const [state, action, isPending] = useActionState(enterAccount, { username: '', errors: {}, message: null })
   return (
@@ -18,8 +20,8 @@ export function AccountForm({ intent, returnPath }: AccountFormProps) {
       <input type="hidden" name="intent" value={intent} />
       <Field
         name="username"
-        label={isNew ? 'Pilih nama pengguna' : 'Nama pengguna'}
-        hint={isNew ? '3 sampai 20 huruf, angka, atau garis bawah' : undefined}
+        label={isNew ? t('akun.namaBaru') : t('akun.nama')}
+        hint={isNew ? t('akun.namaPetunjuk') : undefined}
         error={state.errors.username}
       >
         {(field) => (
@@ -35,8 +37,8 @@ export function AccountForm({ intent, returnPath }: AccountFormProps) {
       </Field>
       <Field
         name="password"
-        label={isNew ? 'Buat kata sandi' : 'Kata sandi'}
-        hint={isNew ? 'Minimal 8 karakter' : undefined}
+        label={isNew ? t('akun.sandiBaru') : t('akun.sandi')}
+        hint={isNew ? t('akun.sandiPetunjuk') : undefined}
         error={state.errors.password}
       >
         {(field) => (
@@ -44,7 +46,7 @@ export function AccountForm({ intent, returnPath }: AccountFormProps) {
         )}
       </Field>
       {isNew && (
-        <Field name="repeat" label="Ulangi kata sandi" error={state.errors.repeat}>
+        <Field name="repeat" label={t('akun.sandiUlang')} error={state.errors.repeat}>
           {(field) => <input {...field} type="password" autoComplete="new-password" required />}
         </Field>
       )}
@@ -55,7 +57,7 @@ export function AccountForm({ intent, returnPath }: AccountFormProps) {
       )}
       <div className="actions">
         <button className="button" disabled={isPending}>
-          {isNew ? 'Buat akun' : 'Masuk'}
+          {isNew ? t('akun.buatAkun') : t('akun.tombolMasuk')}
         </button>
       </div>
     </form>

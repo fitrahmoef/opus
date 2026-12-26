@@ -37,7 +37,7 @@ export async function enterAccount(_previous: AccountState, formData: FormData):
           : 'Nama pengguna atau kata sandi salah.',
       )
     }
-    await openReaderSession(result.reader.id)
+    await openReaderSession(result.id)
   }
   redirect(toReturnPath(formData.get('kembali')))
 }

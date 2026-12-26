@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { logout, withdraw } from '@/app/kurator/actions'
+import { withdraw } from '@/app/kurator/actions'
 import { LoginForm } from '@/components/LoginForm'
 import { ReviewCard } from '@/components/ReviewCard'
 import { listArchives } from '@/lib/archives'
 import { countActivity, countByProvince } from '@/lib/curation'
+import { getCurator, isCuratorConfigured } from '@/lib/curatorSession'
 import { getDatabase } from '@/lib/db'
-import { isCurator, isCuratorConfigured } from '@/lib/session'
 import type { Archive } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -18,14 +18,14 @@ export default async function CuratorPage() {
       <div className="narrow-page">
         <h1>Panel kurator belum aktif</h1>
         <p className="lead">
-          Isi CURATOR_PASSCODE dan SESSION_SECRET (minimal 32 karakter) di berkas .env.local, lalu
+          Isi CURATOR_USERNAME, CURATOR_PASSCODE, dan SESSION_SECRET (minimal 32 karakter) di berkas .env.local, lalu
           jalankan ulang server.
         </p>
       </div>
     )
   }
 
-  if (!(await isCurator())) {
+  if (!(await getCurator())) {
     return (
       <div className="narrow-page">
         <h1>Masuk sebagai kurator</h1>
@@ -47,9 +47,6 @@ export default async function CuratorPage() {
     <div className="narrow-page">
       <div className="curator-heading">
         <h1>{pending.length > 0 ? `${pending.length} kontribusi menunggu` : 'Antrean kosong'}</h1>
-        <form action={logout}>
-          <button className="button button-outline">Keluar</button>
-        </form>
       </div>
       <dl className="curator-figures">
         <Figure label="Arsip terbit" value={verified.length} />

@@ -2,21 +2,23 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useText } from '@/components/SiteContent'
 
 export function SiteFooter() {
+  const t = useText()
   // Planet 3D memenuhi layar, jadi tidak ada tempat untuk kaki halaman.
   if (usePathname() === '/jelajah') return null
   return (
     <footer className="site-footer">
       <p>
-        Tahu cerita, ungkapan, atau tradisi yang belum ada di sini?{' '}
-        <Link href="/kontribusi">Kirim ke koleksi</Link>
+        {t('umum.ajakan')}{' '}
+        <Link href="/kontribusi">{t('umum.tautanKirim')}</Link>
         {' · '}
-        <Link href="/kurator">Panel kurator</Link>
+        <Link href="/kurator">{t('umum.tautanKurator')}</Link>
         {' · '}
-        <Link href="/privasi">Privasi</Link>
+        <Link href="/privasi">{t('umum.tautanPrivasi')}</Link>
       </p>
-      <p>Opus, perpustakaan budaya daerah. IT Competition 2026.</p>
+      <p>{t('umum.kaki')}</p>
     </footer>
   )
 }

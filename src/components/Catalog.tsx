@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { Leaf } from '@/components/Leaf'
+import { useText } from '@/components/SiteContent'
 import { useSavedArchives } from '@/components/useSavedArchives'
 import { filterArchives, parseFilter, serializeFilter, type CatalogFilter } from '@/lib/catalog'
 import { CATEGORIES, type ArchiveSummary } from '@/lib/types'
@@ -11,6 +12,7 @@ import { CATEGORIES, type ArchiveSummary } from '@/lib/types'
 const EMPTY_FILTER: CatalogFilter = { query: '', category: null, region: null, savedOnly: false }
 
 export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
+  const t = useText()
   const searchParams = useSearchParams()
   const [filter, setFilter] = useState(() => parseFilter(new URLSearchParams(searchParams)))
   const [openSlug, setOpenSlug] = useState<string | null>(archives[0]?.slug ?? null)
@@ -31,36 +33,35 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
   return (
     <div className="catalog">
       <div className="catalog-intro">
-        <h1>Tarik satu bilah, baca satu warisan</h1>
+        <h1>{t('beranda.judul')}</h1>
         <div>
           <p>
-            Dulu pengetahuan ditoreh di daun lontar lalu diikat tali. Koleksi ini disusun dengan cara
-            yang sama: teks bahasa daerah, terjemahan, pelafalan, dan asal-usulnya.
+            {t('beranda.pengantar')}
           </p>
           <Link className="button button-light" href="/jelajah">
-            Jelajahi planet 3D
+            {t('beranda.tombolPlanet')}
           </Link>
         </div>
       </div>
 
       <search className="filters">
         <label className="search-field">
-          <span>Cari di koleksi</span>
+          <span>{t('beranda.cari')}</span>
           <input
             type="search"
             value={filter.query}
-            placeholder="Judul atau isi"
+            placeholder={t('beranda.contohCari')}
             onChange={(event) => applyFilter({ query: event.target.value })}
           />
         </label>
 
         <label className="region-field">
-          <span>Daerah</span>
+          <span>{t('beranda.daerah')}</span>
           <select
             value={filter.region ?? ''}
             onChange={(event) => applyFilter({ region: event.target.value || null })}
           >
-            <option value="">Semua daerah</option>
+            <option value="">{t('beranda.semuaDaerah')}</option>
             {regions.map((region) => (
               <option key={region}>{region}</option>
             ))}
@@ -74,7 +75,7 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
             aria-pressed={filter.category === null}
             onClick={() => applyFilter({ category: null })}
           >
-            Semua
+            {t('beranda.semua')}
           </button>
           {CATEGORIES.map((category) => (
             <button
@@ -93,13 +94,13 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
             aria-pressed={filter.savedOnly}
             onClick={() => applyFilter({ savedOnly: !filter.savedOnly })}
           >
-            Tersimpan ({savedSlugs.length})
+            {t('beranda.tersimpan', { jumlah: savedSlugs.length })}
           </button>
         </div>
       </search>
 
       <p className="result-count" role="status">
-        {visibleArchives.length} dari {archives.length} arsip, {visibleRegions.size} provinsi
+        {t('beranda.hasil', { tampil: visibleArchives.length, semua: archives.length, provinsi: visibleRegions.size })}
       </p>
 
       {visibleArchives.length > 0 ? (
@@ -115,15 +116,15 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
         </ul>
       ) : (
         <div className="empty-state">
-          <h2>{filter.savedOnly && savedSlugs.length === 0 ? 'Belum ada simpanan' : 'Tidak ada bilah yang cocok'}</h2>
+          <h2>{filter.savedOnly && savedSlugs.length === 0 ? t('beranda.simpananKosongJudul') : t('beranda.tidakCocokJudul')}</h2>
           <p>
             {filter.savedOnly && savedSlugs.length === 0
-              ? 'Buka satu arsip lalu pilih Simpan agar mudah ditemukan lagi.'
-              : 'Coba kata lain, atau hapus filter untuk melihat seluruh koleksi.'}
+              ? t('beranda.simpananKosongIsi')
+              : t('beranda.tidakCocokIsi')}
           </p>
           {isFiltered && (
             <button type="button" className="button" onClick={() => applyFilter(EMPTY_FILTER)}>
-              Hapus filter
+              {t('beranda.hapusFilter')}
             </button>
           )}
         </div>

@@ -2,27 +2,36 @@ import Link from 'next/link'
 import { leaveAccount } from '@/app/akun/actions'
 import { giveBack } from '@/app/buku/actions'
 import { SavedShelf } from '@/components/SavedShelf'
-import { findBook } from '@/data/books'
+import type { Translate } from '@/data/siteText'
 import { listArchives } from '@/lib/archives'
+import { loadShelves } from '@/lib/books'
 import type { Book } from '@/lib/bookTypes'
 import { GENRE_CLASS } from '@/lib/category'
 import { getDatabase } from '@/lib/db'
 import { countDaysLeft, suggestBooks } from '@/lib/desk'
 import { listLoans, LOAN_DAYS, MAX_LOANS } from '@/lib/loans'
 import type { Reader } from '@/lib/readers'
+import { getText } from '@/lib/siteContent'
 import { formatDate } from '@/lib/text'
 
 const SUGGESTION_COUNT = 4
 
 export async function ReadingDesk({ reader }: { reader: Reader }) {
+  const t = await getText()
   const db = await getDatabase()
-  const [loans, archives] = await Promise.all([listLoans(db, reader.id), listArchives(db, 'verified')])
+  const [loans, archives, shelves] = await Promise.all([
+    listLoans(db, reader.id),
+    listArchives(db, 'verified'),
+    loadShelves(db),
+  ])
+  const allBooks = shelves.flatMap((shelf) => shelf.books)
   const books = loans.flatMap(({ slug, dueAt }) => {
-    const book = findBook(slug)
+    const book = allBooks.find((item) => item.slug === slug)
     return book ? [{ book, dueAt }] : []
   })
   const freeSlots = Math.max(0, MAX_LOANS - books.length)
   const suggestions = suggestBooks(
+    shelves,
     loans.map(({ slug }) => slug),
     SUGGESTION_COUNT,
   )
@@ -31,32 +40,32 @@ export async function ReadingDesk({ reader }: { reader: Reader }) {
     <>
       <header className="archive-header desk-header">
         <div className="archive-heading">
-          <h1>Meja baca {reader.name}</h1>
-          <p>{describeDesk(books.length, freeSlots)}</p>
+          <h1>{t('akun.mejaJudul', { nama: reader.name })}</h1>
+          <p>{describeDesk(t, books.length, freeSlots)}</p>
         </div>
         <form action={leaveAccount}>
-          <button className="button">Keluar</button>
+          <button className="button">{t('akun.keluar')}</button>
         </form>
       </header>
 
       <div className="desk">
         <section aria-labelledby="dipinjam">
-          <h2 id="dipinjam">Sedang dipinjam</h2>
+          <h2 id="dipinjam">{t('akun.dipinjam')}</h2>
           <ul className="desk-slots">
             {books.map(({ book, dueAt }) => (
               <LoanCard key={book.slug} book={book} dueAt={dueAt} />
             ))}
             {Array.from({ length: freeSlots }, (_, index) => (
               <li key={index} className="desk-empty">
-                <Link href="/perpustakaan">Ambil buku dari rak</Link>
+                <Link href="/perpustakaan">{t('akun.ambilBuku')}</Link>
               </li>
             ))}
           </ul>
         </section>
 
         <section aria-labelledby="berikutnya">
-          <h2 id="berikutnya">Bacaan berikutnya</h2>
-          <p>Bab pertama selalu bisa dibaca tanpa meminjam.</p>
+          <h2 id="berikutnya">{t('akun.berikutnya')}</h2>
+          <p>{t('akun.berikutnyaIsi')}</p>
           <ul className="card-list">
             {suggestions.map(({ slug, title, province, genre }) => (
               <li key={slug} className={GENRE_CLASS[genre]}>
@@ -70,7 +79,7 @@ export async function ReadingDesk({ reader }: { reader: Reader }) {
         </section>
 
         <section aria-labelledby="simpanan">
-          <h2 id="simpanan">Arsip tersimpan di perangkat ini</h2>
+          <h2 id="simpanan">{t('akun.simpanan')}</h2>
           <SavedShelf
             archives={archives.map(({ slug, title, region, category }) => ({ slug, title, region, category }))}
           />
@@ -80,10 +89,10 @@ export async function ReadingDesk({ reader }: { reader: Reader }) {
   )
 }
 
-function describeDesk(loanCount: number, freeSlots: number): string {
-  if (loanCount === 0) return `Mejamu masih kosong. Kamu bisa meminjam ${MAX_LOANS} buku selama ${LOAN_DAYS} hari.`
-  if (freeSlots === 0) return 'Mejamu sudah penuh. Kembalikan satu buku kalau ingin mengambil yang lain.'
-  return `${loanCount} buku di meja, masih ada tempat untuk ${freeSlots} lagi.`
+function describeDesk(t: Translate, loanCount: number, freeSlots: number): string {
+  if (loanCount === 0) return t('akun.mejaKosong', { buku: MAX_LOANS, hari: LOAN_DAYS })
+  if (freeSlots === 0) return t('akun.mejaPenuh')
+  return t('akun.mejaTerisi', { jumlah: loanCount, sisa: freeSlots })
 }
 
 function LoanCard({ book, dueAt }: { book: Book; dueAt: number }) {

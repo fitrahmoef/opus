@@ -8,12 +8,29 @@ import { createNoken } from '@/immersive/models/noken'
 import { createSubak } from '@/immersive/models/subak'
 import { STATIONS, type StationSlug } from '@/immersive/stations'
 import { createRandom, type Exhibit } from '@/immersive/toolkit'
+import { createAssetModel } from '@/immersive/world/assetModels'
 import { BUILDINGS } from '@/immersive/world/buildings'
 import { createFigure, type FigureColors } from '@/immersive/world/figure'
 import { createPlant, type PlantKind } from '@/immersive/world/flora'
-import { PLANET_RADIUS, regionAt, REGIONS, shoreDistance, stationDirection, stepOnSphere, type Obstacle } from '@/immersive/world/terrain'
+import {
+  PLANET_RADIUS,
+  regionAt,
+  REGIONS,
+  shoreDistance,
+  stationDirection,
+  stepOnSphere,
+  toDirection,
+  type Obstacle,
+} from '@/immersive/world/terrain'
+import type { PlacedAsset } from '@/lib/mapPlaces'
 
 const STANDING_DISTANCE = 2.7
+const ASSET_STANDING_DISTANCE = 2.6
+const ASSET_SCALE = 0.85
+/** Jarak pohon liar dari pameran dan dari aset tambahan. */
+const WILD_GAP = { station: 6.5, asset: 3.8 }
+/** Titik kamera saat pemain memandang aset. Pohon di sini akan menutupi layar. */
+const ASSET_CAMERA_DISTANCE = 6.5
 const PLANT_ATTEMPTS = 40
 const PLANTS_PER_ISLAND = 9
 const WILD_PLANTS = 44
@@ -41,6 +58,13 @@ export interface Island {
   /** Tempat pemain berdiri menghadap pameran. */
   standing: THREE.Vector3
   update: (time: number, delta: number, player: THREE.Vector3) => void
+}
+
+/** Aset tambahan dari kurator: bisa didatangi, tanpa interaksi seperti pameran. */
+export interface AssetPlace {
+  direction: THREE.Vector3
+  standing: THREE.Vector3
+  camera: THREE.Vector3
 }
 
 interface Frame {
@@ -75,7 +99,11 @@ function place(object: THREE.Object3D, frame: Frame, x: number, z: number, turn:
   return direction
 }
 
-export function createIslands(scriptFont: string, playNote: (frequency: number) => void) {
+export function createIslands(
+  scriptFont: string,
+  playNote: (frequency: number) => void,
+  assets: readonly PlacedAsset[],
+) {
   const factories: Record<StationSlug, () => Exhibit> = {
     angklung: () => createAngklung(playNote),
     'batik-tulis': createBatik,
@@ -127,12 +155,36 @@ export function createIslands(scriptFont: string, playNote: (frequency: number) 
       },
     }
   })
-  for (const { object, direction } of scatterWilds(islands.map((island) => island.direction))) {
+
+  const assetPlaces = assets.map((asset): AssetPlace => {
+    const direction = toDirection([asset.east, asset.north])
+    const frame = createFrame(direction)
+    const model = createAssetModel(asset)
+    model.scale.setScalar(ASSET_SCALE)
+    place(model, frame, 0, 0, 0)
+    obstacles.push({ center: direction, radius: 1.6 })
+    buildings.push(model)
+    group.add(model)
+    return {
+      direction,
+      standing: directionAt(frame, 0, ASSET_STANDING_DISTANCE),
+      camera: directionAt(frame, 0, ASSET_CAMERA_DISTANCE),
+    }
+  })
+
+  const taken = [
+    ...islands.map(({ direction }) => ({ direction, gap: WILD_GAP.station })),
+    ...assetPlaces.flatMap(({ direction, camera }) => [
+      { direction, gap: WILD_GAP.asset },
+      { direction: camera, gap: WILD_GAP.asset },
+    ]),
+  ]
+  for (const { object, direction } of scatterWilds(taken)) {
     obstacles.push({ center: direction, radius: 0.4 })
     group.add(object)
   }
   group.updateMatrixWorld(true)
-  return { group, islands, obstacles, buildings }
+  return { group, islands, assetPlaces, obstacles, buildings }
 }
 
 function scatterPlants(seed: number, style: IslandStyle, isDry: (x: number, z: number) => boolean) {
@@ -163,7 +215,7 @@ const WILD_KINDS: Record<string, PlantKind[]> = {
 }
 
 /** Pohon di daratan yang tidak punya pameran, supaya semua pulau tampak hidup. */
-function scatterWilds(stations: readonly THREE.Vector3[]) {
+function scatterWilds(taken: readonly { direction: THREE.Vector3; gap: number }[]) {
   const random = createRandom(712)
   const wilds: { object: THREE.Object3D; direction: THREE.Vector3 }[] = []
   for (let attempt = 0; attempt < WILD_ATTEMPTS && wilds.length < WILD_PLANTS; attempt += 1) {
@@ -173,7 +225,7 @@ function scatterWilds(stations: readonly THREE.Vector3[]) {
     const direction = new THREE.Vector3(Math.cos(angle) * spread, y, Math.sin(angle) * spread)
     const isFarFrom = (other: THREE.Vector3, distance: number) => other.angleTo(direction) * PLANET_RADIUS > distance
     if (shoreDistance(direction) < 0.03) continue
-    if (!stations.every((station) => isFarFrom(station, 6.5))) continue
+    if (!taken.every((spot) => isFarFrom(spot.direction, spot.gap))) continue
     if (!wilds.every((wild) => isFarFrom(wild.direction, 1.8))) continue
     const kinds = WILD_KINDS[REGIONS[regionAt(direction)]] ?? ['palm', 'tree']
     const object = createPlant(kinds[Math.floor(random() * kinds.length)], 0.9 + random() * 0.6)

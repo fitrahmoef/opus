@@ -22,13 +22,14 @@
   background: var(--nila-dalam);
 }
 
-.ask-launcher svg {
+.ask-launcher :is(svg, img) {
   width: 2.6rem;
   height: 2.6rem;
+  object-fit: contain;
   transition: transform 0.2s;
 }
 
-.ask-launcher:hover svg {
+.ask-launcher:hover :is(svg, img) {
   transform: rotate(-8deg);
 }
 
@@ -56,9 +57,10 @@
   color: var(--putih);
 }
 
-.ask-panel header svg {
+.ask-panel header :is(svg, img) {
   width: 2.25rem;
   height: 2.25rem;
+  object-fit: contain;
 }
 
 .ask-panel header h2 {

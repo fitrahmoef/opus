@@ -3,12 +3,14 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { reviewContribution } from '@/lib/archives'
+import { signInCurator } from '@/lib/curators'
+import { closeCuratorSession, getCurator, isCuratorConfigured, openCuratorSession, requireCurator } from '@/lib/curatorSession'
 import { withdrawContribution } from '@/lib/curation'
 import { getDatabase } from '@/lib/db'
-import { closeCuratorSession, isCurator, openCuratorSession } from '@/lib/session'
 import { reviewSchema, toFieldErrors, type FieldErrors } from '@/lib/validation'
 
 export interface LoginState {
+  username: string
   error: string | null
 }
 
@@ -18,8 +20,20 @@ export interface ReviewState {
 }
 
 export async function login(_previous: LoginState, formData: FormData): Promise<LoginState> {
-  const isAccepted = await openCuratorSession(String(formData.get('passcode') ?? ''))
-  if (!isAccepted) return { error: 'Kata sandi salah. Coba lagi.' }
+  const username = String(formData.get('username') ?? '')
+    .trim()
+    .toLowerCase()
+  if (!isCuratorConfigured()) return { username, error: 'Panel kurator belum aktif di server ini.' }
+
+  const result = await signInCurator(await getDatabase(), username, String(formData.get('password') ?? ''))
+  if ('failure' in result) {
+    const error =
+      result.failure === 'locked'
+        ? 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.'
+        : 'Nama pengguna atau kata sandi salah.'
+    return { username, error }
+  }
+  await openCuratorSession(result.id)
   redirect('/kurator')
 }
 
@@ -29,12 +43,13 @@ export async function logout(): Promise<void> {
 }
 
 export async function withdraw(formData: FormData): Promise<void> {
-  if (await isCurator()) await withdrawContribution(await getDatabase(), String(formData.get('id') ?? ''))
+  await requireCurator()
+  await withdrawContribution(await getDatabase(), String(formData.get('id') ?? ''))
   revalidatePath('/kurator')
 }
 
 export async function submitReview(_previous: ReviewState, formData: FormData): Promise<ReviewState> {
-  if (!(await isCurator())) return { errors: {}, message: 'Sesi berakhir. Muat ulang halaman lalu masuk lagi.' }
+  if (!(await getCurator())) return { errors: {}, message: 'Sesi berakhir. Muat ulang halaman lalu masuk lagi.' }
 
   const parsed = reviewSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) {
