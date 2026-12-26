@@ -115,7 +115,7 @@ const TEXTS = {
   'kuis.berikutnya': ['Tombol soal berikutnya', 'Soal berikutnya'],
   'perpustakaan.judul': ['Judul daftar buku', '{jumlah} buku dari {provinsi} provinsi'],
   'perpustakaan.memuat': ['Saat ruang disiapkan', 'Menata buku di rak...'],
-  'perpustakaan.diRak': ['Keterangan di rak', 'Rak {rak}, {jumlah} buku. Ketuk sampul untuk mengambilnya.'],
+  'perpustakaan.diRak': ['Keterangan di rak', 'Rak {rak}, {jumlah} buku. Ketuk buku yang berjudul untuk mengambilnya.'],
   'perpustakaan.dekatRak': ['Keterangan dekat rak', 'Kamu di depan rak {rak}.'],
   'perpustakaan.lihatBuku': ['Tombol lihat buku', 'Lihat bukunya'],
   'perpustakaan.petunjukLaptop': ['Petunjuk di laptop', 'Jalan dengan tombol panah atau WASD.'],

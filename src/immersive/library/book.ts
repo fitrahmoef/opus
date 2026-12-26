@@ -2,9 +2,10 @@ import * as THREE from 'three'
 import { addMesh, createToon, paintTexture, PALETTE } from '@/immersive/toolkit'
 import type { BookCard, Genre } from '@/lib/bookTypes'
 
-export const BOOK_SIZE = { width: 0.6, height: 0.84, depth: 0.09 }
+export const BOOK_SIZE = { width: 0.6, height: 0.84, depth: 0.15 }
 const COVER_THICKNESS = 0.014
 const COVER_PIXELS = { width: 300, height: 420 }
+const SPINE_PIXELS = { width: 150, height: 840 }
 
 export const GENRE_COLORS: Record<Genre, string> = {
   'Cerita rakyat': '#f0a767',
@@ -55,6 +56,31 @@ function createCoverTexture(card: BookCard, displayFont: string) {
   })
 }
 
+// Pitanya setinggi pita buku lain di rak. Judulnya dibaca dari atas ke bawah.
+function createSpineTexture(card: BookCard, displayFont: string) {
+  const { width, height } = SPINE_PIXELS
+  return paintTexture(width, height, (context) => {
+    context.fillStyle = GENRE_COLORS[card.genre]
+    context.fillRect(0, 0, width, height)
+    context.fillStyle = PALETTE.tali
+    context.fillRect(0, 164, width, 42)
+
+    const room = height - 206 - 60
+    const font = (size: number) => `600 ${size}px ${displayFont}`
+    context.font = font(76)
+    const isShort = context.measureText(card.title).width <= room
+    context.font = font(60)
+    const lines = isShort ? [card.title] : wrapLines(context, card.title, room)
+    const size = isShort ? 76 : lines.length > 2 ? 44 : 60
+    context.font = font(size)
+    context.fillStyle = PALETTE.tinta
+    context.textBaseline = 'middle'
+    context.translate(width / 2, 236)
+    context.rotate(Math.PI / 2)
+    lines.forEach((line, index) => context.fillText(line, 0, (index - (lines.length - 1) / 2) * size))
+  })
+}
+
 function createPageTexture(card: BookCard, displayFont: string) {
   const { width, height } = COVER_PIXELS
   return paintTexture(width, height, (context) => {
@@ -80,7 +106,8 @@ export function createBook(card: BookCard, displayFont: string) {
   const block = addMesh(group, new THREE.BoxGeometry(width - 0.03, height - 0.04, depth - COVER_THICKNESS * 2), paper)
   block.material = [paper, paper, paper, paper, page, paper]
   addMesh(group, new THREE.BoxGeometry(width, height, COVER_THICKNESS), board, [0, 0, -depth / 2])
-  addMesh(group, new THREE.BoxGeometry(COVER_THICKNESS, height, depth), createToon({ color: PALETTE.tinta }), [-width / 2, 0, 0])
+  const spine = addMesh(group, new THREE.BoxGeometry(COVER_THICKNESS, height, depth + COVER_THICKNESS), board, [-width / 2, 0, 0])
+  spine.material = [board, createToon({ map: createSpineTexture(card, displayFont) }), board, board, board, board]
 
   const hinge = new THREE.Group()
   hinge.position.set(-width / 2, 0, depth / 2)

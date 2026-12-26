@@ -10,19 +10,18 @@ export interface ShelfContent {
 
 const HALL = { halfWidth: 3.55, front: 7.5, back: -14.2, height: 5.2 }
 const CASE = { width: 4.5, depth: 0.5, spacing: 5.3 }
-const COVER_SLOTS = 5
 const BOARD = 0.06
-// Dari bawah ke atas: punggung buku, dua baris sampul, lalu punggung buku lagi.
+// Dari bawah ke atas. Buku yang bisa diambil ada di dua baris tengah, setinggi mata.
 const ROWS = [
-  { height: 0.62, hasCovers: false },
-  { height: 0.96, hasCovers: true },
-  { height: 0.96, hasCovers: true },
-  { height: 0.62, hasCovers: false },
+  { height: 0.62, hasTitles: false },
+  { height: 0.96, hasTitles: true },
+  { height: 0.96, hasTitles: true },
+  { height: 0.62, hasTitles: false },
 ]
 const BASE_HEIGHT = 0.16
 const SPINE_COLORS = [PALETTE.nila, '#7c2033', PALETTE.lontar, '#5d8f82', '#c98580', '#3d2a5c', PALETTE.kayu, '#c77f45']
-
-const SLOTS_BY_COUNT = [[], [2], [1, 3], [0, 2, 4], [0, 1, 3, 4], [0, 1, 2, 3, 4]]
+const MIN_THICKNESS = 0.045
+const SPINE_FRONT = 0.18
 
 interface Spine {
   matrix: THREE.Matrix4
@@ -70,12 +69,13 @@ function createBookcase(content: ShelfContent, displayFont: string, random: () =
   addMesh(group, new THREE.BoxGeometry(width + 0.12, 0.22, 0.09), createToon({ map: createCrest() }), [0, total + 0.49, depth / 2])
 
   const spines: Spine[] = []
-  const slotWidth = innerWidth / COVER_SLOTS
 
   function fillSpines(left: number, right: number, floor: number, rowHeight: number) {
     let x = left
-    while (x < right - 0.045) {
-      const thickness = Math.min(0.045 + random() * 0.05, right - x)
+    while (x < right - 0.001) {
+      const drawn = MIN_THICKNESS + random() * 0.05
+      // Sisa yang terlalu sempit digabung ke buku terakhir, supaya barisnya rapat.
+      const thickness = right - x - drawn < MIN_THICKNESS ? right - x : drawn
       const height = rowHeight * (0.72 + random() * 0.2)
       const bookDepth = 0.3 + random() * 0.08
       const matrix = new THREE.Matrix4()
@@ -92,24 +92,23 @@ function createBookcase(content: ShelfContent, displayFont: string, random: () =
   ROWS.forEach((row, rowIndex) => {
     addMesh(group, new THREE.BoxGeometry(innerWidth, BOARD, depth), wood, [0, floor + BOARD / 2, 0])
     floor += BOARD
-    if (row.hasCovers) {
+    let left = -innerWidth / 2
+    if (row.hasTitles) {
       const cards = rowIndex === 2 ? content.books.slice(0, upperCount) : content.books.slice(upperCount)
-      const slots = SLOTS_BY_COUNT[cards.length]
-      for (let slot = 0; slot < COVER_SLOTS; slot += 1) {
-        const left = -innerWidth / 2 + slot * slotWidth
-        const card = cards[slots.indexOf(slot)]
-        if (!card) {
-          fillSpines(left + 0.02, left + slotWidth - 0.02, floor, row.height)
-          continue
-        }
+      const step = innerWidth / cards.length
+      cards.forEach((card, index) => {
         const book = createBook(card, displayFont)
-        book.group.position.set(left + slotWidth / 2, floor + BOOK_SIZE.height / 2, 0.1)
+        const center = -innerWidth / 2 + (index + 0.5 + (random() - 0.5) * 0.3) * step
+        fillSpines(left, center - BOOK_SIZE.depth / 2 - 0.01, floor, row.height)
+        left = center + BOOK_SIZE.depth / 2 + 0.01
+        // Punggungnya menghadap lorong dan sejajar dengan buku di sebelahnya.
+        book.group.position.set(center, floor + BOOK_SIZE.height / 2, SPINE_FRONT - BOOK_SIZE.width / 2)
+        book.group.rotation.y = Math.PI / 2
         group.add(book.group)
         books.push(book)
-      }
-    } else {
-      fillSpines(-innerWidth / 2, innerWidth / 2, floor, row.height)
+      })
     }
+    fillSpines(left, innerWidth / 2, floor, row.height)
     floor += row.height
   })
   return { group, books, spines }
