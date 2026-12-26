@@ -14,7 +14,7 @@ import { addCurator, findCurator, listCurators, removeCurator, signInCurator } f
 import { prepareDatabase } from '@/lib/db'
 import { detectImageMime, findImage, imageUrl, listImageVersions, saveImage } from '@/lib/images'
 import { borrowBook, listLoans } from '@/lib/loans'
-import { REPLACED_DESCRIPTIONS } from '@/data/mapAssets'
+import { REPLACED_DESCRIPTIONS, REPLACED_SOURCES } from '@/data/mapAssets'
 import { listMapAssets, removeMapAsset, saveMapAsset } from '@/lib/mapAssets'
 import { distanceBetween, findPlaceProblem, suggestPlace, type MapAssetInput } from '@/lib/mapPlaces'
 import { registerReader } from '@/lib/readers'
@@ -253,10 +253,12 @@ describe('aset di peta', () => {
       db.execute({ sql: 'UPDATE map_assets SET description = ?, source_name = NULL, source_url = NULL WHERE id = ?', args: [text, id] })
     await setDescription('peta-maluku', REPLACED_DESCRIPTIONS.maluku)
     await setDescription('peta-aceh', 'Tulisan kurator sendiri.')
+    await db.execute({ sql: "UPDATE map_assets SET source_url = ? WHERE id = 'peta-bengkulu'", args: [REPLACED_SOURCES.bengkulu] })
     await prepareDatabase(db)
     const saved = new Map((await listMapAssets(db)).map((entry) => [entry.id, entry]))
     expect(saved.get('peta-maluku')).toMatchObject({ sourceName: 'Wikipedia, Baileo' })
     expect(saved.get('peta-maluku')?.description).toContain('roh leluhur')
+    expect(saved.get('peta-bengkulu')?.sourceUrl).toContain('unida.gontor')
     expect(saved.get('peta-aceh')).toMatchObject({ description: 'Tulisan kurator sendiri.', sourceUrl: null })
   })
 

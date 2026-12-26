@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { createClient, type Client } from '@libsql/client'
-import { REPLACED_DESCRIPTIONS, SEED_MAP_ASSETS } from '@/data/mapAssets'
+import { REPLACED_DESCRIPTIONS, REPLACED_SOURCES, SEED_MAP_ASSETS } from '@/data/mapAssets'
 import { SEED_ARCHIVES } from '@/data/seed'
 
 const SCHEMA = [
@@ -200,6 +200,13 @@ export async function prepareDatabase(client: Client): Promise<Client> {
       sql: `UPDATE map_assets SET description = ?, source_name = ?, source_url = ?
         WHERE id = ? AND source_url IS NULL AND description IN (?, ?)`,
       args: [description, sourceName, sourceUrl, `peta-${slug}`, description, REPLACED_DESCRIPTIONS[slug] ?? description],
+    })),
+    'write',
+  )
+  await client.batch(
+    SEED_MAP_ASSETS.filter(({ slug }) => slug in REPLACED_SOURCES).map(({ slug, sourceName, sourceUrl }) => ({
+      sql: 'UPDATE map_assets SET source_name = ?, source_url = ? WHERE id = ? AND source_url = ?',
+      args: [sourceName, sourceUrl, `peta-${slug}`, REPLACED_SOURCES[slug]],
     })),
     'write',
   )

@@ -67,8 +67,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.073,
     description:
       'Menara hias yang diarak setiap Muharam untuk mengenang Husain, cucu Nabi Muhammad.',
-    sourceName: 'Cari Bengkulu, Apa Itu Festival Tabot',
-    sourceUrl: 'https://caribengkulu.com/post/apa-itu-festival-tabot-bengkulu-panduan-lengkap-sejarah-ritual-dan-maknanya.html',
+    sourceName: 'Jurnal JCSR UNIDA Gontor, Simbol dan Ritual dalam Tradisi Tabut di Bengkulu',
+    sourceUrl: 'https://jcsr.journal.unida.gontor.ac.id/index.php/jcsr/article/view/70',
   },
   {
     slug: 'sumatera-selatan',
@@ -223,8 +223,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: -0.729,
     description:
       'Lumbung padi orang Sasak di Lombok. Atapnya melengkung tinggi, dan piringan kayu di tiangnya menghalangi tikus naik.',
-    sourceName: 'Warisan Bangsa, Bale Lumbung Sasak',
-    sourceUrl: 'https://warisanbangsa.com/bale-lumbung-sasak-bangunan-sederhana-yang-menyimpan-cara-leluhur-menjaga-pangan/',
+    sourceName: 'Kemendikdasmen, Bumi Sasak di Nusa Tenggara Barat',
+    sourceUrl: 'https://repositori.kemendikdasmen.go.id/8425/1/bumi%20sasak%20di%20nusa%20tenggara%20barat.pdf#page=30',
   },
   {
     slug: 'nusa-tenggara-timur',
@@ -409,6 +409,14 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     sourceUrl: 'https://en.wikipedia.org/wiki/Bisj_pole',
   },
 ]
+
+/** Tautan lama yang sudah diganti dengan sumber yang lebih kuat. */
+export const REPLACED_SOURCES: Readonly<Record<string, string>> = {
+  bengkulu:
+    'https://caribengkulu.com/post/apa-itu-festival-tabot-bengkulu-panduan-lengkap-sejarah-ritual-dan-maknanya.html',
+  'nusa-tenggara-barat':
+    'https://warisanbangsa.com/bale-lumbung-sasak-bangunan-sederhana-yang-menyimpan-cara-leluhur-menjaga-pangan/',
+}
 
 /** Keterangan lama yang sudah diperbaiki, supaya basis data yang terisi lebih dulu ikut diperbarui. */
 export const REPLACED_DESCRIPTIONS: Readonly<Record<string, string>> = {
