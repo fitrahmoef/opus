@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { reviewContribution } from '@/lib/archives'
+import { withdrawContribution } from '@/lib/curation'
 import { getDatabase } from '@/lib/db'
 import { closeCuratorSession, isCurator, openCuratorSession } from '@/lib/session'
 import { reviewSchema, toFieldErrors, type FieldErrors } from '@/lib/validation'
@@ -25,6 +26,11 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
 export async function logout(): Promise<void> {
   await closeCuratorSession()
   redirect('/kurator')
+}
+
+export async function withdraw(formData: FormData): Promise<void> {
+  if (await isCurator()) await withdrawContribution(await getDatabase(), String(formData.get('id') ?? ''))
+  revalidatePath('/kurator')
 }
 
 export async function submitReview(_previous: ReviewState, formData: FormData): Promise<ReviewState> {

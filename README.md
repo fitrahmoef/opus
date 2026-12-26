@@ -84,7 +84,7 @@ Semua umur bisa bertanya, termasuk soal Opus sendiri. Secara bawaan jawabannya d
 
 ### Kiriman warga, diperiksa kurator
 
-Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu memantau statusnya. Kurator menyunting, menyetujui, atau menolak dengan catatan. Hanya entri berstatus `verified` yang tampil di katalog.
+Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu memantau statusnya. Kurator menyunting, menyetujui, atau menolak dengan catatan. Panelnya juga memuat ringkasan angka, sebaran arsip per provinsi, dan tombol untuk menarik kiriman yang sudah terbit. Hanya entri berstatus `verified` yang tampil di katalog.
 
 <img src="docs/gambar/kontribusi.jpg" alt="Formulir kontribusi" width="100%">
 
@@ -104,7 +104,7 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | `/arsip/[slug]` | Teks daerah, terjemahan, pelafalan, dan asal-usul sumber |
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
 | `/kontribusi` | Formulir kiriman warga dan perekam suara |
-| `/kurator` | Antrean pemeriksaan kiriman |
+| `/kurator` | Antrean pemeriksaan kiriman, ringkasan angka, dan sebaran per provinsi |
 | `/privasi` | Data yang disimpan dan cara menghapusnya |
 
 ## Tech stack
