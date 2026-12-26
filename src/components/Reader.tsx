@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { useSpeech } from '@/components/useSpeech'
+import type { Narration } from '@/lib/narration'
 import { pairLines, splitLines } from '@/lib/text'
 
 type ReadingMode = 'local' | 'indonesian' | 'both'
@@ -13,19 +14,27 @@ interface ReaderProps {
   language: string
   speechLang: string
   audioUrl: string | null
+  narration: Narration | null
 }
 
-const NORMAL_RATE = 0.9
-const SLOW_RATE = 0.6
+const INDONESIAN = 'id-ID'
+// Bahasa yang punya suara sintetis sendiri. Sisanya dibacakan suara Indonesia.
+const VOICED_LANGUAGES = ['jv-ID', 'su-ID', 'ms-MY']
 
-export function Reader({ contentLocal, contentId, language, speechLang, audioUrl }: ReaderProps) {
+const NORMAL_RATE = 1
+const SLOW_RATE = 0.7
+
+export function Reader({ contentLocal, contentId, language, speechLang, audioUrl, narration }: ReaderProps) {
   const hasLocal = contentLocal !== ''
   const pairs = pairLines(contentLocal, contentId)
-  const spokenLines = splitLines(hasLocal ? contentLocal : contentId)
-
   const [mode, setMode] = useState<ReadingMode>(hasLocal ? 'local' : 'indonesian')
   const [isSlow, setIsSlow] = useState(false)
-  const speech = useSpeech(spokenLines, hasLocal ? speechLang : 'id-ID')
+  const isLocalSpoken = mode !== 'indonesian'
+  const speech = useSpeech(
+    splitLines(isLocalSpoken ? contentLocal : contentId),
+    isLocalSpoken ? speechLang : INDONESIAN,
+    isLocalSpoken ? narration?.local : narration?.indonesian,
+  )
   const rate = isSlow ? SLOW_RATE : NORMAL_RATE
   const activeLine = speech.state.status === 'playing' ? speech.state.lineIndex : null
 
@@ -35,12 +44,17 @@ export function Reader({ contentLocal, contentId, language, speechLang, audioUrl
     { value: 'both', label: 'Berdampingan' },
   ]
 
+  function changeMode(next: ReadingMode) {
+    speech.stop()
+    setMode(next)
+  }
+
   return (
     <section className="reader" aria-label="Bacaan">
       {hasLocal ? (
         <div className="mode-switch" role="group" aria-label="Bahasa bacaan">
           {modes.map(({ value, label }) => (
-            <button key={value} type="button" aria-pressed={mode === value} onClick={() => setMode(value)}>
+            <button key={value} type="button" aria-pressed={mode === value} onClick={() => changeMode(value)}>
               {label}
             </button>
           ))}
@@ -74,9 +88,9 @@ export function Reader({ contentLocal, contentId, language, speechLang, audioUrl
           <p role="status">
             {speech.state.status === 'unavailable'
               ? 'Peramban ini tidak punya suara bahasa Indonesia. Coba buka di Microsoft Edge atau Chrome Android.'
-              : speech.state.status === 'playing' && speech.state.isFallbackVoice
-                ? `Memakai suara Indonesia karena suara ${language} tidak tersedia. Pelafalannya bisa berbeda.`
-                : 'Dibacakan suara sintetis dari perangkatmu.'}
+              : isLocalSpoken && !VOICED_LANGUAGES.includes(speechLang)
+                ? `Dibacakan suara sintetis Indonesia. Penutur ${language} bisa melafalkannya berbeda.`
+                : 'Dibacakan suara sintetis.'}
           </p>
         </div>
       </div>

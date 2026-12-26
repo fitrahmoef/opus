@@ -10,7 +10,9 @@ import { createStage, type Stage } from '@/immersive/stage'
 import { STATIONS, stepStation } from '@/immersive/stations'
 import type { Archive } from '@/lib/types'
 
-export type StationText = Pick<Archive, 'title' | 'summary' | 'language' | 'speechLang' | 'contentLocal'>
+export type StationText = Pick<Archive, 'title' | 'summary' | 'language' | 'speechLang' | 'contentLocal'> & {
+  files?: string[]
+}
 export type StationTexts = Record<string, StationText>
 
 const TOUR_ACTION_MS = 2500

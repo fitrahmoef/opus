@@ -1,22 +1,13 @@
-import type { Archive } from '@/lib/types'
+import { BALI_NUSRA_ARCHIVES } from '@/data/archives/baliNusra'
+import { JAWA_ARCHIVES } from '@/data/archives/jawa'
+import { KALIMANTAN_ARCHIVES } from '@/data/archives/kalimantan'
+import { MALUKU_PAPUA_ARCHIVES } from '@/data/archives/malukuPapua'
+import { SULAWESI_ARCHIVES } from '@/data/archives/sulawesi'
+import { SUMATRA_ARCHIVES } from '@/data/archives/sumatra'
+import { lines, PUBLIC_DOMAIN, TEAM_TEXT, type SeedArchive } from '@/data/archives/shared'
 
-export type SeedArchive = Omit<
-  Archive,
-  | 'id'
-  | 'audioUrl'
-  | 'verificationStatus'
-  | 'contributorName'
-  | 'curatorNote'
-  | 'createdAt'
-  | 'updatedAt'
->
-
-const PUBLIC_DOMAIN = 'Domain publik'
-const TEAM_TEXT = 'Teks tim Opus, CC BY 4.0'
-
-const lines = (...items: string[]) => items.join('\n')
-
-export const SEED_ARCHIVES: SeedArchive[] = [
+/** Koleksi pertama. Tujuh di antaranya punya pulau sendiri di planet 3D. */
+const FIRST_ARCHIVES: SeedArchive[] = [
   {
     slug: 'ngarot-lelea',
     title: 'Ngarot, arak-arakan muda-mudi Lelea',
@@ -604,4 +595,14 @@ export const SEED_ARCHIVES: SeedArchive[] = [
       },
     ],
   },
+]
+
+export const SEED_ARCHIVES: SeedArchive[] = [
+  ...FIRST_ARCHIVES,
+  ...SUMATRA_ARCHIVES,
+  ...JAWA_ARCHIVES,
+  ...BALI_NUSRA_ARCHIVES,
+  ...KALIMANTAN_ARCHIVES,
+  ...SULAWESI_ARCHIVES,
+  ...MALUKU_PAPUA_ARCHIVES,
 ]

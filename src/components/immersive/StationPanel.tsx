@@ -6,7 +6,7 @@ import { useSpeech } from '@/components/useSpeech'
 import type { StationConfig } from '@/immersive/stations'
 import { splitLines } from '@/lib/text'
 
-const SPEECH_RATE = 0.9
+const SPEECH_RATE = 1
 
 interface StationPanelProps {
   station: StationConfig
@@ -19,7 +19,7 @@ interface StationPanelProps {
 
 export function StationPanel({ station, text, hasTouched, isComplete, onAction, onStep }: StationPanelProps) {
   const lines = splitLines(text?.contentLocal ?? '')
-  const speech = useSpeech(lines, text?.speechLang ?? 'id-ID')
+  const speech = useSpeech(lines, text?.speechLang ?? 'id-ID', text?.files)
   const isSpeaking = speech.state.status === 'playing'
 
   return (

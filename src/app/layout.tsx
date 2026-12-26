@@ -3,6 +3,7 @@ import {
   Grenze,
   Noto_Sans_Buginese,
   Noto_Sans_Javanese,
+  Noto_Sans_Rejang,
   Plus_Jakarta_Sans,
 } from 'next/font/google'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -23,6 +24,7 @@ const buginese = Noto_Sans_Buginese({
   variable: '--font-buginese',
   preload: false,
 })
+const rejang = Noto_Sans_Rejang({ subsets: ['rejang'], weight: '400', variable: '--font-rejang', preload: false })
 
 export const metadata: Metadata = {
   title: { default: 'Opus, perpustakaan budaya daerah', template: '%s | Opus' },
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#232f72' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = [display, body, javanese, buginese].map((font) => font.variable).join(' ')
+  const fonts = [display, body, javanese, buginese, rejang].map((font) => font.variable).join(' ')
   return (
     <html lang="id" className={fonts}>
       <body>
