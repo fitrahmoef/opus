@@ -3,13 +3,13 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { BOOKS } from '@/data/books'
 import { SEED_ARCHIVES } from '@/data/seed'
 import { listArchives } from '@/lib/archives'
-import { askModel, askSchema, buildMessages, takeAskQuota, toReply, VISITOR_LIMIT } from '@/lib/ask'
-import { searchPassages, toPassages } from '@/lib/askSearch'
+import { answerFromSearch, askModel, askSchema, buildMessages, takeAskQuota, toReply, VISITOR_LIMIT } from '@/lib/ask'
+import { ABOUT, searchPassages, toPassages } from '@/lib/askSearch'
 import { prepareDatabase } from '@/lib/db'
 
 const db = await prepareDatabase(createClient({ url: ':memory:' }))
 const passages = toPassages(await listArchives(db, 'verified'), BOOKS)
-const input = (question: string) => askSchema.parse({ question, isAdult: true })
+const input = (question: string) => askSchema.parse({ question, useAi: true })
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -21,6 +21,10 @@ test.each([
   ['siapa malahayati?', '/buku/laksamana-malahayati'],
   ['gimana cara pinjam buku', '/perpustakaan'],
   ['cara mengirim rekaman suara', '/kontribusi'],
+  ['Sistem ini untuk apa?', '/'],
+  ['siapa kamu?', '/'],
+  ['halo', '/'],
+  ['website ini gunanya apa sih', '/'],
   ['apa itu noken', '/arsip/noken-papua'],
   ['tradisi pertanian di Bali', '/arsip/subak-tri-hita-karana'],
 ])('"%s" menemukan halaman yang tepat', (question, href) => {
@@ -53,6 +57,12 @@ test('nomor catatan menjadi tautan koleksi, nomor karangan diabaikan', () => {
     answer: 'Subak mengatur air. Indah.',
     sources: [{ title: second.title, href: second.href }],
   })
+})
+
+test('tanpa AI, jawabannya ringkasan koleksi atau panduan', () => {
+  const answer = (question: string) => answerFromSearch(searchPassages(passages, question)).answer
+  expect(answer('Sistem ini untuk apa?')).toBe(ABOUT.text)
+  expect(answer('apa itu noken')).toContain(SEED_ARCHIVES.find(({ slug }) => slug === 'noken-papua')!.summary)
 })
 
 test('jawaban Gemini yang gagal atau kosong dianggap galat', async () => {

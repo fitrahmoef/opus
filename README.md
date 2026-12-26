@@ -80,7 +80,7 @@ Teks daerah dan terjemahannya bisa dibaca bergantian atau berdampingan, dengan t
 
 Maskot Opus bisa ditanya lewat tombol di sudut layar. Pertanyaan dicocokkan dulu dengan arsip, buku, dan panduan situs, lalu Gemini menyusun jawabannya hanya dari catatan yang ditemukan, lengkap dengan tautan halamannya. Bab lanjutan buku tidak ikut dikirim, jadi akhir ceritanya tetap ada di buku pinjaman.
 
-Sesuai syarat Gemini API, obrolan hanya untuk usia 18 tahun ke atas. Pengunjung lain memakai pencarian halaman, yang juga menjadi cadangan saat Gemini gangguan atau kuotanya habis. Batasnya 40 pertanyaan per 10 menit untuk tiap pengunjung.
+Semua umur bisa bertanya, termasuk soal Opus sendiri. Secara bawaan jawabannya diambil langsung dari koleksi tanpa AI. Jawaban Gemini menyala lewat kotak centang dan, sesuai syarat Gemini API, untuk usia 18 tahun ke atas. Saat Gemini gangguan atau kuotanya habis, jawaban kembali diambil dari koleksi. Batasnya 40 pertanyaan per 10 menit untuk tiap pengunjung.
 
 ### Kiriman warga, diperiksa kurator
 
@@ -188,7 +188,7 @@ Opus hanya meminta nama. Alamat surel tidak diminta dan tidak disimpan.
 1. Buka katalog, cari "bambu", lalu baca arsip Angklung dan mainkan nadanya.
 2. Buka `/perpustakaan`, pilih satu rak, ambil bukunya, lalu buat akun dan pinjam. Unduh PDF-nya.
 3. Buka `/jelajah`, berlayar ke beberapa pulau, dan coba pamerannya. Bisa juga lewat tur otomatis.
-4. Tekan tombol Tanya di halaman mana pun, lalu tanyakan "Apa itu Dalihan Na Tolu?".
+4. Tekan tombol Tanya di halaman mana pun, centang AI Gemini, lalu tanyakan "Apa itu Dalihan Na Tolu?".
 5. Kirim arsip baru di `/kontribusi`, sertakan rekaman suara.
 6. Masuk ke `/kurator`, rapikan teksnya, lalu setujui.
 7. Kembali ke katalog. Arsip baru sudah tampil.

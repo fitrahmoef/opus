@@ -42,9 +42,10 @@ export default function PrivacyPage() {
 
       <h2>Tanya Harimau</h2>
       <p>
-        Bila kamu memilih mengobrol, pertanyaanmu dan beberapa pesan sebelumnya dikirim ke Gemini API milik Google.
+        Tanpa pilihan AI, jawaban diambil langsung dari koleksi dan tidak ada yang dikirim ke pihak lain. Bila kamu
+        mencentang AI Gemini, pertanyaanmu dan beberapa pesan sebelumnya dikirim ke Gemini API milik Google.
         Google bisa memakai dan meninjaunya untuk mengembangkan layanannya, jadi jangan menulis data pribadi di sana.
-        Fitur ini untuk usia 18 tahun ke atas. Pilihan mencari halaman tidak mengirim apa pun ke Google.
+        Pilihan ini untuk usia 18 tahun ke atas.
       </p>
       <p>
         Opus tidak menyimpan isi obrolan; riwayatnya hilang saat halaman ditutup atau dimuat ulang. Untuk membatasi
