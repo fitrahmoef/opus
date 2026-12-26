@@ -12,7 +12,7 @@ export const ANGKLUNG_NOTES = [
 const SHAKE_HZ = 11
 const RING_SECONDS = 1.1
 
-/** Dua tabung berjarak satu oktaf, dengan getar volume meniru goyangan tangan. */
+// Dua tabung berjarak satu oktaf, dengan getar volume meniru goyangan tangan.
 export function playAngklungNote(context: AudioContext, frequency: number) {
   const now = context.currentTime
   const output = context.createGain()

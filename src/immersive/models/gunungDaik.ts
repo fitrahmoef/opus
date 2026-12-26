@@ -17,7 +17,6 @@ export function createGunungDaik(): Exhibit {
   const tin = createToon({ color: '#c8453a' })
   const lamps = Array.from({ length: LAMP_COUNT }, (_, index) => {
     const x = -1.8 + (index / (LAMP_COUNT - 1)) * 3.6
-    // Deretan lampu mengikuti garis tiga puncak di belakangnya.
     const height = 0.4 + ridgeHeight(x, 0) * 0.32
     addMesh(group, new THREE.CylinderGeometry(0.018, 0.022, height, 5), pole, [x, height / 2, 1.15])
     addMesh(group, new THREE.CylinderGeometry(0.06, 0.05, 0.1, 8), tin, [x, height + 0.04, 1.15])

@@ -11,13 +11,13 @@ import {
 } from '@/immersive/world/terrain'
 import { createTiger } from '@/immersive/world/tiger'
 
-/** Tempat harimau di sekitar pemain: [ke samping, ke depan]. */
+// Tempat harimau di sekitar pemain: [ke samping, ke depan].
 const SPOTS = [
   [0.95, 0.25],
   [-0.95, 0.25],
   [0.5, -0.8],
 ] as const
-/** Di buritan, supaya wajahnya terlihat dari kamera dan tidak tertutup pemain. */
+// Di buritan, supaya wajahnya terlihat dari kamera dan tidak tertutup pemain.
 const STERN = new THREE.Vector3(0, 0.12, -0.45)
 const MOVING_SPEED = 0.35
 
@@ -29,7 +29,6 @@ export interface CompanionInput {
   isSailing: boolean
 }
 
-/** Harimau yang mengikuti pemain, lalu menoleh ke pengunjung saat berhenti. */
 export function createCompanion(obstacles: readonly Obstacle[]) {
   const tiger = createTiger()
   const { group } = tiger

@@ -16,7 +16,6 @@ interface SiteContentProviderProps {
   children: React.ReactNode
 }
 
-/** Meneruskan tulisan dan logo yang diganti kurator ke semua komponen. */
 export function SiteContentProvider({ texts, logoUrl, children }: SiteContentProviderProps) {
   const value = useMemo(() => ({ t: createTranslate(texts), logoUrl }), [texts, logoUrl])
   return <SiteContext value={value}>{children}</SiteContext>

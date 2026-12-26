@@ -40,7 +40,7 @@ const COMPOSITE_FRAGMENT = `
   }
 `
 
-/** Merender adegan lalu menambahkan garis tinta dari perbedaan normal dan kedalaman. */
+// Merender adegan lalu menambahkan garis tinta dari perbedaan normal dan kedalaman.
 export function createInkRenderer(renderer: THREE.WebGLRenderer) {
   const colorTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })
   const normalTarget = new THREE.WebGLRenderTarget(1, 1, { depthTexture: new THREE.DepthTexture(1, 1) })

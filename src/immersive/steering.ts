@@ -16,10 +16,7 @@ const STICK_DEAD_ZONE = 0.15
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && target.closest('input, select, textarea') !== null
 
-/**
- * Membaca panah, WASD, dan joystick menjadi arah berjalan.
- * `isActive` menahan tombol selagi pengunjung membaca bagian lain di halaman yang sama.
- */
+// `isActive` menahan tombol selagi pengunjung membaca bagian lain di halaman.
 export function createSteering(isActive: () => boolean = () => true) {
   const pressed = new Set<string>()
   const stick = { sideways: 0, forward: 0 }
@@ -55,7 +52,7 @@ export function createSteering(isActive: () => boolean = () => true) {
       const right = heading.clone().cross(up).normalize()
       return heading.clone().multiplyScalar(forward).addScaledVector(right, sideways).normalize()
     },
-    /** Joystick yang didorong sedikit membuat langkahnya pelan. */
+    // Joystick yang didorong sedikit membuat langkahnya pelan.
     getPace: () => getAxes().pace,
     setStick(sideways: number, forward: number) {
       stick.sideways = sideways

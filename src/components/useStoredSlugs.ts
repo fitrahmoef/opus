@@ -31,7 +31,6 @@ function parseSlugs(raw: string): string[] {
   }
 }
 
-/** Daftar slug yang bertahan di peramban dan selaras antar komponen maupun tab. */
 export function useStoredSlugs(key: string) {
   const raw = useSyncExternalStore(
     subscribe,

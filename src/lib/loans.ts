@@ -2,7 +2,7 @@ import type { Client } from '@libsql/client'
 
 export const MAX_LOANS = 3
 export const LOAN_DAYS = 7
-const DAY_MS = 24 * 60 * 60 * 1000
+export const DAY_MS = 24 * 60 * 60 * 1000
 
 export interface Loan {
   slug: string
@@ -17,7 +17,7 @@ export async function listLoans(db: Client, readerId: string, now = Date.now()):
   return rows.map((row) => ({ slug: String(row.book_slug), dueAt: Number(row.due_at) }))
 }
 
-/** Mengembalikan false bila jatah pinjaman sudah penuh. */
+// Mengembalikan false bila jatah pinjaman sudah penuh.
 export async function borrowBook(db: Client, readerId: string, slug: string, now = Date.now()): Promise<boolean> {
   const [, , held] = await db.batch(
     [

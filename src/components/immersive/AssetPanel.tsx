@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { useText } from '@/components/SiteContent'
 import type { PlacedAsset } from '@/lib/mapPlaces'
 
-/** Keterangan aset budaya di planet. */
 export function AssetPanel({ asset }: { asset: PlacedAsset }) {
   const t = useText()
   return (

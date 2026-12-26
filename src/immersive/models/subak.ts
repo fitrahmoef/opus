@@ -81,7 +81,6 @@ function createContour(radius: number, level: number): THREE.Shape {
   return new THREE.Shape(points)
 }
 
-/** Meru beratap ijuk bertumpuk, seperti pura air tempat subak bermusyawarah. */
 function addShrine(group: THREE.Group, baseHeight: number, z: number) {
   const stone = createToon({ color: '#a4633f' })
   const thatch = createToon({ color: '#2b2528' })

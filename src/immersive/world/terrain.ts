@@ -6,13 +6,13 @@ export { PLANET_RADIUS }
 export const SEA_RADIUS = PLANET_RADIUS - 0.2
 const SEABED_DEPTH = 0.7
 
-/** Halaman pameran selalu daratan, walau pantai aslinya lebih sempit. */
+// Halaman pameran selalu daratan, walau pantai aslinya lebih sempit.
 const COURT_ANGLE = 3.8 / PLANET_RADIUS
-/** Aset tambahan cukup halaman kecil, jadi bisa ditaruh di pulau sempit atau di laut. */
+// Aset tambahan cukup halaman kecil, jadi bisa ditaruh di pulau sempit atau di laut.
 const ASSET_COURT_ANGLE = 3.3 / PLANET_RADIUS
-/** Lebih jauh dari ini ke pantai tidak perlu dihitung. */
+// Lebih jauh dari ini ke pantai tidak perlu dihitung.
 const FAR_SHORE = 0.18
-/** Di atas lintang ini (radian) hanya ada laut, jadi tidak dihitung. */
+// Di atas lintang ini (radian) hanya ada laut, jadi tidak dihitung.
 const POLAR_LATITUDE = 1.2
 const NEAR_COURT = Math.cos(COURT_ANGLE + FAR_SHORE)
 const GRID = { columns: 512, rows: 256 }
@@ -42,7 +42,6 @@ const longitudeAt = (column: number) => (column / GRID.columns - 0.5) * FULL_TUR
 const columnAt = (longitude: number) => (longitude / FULL_TURN + 0.5) * GRID.columns
 const wrapColumn = (column: number) => ((column % GRID.columns) + GRID.columns) % GRID.columns
 
-/** Menandai sel di dalam garis pantai, baris demi baris. */
 function fillInside(points: readonly MapPoint[], y: number, mark: (column: number) => void) {
   const crossings: number[] = []
   points.forEach(([ax, ay], index) => {
@@ -56,7 +55,6 @@ function fillInside(points: readonly MapPoint[], y: number, mark: (column: numbe
   }
 }
 
-/** Menggabungkan halaman setiap pameran ke daratan. */
 function addCourts(shores: Float32Array) {
   const { columns, rows } = GRID
   const direction = new Vector3()
@@ -73,10 +71,7 @@ function addCourts(shores: Float32Array) {
   }
 }
 
-/**
- * Jarak ke pantai untuk seluruh planet, dihitung sekali. Setiap ruas pantai hanya mengisi sel di
- * sekitarnya, supaya halaman tetap cepat terbuka di ponsel.
- */
+// Jarak ke pantai dihitung sekali untuk seluruh planet, hanya di sekitar garis pantai.
 function createCoastGrid() {
   const { columns, rows } = GRID
   const shores = new Float32Array(columns * rows).fill(FAR_SHORE)
@@ -127,7 +122,6 @@ function createCoastGrid() {
 
 let coastGrid: ReturnType<typeof createCoastGrid> | null = null
 
-/** Menyiapkan daratan untuk aset kurator. Dipanggil sebelum planet dibentuk. */
 export function setAssetCourts(centers: readonly Vector3[]) {
   courts = [...stationCourts, ...centers.map((center) => ({ center, angle: ASSET_COURT_ANGLE }))]
   coastGrid = null
@@ -141,14 +135,13 @@ function locate({ x, y, z }: Vector3) {
   }
 }
 
-/** Nomor wilayah terdekat di REGIONS. */
 export function regionAt(direction: Vector3): number {
   coastGrid ??= createCoastGrid()
   const { column, row } = locate(direction)
   return coastGrid.regions[Math.round(row) * GRID.columns + (Math.round(column) % GRID.columns)]
 }
 
-/** Positif di daratan, negatif di laut. Nilainya jarak sudut ke garis pantai. */
+// Positif di daratan, negatif di laut. Nilainya jarak sudut ke garis pantai.
 export function shoreDistance(direction: Vector3): number {
   coastGrid ??= createCoastGrid()
   const { shores } = coastGrid
@@ -169,14 +162,14 @@ export function groundRadius(shore: number): number {
   return PLANET_RADIUS - SEABED_DEPTH * (1 - MathUtils.smoothstep(shore, -0.05, 0.035))
 }
 
-/** Arah singgung menuju target, tegak lurus terhadap posisi. */
+// Arah singgung menuju target, tegak lurus terhadap posisi.
 export function tangentToward(position: Vector3, target: Vector3): Vector3 {
   const tangent = target.clone().addScaledVector(position, -target.dot(position))
   if (tangent.lengthSq() < 1e-8) tangent.set(position.y, position.z, position.x).cross(position)
   return tangent.normalize()
 }
 
-/** Melangkah di permukaan bola. Jarak dalam satuan dunia. */
+// Melangkah di permukaan bola. Jarak dalam satuan dunia.
 export function stepOnSphere(position: Vector3, tangent: Vector3, distance: number): Vector3 {
   const angle = distance / PLANET_RADIUS
   return position
@@ -191,7 +184,6 @@ export interface Obstacle {
   radius: number
 }
 
-/** Mendorong posisi keluar dari lingkaran penghalang. */
 export function avoidObstacles(position: Vector3, obstacles: readonly Obstacle[]): Vector3 {
   return obstacles.reduce((current, { center, radius }) => {
     const distance = current.angleTo(center) * PLANET_RADIUS

@@ -7,7 +7,7 @@ import { useText } from '@/components/SiteContent'
 import { TigerLogo } from '@/components/TigerLogo'
 import type { AskReply } from '@/lib/ask'
 
-/** Di halaman ini sudut bawah layar dipakai joystick dan panel 3D, atau khusus kurator. */
+// Di halaman ini sudut bawah layar dipakai joystick dan panel 3D, atau khusus kurator.
 const HIDDEN_ON = ['/jelajah', '/perpustakaan', '/kurator']
 const EXAMPLES = ['tanya.contoh1', 'tanya.contoh2', 'tanya.contoh3'] as const
 const HISTORY_LENGTH = 6

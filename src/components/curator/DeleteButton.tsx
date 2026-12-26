@@ -5,7 +5,7 @@ interface DeleteButtonProps {
   warning: string
 }
 
-/** Tombol hapus baru muncul setelah dibuka, supaya tidak tertekan tanpa sengaja. */
+// Tombol hapus baru muncul setelah dibuka, supaya tidak tertekan tanpa sengaja.
 export function DeleteButton({ action, id, label, warning }: DeleteButtonProps) {
   return (
     <details className="curator-delete">

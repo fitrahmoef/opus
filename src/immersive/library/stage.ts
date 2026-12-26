@@ -1,14 +1,12 @@
 import * as THREE from 'three'
+import { createCanvas, DRAG_TOLERANCE_PX, getPointer, getRotation, startLoop, turnToward, UP, WIDE_LAYOUT_PX } from '@/immersive/canvas'
 import { createStroller, findNearShelf, getRoomBehind, isOnFloor, keepOnFloor } from '@/immersive/library/stroll'
 import { createRoom, type ShelfContent } from '@/immersive/library/room'
 import { createSteering } from '@/immersive/steering'
 import { approach, disposeScene } from '@/immersive/toolkit'
 import { createPlayer } from '@/immersive/world/figure'
-import { createInkRenderer } from '@/immersive/world/ink'
 import { createTiger } from '@/immersive/world/tiger'
 
-const DRAG_TOLERANCE_PX = 6
-const WIDE_LAYOUT_PX = 800
 const EYE_HEIGHT = 1.78
 const VIEW_OFFSET = 2.5
 const HELD_DISTANCE = 1.75
@@ -17,8 +15,6 @@ const TIGER_SPEED = 4.4
 const PLAYER_SCALE = 1.3
 const CAMERA_SPEED = { settle: 3, follow: 10 }
 const FOLLOW = { distance: 3.6, height: 2.35, lookHeight: 1.35, lookAhead: 1.6 }
-const UP = new THREE.Vector3(0, 1, 0)
-/** Tempat menunggu di dekat pintu saat seluruh ruang terlihat. */
 const WELCOME = { player: new THREE.Vector3(-0.55, 0, 1.6), tiger: new THREE.Vector3(0.75, 0, 1.4) }
 
 export interface LibraryOptions {
@@ -26,7 +22,7 @@ export interface LibraryOptions {
   displayFont: string
   prefersReducedMotion: boolean
   onShelf: (index: number) => void
-  /** Pengunjung berjalan sendiri. Isinya rak yang sedang didekati. */
+  // Pengunjung berjalan sendiri. Isinya rak yang sedang didekati.
   onWalk: (nearShelf: number | null) => void
   onBook: (slug: string | null) => void
 }
@@ -41,17 +37,12 @@ export interface LibraryStage {
 interface HeldBook {
   book: ReturnType<typeof createRoom>['cases'][number]['books'][number]
   home: THREE.Object3D
-  /** 0 di rak, 1 di depan pengunjung. */
+  // 0 di rak, 1 di depan pengunjung.
   amount: number
 }
 
 export function createLibraryStage(container: HTMLElement, options: LibraryOptions): LibraryStage {
-  const renderer = new THREE.WebGLRenderer({ powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
-  renderer.shadowMap.enabled = true
-  const canvas = renderer.domElement
-  container.append(canvas)
-  const ink = createInkRenderer(renderer)
+  const { renderer, canvas, ink } = createCanvas(container)
 
   const scene = new THREE.Scene()
   scene.background = new THREE.Color('#18215a')
@@ -59,6 +50,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   const { group: room, cases } = createRoom(options.shelves, options.displayFont)
   const tiger = createTiger()
   tiger.group.position.copy(WELCOME.tiger)
+  tiger.group.userData.tiger = true
   const player = createPlayer()
   player.group.scale.setScalar(PLAYER_SCALE)
   const stroller = createStroller(WELCOME.player)
@@ -99,7 +91,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     const back = cameraHeading.clone().negate()
     const eye = position.clone().addScaledVector(back, getRoomBehind(position, back, FOLLOW.distance)).setY(FOLLOW.height)
     const focus = position.clone().addScaledVector(cameraHeading, FOLLOW.lookAhead).setY(FOLLOW.lookHeight)
-    return { eye, rotation: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye, focus, UP)) }
+    return { eye, rotation: getRotation(eye, focus) }
   }
 
   function getTargetView(): { eye: THREE.Vector3; rotation: THREE.Quaternion } {
@@ -111,8 +103,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
       eye.copy(group.position).setX(-Math.sign(group.position.x) * VIEW_OFFSET).setY(EYE_HEIGHT)
       focus.copy(group.position).setY(EYE_HEIGHT)
     }
-    const rotation = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye, focus, UP))
-    return { eye, rotation: rotation.premultiply(new THREE.Quaternion().setFromAxisAngle(UP, look)) }
+    return { eye, rotation: getRotation(eye, focus).premultiply(new THREE.Quaternion().setFromAxisAngle(UP, look)) }
   }
 
   function updateProjection() {
@@ -136,7 +127,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     updateProjection()
   }
 
-  /** Tombol panah tetap menggulung halaman saat pengunjung sudah turun ke daftar buku. */
+  // Tombol panah tetap menggulung halaman saat pengunjung sudah turun ke daftar buku.
   const isInView = () => container.getBoundingClientRect().bottom > window.innerHeight * 0.4
   const steering = createSteering(isInView)
 
@@ -195,12 +186,11 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     if (options.prefersReducedMotion) tiger.group.position.copy(target)
     else if (isMoving) tiger.group.position.addScaledVector(travel, Math.min(1, (TIGER_SPEED * delta) / remaining))
     const direction = isMoving ? travel : camera.position.clone().sub(tiger.group.position)
-    const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(direction.x, direction.z))
-    tiger.group.quaternion.slerp(turn, 1 - Math.exp(-8 * delta))
+    tiger.group.quaternion.slerp(turnToward(direction), 1 - Math.exp(-8 * delta))
     tiger.animate(time, isMoving && !options.prefersReducedMotion ? 1 : 0, delta)
   }
 
-  /** Di sela rak, supaya tidak menutupi sampul. */
+  // Di sela rak, supaya tidak menutupi sampul.
   function getStandingSpot(index: number): THREE.Vector3 {
     const { position } = cases[index].group
     const side = Math.sign(position.x)
@@ -253,9 +243,8 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
     }
 
     const direction = isMoving || isWalking ? facing : camera.position.clone().sub(position)
-    const turn = new THREE.Quaternion().setFromAxisAngle(UP, Math.atan2(direction.x, direction.z))
     player.group.position.copy(position)
-    player.group.quaternion.slerp(turn, 1 - Math.exp(-12 * delta))
+    player.group.quaternion.slerp(turnToward(direction), 1 - Math.exp(-12 * delta))
     player.update(time, isMoving ? 1 : 0, false)
   }
 
@@ -284,27 +273,16 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   }
 
   function pick(event: PointerEvent): { slug?: string; shelf?: number; isTiger?: boolean } {
-    const bounds = canvas.getBoundingClientRect()
-    raycaster.setFromCamera(
-      new THREE.Vector2(
-        ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
-        1 - ((event.clientY - bounds.top) / bounds.height) * 2,
-      ),
-      camera,
-    )
+    raycaster.setFromCamera(getPointer(event, canvas), camera)
     const heldGroups = [...held.values()].map(({ book }) => book.group)
     const hit = raycaster.intersectObjects([tiger.group, ...cases.map(({ group }) => group), ...heldGroups], true)[0]
     if (!hit) return {}
     const slug = findOwner(hit.object, 'book')
     const shelfIndex = findOwner(hit.object, 'shelf')
-    let isTiger = false
-    hit.object.traverseAncestors((ancestor) => {
-      if (ancestor === tiger.group) isTiger = true
-    })
     return {
       slug: typeof slug === 'string' ? slug : undefined,
       shelf: typeof shelfIndex === 'number' ? shelfIndex : undefined,
-      isTiger,
+      isTiger: findOwner(hit.object, 'tiger') === true,
     }
   }
 
@@ -318,8 +296,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   }
 
   function walkToward() {
-    const floor = new THREE.Plane(UP, 0)
-    const point = raycaster.ray.intersectPlane(floor, new THREE.Vector3())
+    const point = raycaster.ray.intersectPlane(new THREE.Plane(UP, 0), new THREE.Vector3())
     if (!point || !isOnFloor(point)) return
     startWalking()
     if (options.prefersReducedMotion) stroller.teleport(point)
@@ -387,10 +364,7 @@ export function createLibraryStage(container: HTMLElement, options: LibraryOptio
   updateCamera(1, 1000)
   resize()
 
-  let previousTime: number | null = null
-  renderer.setAnimationLoop((now: number) => {
-    const delta = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.1)
-    previousTime = now
+  startLoop(renderer, (delta) => {
     if (!options.prefersReducedMotion) time += delta
     const speed = options.prefersReducedMotion ? 1000 : CAMERA_SPEED.settle
     updatePlayer(delta)

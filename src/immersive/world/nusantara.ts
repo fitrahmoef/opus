@@ -2,13 +2,11 @@ import type { StationSlug } from '@/immersive/stations'
 
 export const PLANET_RADIUS = 20
 
-/** Titik di peta datar Mercator, dalam radian: [ke timur, ke utara]. */
+// Titik di peta datar Mercator, dalam radian: [ke timur, ke utara].
 export type MapPoint = readonly [east: number, north: number]
 
-/**
- * Garis pantai Indonesia dari Natural Earth (domain publik), disederhanakan. Peta dibentangkan
- * mengelilingi planet. Jawa, Bali, dan Lingga diperbesar supaya pamerannya muat.
- */
+// Garis pantai dari Natural Earth (domain publik), disederhanakan.
+// Jawa, Bali, dan Lingga diperbesar supaya pamerannya muat.
 export const COASTLINES: Record<string, readonly (readonly MapPoint[])[]> = {
   sumatra: [
     [
@@ -246,7 +244,7 @@ export const COASTLINES: Record<string, readonly (readonly MapPoint[])[]> = {
   ],
 }
 
-/** Letak pameran, sedekat mungkin dengan daerah asalnya. */
+// Letak pameran, sedekat mungkin dengan daerah asalnya.
 export const STATION_PLACES: Record<StationSlug, MapPoint> = {
   angklung: [-1.424, -0.624],
   'batik-tulis': [-0.736, -0.664],

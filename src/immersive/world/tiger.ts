@@ -4,7 +4,6 @@ import { FACE, MARK_COLORS, MARK_SIZE } from '@/lib/tigerMark'
 
 const FACE_PIXELS = 512
 const HEAD_RADIUS = { x: 0.3, y: 0.27, z: 0.25 }
-/** Titik tengah dan jari-jari kepala pada bidang gambar logo. */
 const FACE_FRAME = { x: 32, y: 34.8, halfWidth: 21, halfHeight: 25.2 }
 const HOP_SECONDS = 0.7
 const STEP_RATE = 13
@@ -31,7 +30,6 @@ function createFaceTexture(): THREE.CanvasTexture {
   })
 }
 
-/** Loreng meruncing yang melingkari badan dari punggung ke perut. */
 function createStripeTexture(count: number, reach: number, hasBelly: boolean): THREE.CanvasTexture {
   return paintTexture(256, 256, (context) => {
     fillCoat(context, 256, 256)
@@ -53,7 +51,6 @@ function createStripeTexture(count: number, reach: number, hasBelly: boolean): T
   })
 }
 
-/** Menempelkan gambar wajah lurus dari depan, seperti topeng. */
 function projectFace(geometry: THREE.BufferGeometry): THREE.BufferGeometry {
   const position = geometry.getAttribute('position')
   const uv = geometry.getAttribute('uv')
@@ -95,7 +92,7 @@ function createHead(coat: THREE.Material, ink: THREE.Material, stripes: THREE.Ma
   return head
 }
 
-/** Maskot harimau. Tinggi sekitar 0,8 satuan, menghadap +Z. */
+// Maskot harimau. Tinggi sekitar 0,8 satuan, menghadap +Z.
 export function createTiger() {
   const group = new THREE.Group()
   const body = new THREE.Group()

@@ -12,7 +12,7 @@ export const PALETTE = {
   api: '#ffb45e',
 } as const
 
-/** Pameran di satu perhentian. +Z lokal menghadap pengunjung. */
+// Pameran di satu perhentian. +Z lokal menghadap pengunjung.
 export interface Exhibit {
   group: THREE.Group
   eye: THREE.Vector3
@@ -21,7 +21,7 @@ export interface Exhibit {
   interact: (target?: THREE.Object3D) => void
 }
 
-/** Pembangkit acak berbenih supaya bentuk pendopo sama di setiap kunjungan. */
+// Pembangkit acak berbenih supaya bentuk pendopo sama di setiap kunjungan.
 export function createRandom(seed: number): () => number {
   let state = seed
   return () => {
@@ -52,7 +52,7 @@ export function paintTexture(
   return texture
 }
 
-export function createWoodTexture(color: string, seed: number): THREE.CanvasTexture {
+function createWoodTexture(color: string, seed: number): THREE.CanvasTexture {
   const random = createRandom(seed)
   return paintTexture(256, 256, (context) => {
     context.fillStyle = color
@@ -74,7 +74,7 @@ toneSteps.minFilter = THREE.NearestFilter
 toneSteps.magFilter = THREE.NearestFilter
 toneSteps.needsUpdate = true
 
-/** Warna datar tiga tingkat, pasangan garis tinta dari ink.ts. */
+// Warna datar tiga tingkat, pasangan garis tinta dari ink.ts.
 export function createToon(parameters: THREE.MeshToonMaterialParameters): THREE.MeshToonMaterial {
   return new THREE.MeshToonMaterial({ gradientMap: toneSteps, ...parameters })
 }
@@ -99,7 +99,7 @@ export function addMesh(
   return mesh
 }
 
-/** Menggabungkan bagian model yang bahannya sama, supaya planet tetap lancar walau asetnya banyak. */
+// Menggabungkan bagian model yang bahannya sama, supaya planet tetap lancar walau asetnya banyak.
 export function mergeByMaterial(model: THREE.Group): THREE.Group {
   const parts = new Map<THREE.Material, THREE.BufferGeometry[]>()
   model.updateMatrixWorld(true)
@@ -117,15 +117,14 @@ export function mergeByMaterial(model: THREE.Group): THREE.Group {
   return merged
 }
 
-/** Mendekati target tanpa bergantung pada laju bingkai. */
 export function approach(current: number, target: number, speed: number, delta: number): number {
   return THREE.MathUtils.damp(current, target, speed, delta)
 }
 
-/** Objek di lapisan ini tidak ikut digaris tinta. */
+// Objek di lapisan ini tidak ikut digaris tinta.
 export const NO_INK_LAYER = 1
 
-/** Awan: tidak digaris isinya, tapi menutupi garis tinta benda di belakangnya. */
+// Awan: tidak digaris isinya, tapi menutupi garis tinta benda di belakangnya.
 export const CLOUD_LAYER = 2
 
 export function createGlow(color: string, size: number): THREE.Sprite {

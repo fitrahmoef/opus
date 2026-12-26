@@ -2,12 +2,12 @@ import type { Client } from '@libsql/client'
 
 const MAX_FAILURES = 5
 const LOCK_MINUTES = 15
-/** Pembanding untuk nama yang tidak terdaftar, supaya lama jawabannya tetap sama. */
+// Pembanding untuk nama yang tidak terdaftar, supaya lama jawabannya tetap sama.
 export const UNKNOWN_HASH = `${'0'.repeat(32)}:${'0'.repeat(128)}`
 
 export type SignInFailure = { failure: 'wrong' | 'locked' }
 
-/** Menjalankan pemeriksaan sandi dengan batas percobaan. `key` membedakan kurator dari pembaca. */
+// Menjalankan pemeriksaan sandi dengan batas percobaan. `key` membedakan kurator dari pembaca.
 export async function attemptSignIn<User>(
   db: Client,
   key: string,

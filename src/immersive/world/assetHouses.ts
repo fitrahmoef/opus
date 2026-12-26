@@ -4,7 +4,6 @@ import { addStilts, thatch } from '@/immersive/world/buildings'
 
 const STONE = '#b3a99a'
 
-/** Atap pelana lurus. Bubungannya di sumbu X. */
 function addGableRoof(group: THREE.Group, length: number, span: number, rise: number, base: number, material: THREE.Material) {
   const slope = Math.hypot(span / 2, rise)
   const tilt = Math.atan2(rise, span / 2)
@@ -51,7 +50,6 @@ export function createBubunganTinggi(): THREE.Group {
 export function createLeuit(): THREE.Group {
   const group = new THREE.Group()
   addStilts(group, 1, 0.9, 0.75)
-  // Badannya melebar ke atas.
   addMesh(group, new THREE.CylinderGeometry(1.12, 0.82, 1.25, 4), createToon({ color: '#d9b878' }), [0, 1.35, 0], [0, Math.PI / 4, 0])
   const frame = createWood(PALETTE.kayu, 361)
   addMesh(group, new THREE.BoxGeometry(1.35, 0.1, 1.35), frame, [0, 0.74, 0])

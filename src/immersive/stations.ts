@@ -1,13 +1,12 @@
 export interface StationConfig {
   slug: string
-  /** Nama pendek untuk daftar perhentian. */
   label: string
   hint: string
   action: string
   outcome: string
 }
 
-/** Urutannya mengelilingi planet sekali jalan. Letaknya diatur di world/nusantara.ts. */
+// Urutannya mengelilingi planet sekali jalan. Letaknya diatur di world/nusantara.ts.
 export const STATIONS = [
   {
     slug: 'angklung',

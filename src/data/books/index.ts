@@ -6,7 +6,6 @@ import { SULAWESI_BOOKS } from '@/data/books/sulawesi'
 import { SUMATRA_BOOKS } from '@/data/books/sumatra'
 import type { Book, BookCard } from '@/lib/bookTypes'
 
-/** Satu rak untuk tiap gugus pulau, urut dari barat ke timur. */
 export const SHELVES: readonly { name: string; books: Book[] }[] = [
   { name: 'Sumatra', books: SUMATRA_BOOKS },
   { name: 'Jawa', books: JAWA_BOOKS },

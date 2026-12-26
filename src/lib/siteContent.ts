@@ -28,7 +28,7 @@ export async function readSiteContent(db: Client): Promise<SiteContent> {
   return { texts: pickPrefix(entries, TEXT_PREFIX), theme: Object.fromEntries(theme), images }
 }
 
-/** Situs tetap terbuka dengan tampilan bawaan bila pengaturannya gagal dibaca. */
+// Situs tetap terbuka dengan tampilan bawaan bila pengaturannya gagal dibaca.
 export const loadSiteContent = cache(async (): Promise<SiteContent> => {
   try {
     return await readSiteContent(await getDatabase())
@@ -42,7 +42,7 @@ export async function getText(): Promise<Translate> {
   return createTranslate((await loadSiteContent()).texts)
 }
 
-/** Nilai yang sama dengan bawaan dihapus, supaya ikut berubah bila bawaannya diperbarui. */
+// Nilai yang sama dengan bawaan dihapus, supaya ikut berubah bila bawaannya diperbarui.
 async function saveSettings(db: Client, entries: { key: string; value: string; initial: string }[]): Promise<void> {
   if (entries.length === 0) return
   await db.batch(
@@ -81,7 +81,6 @@ export function saveTheme(db: Client, theme: ThemeOverrides): Promise<void> {
   )
 }
 
-/** Variabel CSS untuk elemen html. Yang tidak diubah tetap memakai nilai di base.css. */
 export function toCssVariables({ theme, images }: SiteContent): Record<`--${string}`, string> {
   const motifs = SITE_IMAGE_NAMES.filter((name) => name !== 'logo').flatMap((name) => {
     const url = imageUrl(images, `situs/${name}`)

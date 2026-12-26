@@ -25,7 +25,7 @@ function toColor(hex: string) {
 const INK = toColor('#1b1d3a')
 const WHITE = rgb(1, 1, 1)
 
-export function wrapText(text: string, font: PDFFont, size: number, width: number): string[] {
+function wrapText(text: string, font: PDFFont, size: number, width: number): string[] {
   return text.split(' ').reduce<string[]>((lines, word) => {
     const joined = lines.length > 0 ? `${lines[lines.length - 1]} ${word}` : word
     if (lines.length > 0 && font.widthOfTextAtSize(joined, size) <= width) return [...lines.slice(0, -1), joined]
@@ -33,7 +33,7 @@ export function wrapText(text: string, font: PDFFont, size: number, width: numbe
   }, [])
 }
 
-/** Nama akun Google bisa memuat huruf yang tidak ada di fon bawaan PDF. */
+// Nama akun Google bisa memuat huruf yang tidak ada di fon bawaan PDF.
 function toPrintable(text: string, font: PDFFont): string {
   const supported = new Set(font.getCharacterSet())
   return [...text].map((letter) => (supported.has(letter.codePointAt(0)!) ? letter : '?')).join('')
@@ -51,7 +51,7 @@ function drawTiger(page: PDFPage, left: number, top: number, size: number) {
   }
 }
 
-/** PDF disusun saat diminta dan tidak pernah disimpan di server. */
+// PDF disusun saat diminta dan tidak pernah disimpan di server.
 export async function createBookPdf(book: Book, readerName: string, dueAt: number): Promise<Uint8Array> {
   const pdf = await PDFDocument.create()
   pdf.setTitle(book.title)

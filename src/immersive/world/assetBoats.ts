@@ -5,13 +5,13 @@ import { createFigure } from '@/immersive/world/figure'
 interface HullOptions {
   length: number
   width: number
-  /** Tinggi haluan dan buritan. Bagian tengah selalu lebih rendah. */
+  // Tinggi haluan dan buritan. Bagian tengah selalu lebih rendah.
   ends: number
   middle: number
   material: THREE.Material
 }
 
-/** Lambung memanjang di sumbu X, haluannya di kanan. */
+// Lambung memanjang di sumbu X, haluannya di kanan.
 function addHull(group: THREE.Group, { length, width, ends, middle, material }: HullOptions) {
   const half = length / 2
   const shape = new THREE.Shape()
@@ -36,7 +36,7 @@ function addSail(group: THREE.Group, corners: [number, number][], color: string,
   addMesh(group, new THREE.ShapeGeometry(shape), createToon({ color, side: THREE.DoubleSide }), [0, 0, depth])
 }
 
-/** Pendayung duduk, jadi kakinya tersembunyi di dalam lambung. */
+// Pendayung duduk, jadi kakinya tersembunyi di dalam lambung.
 function addRowers(group: THREE.Group, places: number[], shirt: string, cloth: string) {
   const oar = createWood(PALETTE.kayuTerang, 301)
   places.forEach((x, index) => {
@@ -106,7 +106,6 @@ export function createSmallBoat(): THREE.Group {
   addMesh(group, new THREE.CylinderGeometry(0.45, 0.45, 1, 14, 1, true, 0, Math.PI), roof, [-0.35, 0.62, 0], [Math.PI / 2, 0, Math.PI / 2])
   addMesh(group, new THREE.CylinderGeometry(0.03, 0.04, 2, 7), wood, [0.45, 1.45, 0])
   addSail(group, [[0.42, 2.4], [-0.75, 1.45], [0.42, 1.15]], '#f4ead2', 0.03)
-  // Persembahan di dalam perahu.
   const offering = createToon({ color: '#5f9a48' })
   for (const x of [0.62, 0.85]) addMesh(group, new THREE.ConeGeometry(0.13, 0.32, 10), offering, [x, 0.72, 0.05])
   return group

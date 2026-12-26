@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { Client, Row } from '@libsql/client'
+import { insert } from '@/lib/sql'
 import { slugify, splitLines } from '@/lib/text'
 import type {
   Archive,
@@ -12,8 +13,7 @@ import type {
 import type { ContributionInput, ReviewInput } from '@/lib/validation'
 
 const text = (row: Row, column: string) => String(row[column])
-const optionalText = (row: Row, column: string) =>
-  row[column] === null ? null : String(row[column])
+const optionalText = (row: Row, column: string) => (row[column] === null ? null : String(row[column]))
 
 function toArchive(row: Row): Archive {
   return {
@@ -57,10 +57,7 @@ export function toSummary(archive: Archive): ArchiveSummary {
   }
 }
 
-export async function listArchives(
-  db: Client,
-  status: VerificationStatus,
-): Promise<Archive[]> {
+export async function listArchives(db: Client, status: VerificationStatus): Promise<Archive[]> {
   const result = await db.execute({
     sql: 'SELECT * FROM archives WHERE verification_status = ? ORDER BY created_at DESC',
     args: [status],
@@ -81,6 +78,8 @@ export async function findArchiveById(db: Client, id: string): Promise<Archive |
   return result.rows[0] ? toArchive(result.rows[0]) : null
 }
 
+export const insertRecording = (archiveId: string, { mime, data }: Recording) => insert('recordings', { archiveId, mime, data })
+
 export async function createContribution(
   db: Client,
   input: ContributionInput,
@@ -93,39 +92,17 @@ export async function createContribution(
 
   await db.batch(
     [
-      {
-        sql: `INSERT INTO archives (
-          id, slug, title, category, region, language, speech_lang, summary,
-          content_local, content_id, audio_url, source_name, recorded_year, license_type,
-          verification_status, contributor_name, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, 'id-ID', ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`,
-        args: [
-          id,
-          slug,
-          input.title,
-          input.category,
-          input.region,
-          input.language,
-          input.summary,
-          input.contentLocal,
-          input.contentId,
-          recording ? `/api/rekaman/${id}` : null,
-          input.sourceName,
-          input.recordedYear,
-          input.licenseType,
-          input.contributorName,
-          now,
-          now,
-        ],
-      },
-      ...(recording
-        ? [
-            {
-              sql: 'INSERT INTO recordings (archive_id, mime, data) VALUES (?, ?, ?)',
-              args: [id, recording.mime, recording.data],
-            },
-          ]
-        : []),
+      insert('archives', {
+        ...input,
+        id,
+        slug,
+        speechLang: 'id-ID',
+        audioUrl: recording ? `/api/rekaman/${id}` : null,
+        verificationStatus: 'pending',
+        createdAt: now,
+        updatedAt: now,
+      }),
+      ...(recording ? [insertRecording(id, recording)] : []),
     ],
     'write',
   )
@@ -138,7 +115,7 @@ const STATUS_BY_DECISION = {
   reject: 'rejected',
 } as const satisfies Record<ReviewInput['decision'], VerificationStatus>
 
-/** Mengembalikan false bila entri sudah diputuskan lebih dulu oleh kurator lain. */
+// Mengembalikan false bila entri sudah diputuskan lebih dulu oleh kurator lain.
 export async function reviewContribution(db: Client, input: ReviewInput): Promise<boolean> {
   const result = await db.execute({
     sql: `UPDATE archives SET

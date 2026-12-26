@@ -25,7 +25,6 @@ function paintCloth(name: string): THREE.CanvasTexture {
         context.fillRect(x - 8, y - 8, 16, 16)
       }
     }
-    // Tumpal di kedua ujung kain.
     for (let column = 0; column < 8; column += 1) {
       for (const [edge, tip] of [[0, 58], [512, 454]]) {
         context.beginPath()
@@ -89,7 +88,6 @@ export function createOndelOndel(): THREE.Group {
     }
     addMesh(group, new THREE.BoxGeometry(0.2, 0.06, 0.05), createToon({ color: '#a3202a' }), [x, 1.89, 0.37])
     addMesh(group, new THREE.CylinderGeometry(0.36, 0.41, 0.14, 18), gold, [x, 2.35, 0])
-    // Kembang kelapa di kepala.
     const colors = ['#d8394b', GOLD, '#3f8a55', '#d8527a']
     for (let index = 0; index < 9; index += 1) {
       const lean = (index - 4) * 0.2
@@ -204,7 +202,6 @@ export function createLembuswana(): THREE.Group {
   for (const z of [-1, 1]) {
     addMesh(group, new THREE.SphereGeometry(0.05, 8, 6), eye, [1.08, 2.12, z * 0.25])
     addMesh(group, new THREE.ConeGeometry(0.05, 0.28, 7), createToon({ color: '#ffffff' }), [1.15, 1.85, z * 0.18], [0, 0, -2.4])
-    // Sayapnya tiga lembar bulu bertumpuk.
     for (let feather = 0; feather < 3; feather += 1) {
       const wing = addMesh(group, new THREE.SphereGeometry(0.5, 12, 8), feather % 2 === 0 ? gold : red, [-0.25 - feather * 0.2, 1.95 + feather * 0.12, z * 0.42], [z * 0.3, 0, 0.75 + feather * 0.2])
       wing.scale.set(1.1 - feather * 0.15, 0.26, 0.1)
@@ -267,7 +264,6 @@ export function createMegalit(): THREE.Group {
   group.add(lean)
   const body = [[0, 0], [0.62, 0], [0.72, 0.6], [0.68, 1.4], [0.6, 2], [0.62, 2.4], [0.45, 2.85], [0, 3]].map(([x, y]) => new THREE.Vector2(x, y))
   addMesh(lean, new THREE.LatheGeometry(body, 20), stone, [0, -0.1, 0]).scale.z = 0.75
-  // Wajahnya besar: alis menyambung ke hidung, matanya bulat.
   addMesh(lean, new THREE.BoxGeometry(0.75, 0.08, 0.1), carved, [0, 2.42, 0.42])
   addMesh(lean, new THREE.BoxGeometry(0.13, 0.42, 0.14), carved, [0, 2.2, 0.45])
   for (const side of [-1, 1]) {
@@ -296,7 +292,6 @@ export function createSasi(): THREE.Group {
     addMesh(group, new THREE.CylinderGeometry(0.02, 0.02, 1.12, 5), rope, [side * 0.55, 1.42, 0], [0, 0, side * (Math.PI / 2 - 0.12)])
     for (const x of [0.3, 0.55, 0.8]) addMesh(group, new THREE.ConeGeometry(0.05, 0.4, 4), leaf, [side * x, 1.2, 0], [Math.PI, 0, 0])
   }
-  // Hasil laut yang dijaga.
   addMesh(group, new THREE.TorusGeometry(0.2, 0.1, 8, 16), createToon({ color: '#d98a6a' }), [-0.55, 0.1, 0.55], [Math.PI / 2, 0, 0])
   addMesh(group, new THREE.ConeGeometry(0.22, 0.42, 9), createToon({ color: '#f0d9c0' }), [0.6, 0.18, 0.55], [0.5, 0, 1.1])
   return group
@@ -320,7 +315,6 @@ export function createBisj(): THREE.Group {
     }
     for (const y of [0.35, 0.5]) addMesh(group, new THREE.TorusGeometry(0.175, 0.018, 5, 16), paint, [0, base + y, 0], [Math.PI / 2, 0, 0])
   }
-  // Sayap berukir yang menjulur dari sosok teratas.
   const wing = new THREE.Shape()
   wing.moveTo(0, 0)
   wing.quadraticCurveTo(0.6, 0.15, 1.05, 0.7)
