@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { NO_INK_LAYER, PALETTE } from '@/immersive/toolkit'
+import { CLOUD_LAYER, NO_INK_LAYER, PALETTE } from '@/immersive/toolkit'
 
 const COMPOSITE_FRAGMENT = `
   varying vec2 vUv;
@@ -79,18 +79,24 @@ export function createInkRenderer(renderer: THREE.WebGLRenderer) {
       composite.uniforms.uFar.value = camera.far
 
       camera.layers.enable(NO_INK_LAYER)
+      camera.layers.enable(CLOUD_LAYER)
       renderer.setRenderTarget(colorTarget)
       renderer.render(scene, camera)
 
       const { background } = scene
-      camera.layers.disable(NO_INK_LAYER)
+      camera.layers.set(0)
       scene.background = null
       scene.overrideMaterial = normalMaterial
       renderer.shadowMap.autoUpdate = false
       renderer.setRenderTarget(normalTarget)
       renderer.render(scene, camera)
-      renderer.shadowMap.autoUpdate = true
       scene.overrideMaterial = null
+      camera.layers.set(CLOUD_LAYER)
+      renderer.autoClear = false
+      renderer.render(scene, camera)
+      renderer.autoClear = true
+      camera.layers.set(0)
+      renderer.shadowMap.autoUpdate = true
       scene.background = background
 
       renderer.setRenderTarget(null)
