@@ -1,18 +1,19 @@
 import type { Metadata } from 'next'
 import { ContributionForm } from '@/components/ContributionForm'
+import { getText } from '@/lib/siteContent'
 
 export const metadata: Metadata = {
   title: 'Kontribusi',
   description: 'Kirim cerita, ungkapan, kriya, atau tradisi daerahmu ke koleksi Opus.',
 }
 
-export default function ContributionPage() {
+export default async function ContributionPage() {
+  const t = await getText()
   return (
     <div className="narrow-page">
-      <h1>Tambahkan satu bilah</h1>
+      <h1>{t('kontribusi.judul')}</h1>
       <p className="lead">
-        Kirim ungkapan, naskah, kriya, atau tradisi dari daerahmu. Kurator memeriksa sumber dan
-        terjemahannya sebelum terbit di koleksi.
+        {t('kontribusi.pengantar')}
       </p>
       <ContributionForm />
     </div>

@@ -2,13 +2,13 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { findBook } from '@/data/books'
+import { findBook } from '@/lib/books'
 import { getDatabase } from '@/lib/db'
 import { borrowBook, returnBook } from '@/lib/loans'
 import { getReader } from '@/lib/readerSession'
 
 export async function borrow(formData: FormData): Promise<void> {
-  const book = findBook(String(formData.get('slug')))
+  const book = await findBook(await getDatabase(), String(formData.get('slug')))
   if (!book) redirect('/perpustakaan')
 
   const reader = await getReader()

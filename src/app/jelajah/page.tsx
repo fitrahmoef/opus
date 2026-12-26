@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { ExplorationLoader } from '@/components/immersive/ExplorationLoader'
 import { STATIONS } from '@/immersive/stations'
+import { imageUrl } from '@/lib/images'
+import { listMapAssets } from '@/lib/mapAssets'
+import { loadSiteContent } from '@/lib/siteContent'
 import { listArchives } from '@/lib/archives'
 import { getDatabase } from '@/lib/db'
 import { findNarration } from '@/lib/narration'
@@ -12,7 +15,19 @@ export const metadata: Metadata = {
 }
 
 export default async function ExplorationPage() {
-  const archives = await listArchives(await getDatabase(), 'verified')
+  const db = await getDatabase()
+  const [archives, assets, { images }] = await Promise.all([
+    listArchives(db, 'verified'),
+    listMapAssets(db),
+    loadSiteContent(),
+  ])
+  const publishedSlugs = new Set(archives.map(({ slug }) => slug))
+  const placedAssets = assets.map((asset) => ({
+    ...asset,
+    // Arsip terkait bisa saja sudah ditarik dari katalog.
+    archiveSlug: asset.archiveSlug && publishedSlugs.has(asset.archiveSlug) ? asset.archiveSlug : null,
+    image: imageUrl(images, `peta/${asset.id}`),
+  }))
   const texts = Object.fromEntries(
     archives
       .filter((archive) => STATIONS.some((station) => station.slug === archive.slug))
@@ -22,5 +37,5 @@ export default async function ExplorationPage() {
         return [slug, { title, summary, language, speechLang, contentLocal, files }]
       }),
   )
-  return <ExplorationLoader texts={texts} />
+  return <ExplorationLoader texts={texts} assets={placedAssets} />
 }

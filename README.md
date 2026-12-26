@@ -86,6 +86,10 @@ Semua umur bisa bertanya, termasuk soal Opus sendiri. Secara bawaan jawabannya d
 
 Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu memantau statusnya. Kurator menyunting, menyetujui, atau menolak dengan catatan. Panelnya juga memuat ringkasan angka, sebaran arsip per provinsi, dan tombol untuk menarik kiriman yang sudah terbit. Hanya entri berstatus `verified` yang tampil di katalog.
 
+### Situs diurus dari panel kurator
+
+Setelah masuk dengan nama pengguna dan kata sandi, kurator bisa menambah, mengubah, dan menghapus arsip serta buku, mengganti tulisan, warna, logo, dan motif, juga menaruh aset budaya baru di planet. Ada 14 bentuk 3D, dari rumah gadang sampai perahu pinisi, dan papan bergambar untuk aset yang bentuknya belum tersedia.
+
 <img src="docs/gambar/kontribusi.jpg" alt="Formulir kontribusi" width="100%">
 
 ### Nyaman di ponsel
@@ -105,6 +109,10 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
 | `/kontribusi` | Formulir kiriman warga dan perekam suara |
 | `/kurator` | Antrean pemeriksaan kiriman, ringkasan angka, dan sebaran per provinsi |
+| `/kurator/arsip`, `/kurator/buku` | Tambah, ubah, dan hapus arsip atau buku |
+| `/kurator/peta` | Aset budaya tambahan di planet |
+| `/kurator/tampilan` | Tulisan, warna, dan gambar situs |
+| `/kurator/akun` | Akun kurator |
 | `/privasi` | Data yang disimpan dan cara menghapusnya |
 
 ## Tech stack
@@ -166,7 +174,8 @@ Buka http://localhost:3000. Tabel dan 40 arsip awal dari 38 provinsi dibuat otom
 
 | Variabel di `.env.local` | Keterangan |
 | --- | --- |
-| `CURATOR_PASSCODE` | Kata sandi masuk kurator |
+| `CURATOR_USERNAME` | Nama pengguna kurator utama, bawaannya `kurator` |
+| `CURATOR_PASSCODE` | Kata sandi kurator utama. Kurator lain ditambahkan dari panel |
 | `SESSION_SECRET` | Minimal 32 karakter acak. Perintah pembuatnya ada di `.env.example` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Opsional. Tombol masuk Google muncul bila keduanya terisi |
 | `GEMINI_API_KEY` | Opsional. Kunci dari [Google AI Studio](https://aistudio.google.com/apikey) untuk Tanya Harimau. Perlu `SESSION_SECRET` juga |

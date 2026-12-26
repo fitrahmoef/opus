@@ -2,12 +2,15 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useText } from '@/components/SiteContent'
+import { AssetPanel } from '@/components/immersive/AssetPanel'
 import { Joystick } from '@/components/immersive/Joystick'
 import { StationPanel } from '@/components/immersive/StationPanel'
 import { useStoredSlugs } from '@/components/useStoredSlugs'
 import { createSoundscape, type Soundscape } from '@/immersive/soundscape'
 import { createStage, type Stage } from '@/immersive/stage'
 import { STATIONS, stepStation } from '@/immersive/stations'
+import type { PlacedAsset } from '@/lib/mapPlaces'
 import type { Archive } from '@/lib/types'
 
 export type StationText = Pick<Archive, 'title' | 'summary' | 'language' | 'speechLang' | 'contentLocal'> & {
@@ -19,7 +22,13 @@ const TOUR_ACTION_MS = 2500
 const TOUR_LEAVE_MS = 9000
 const SCRIPT_SAMPLE = 'ꦲꦤꦕꦫꦏ'
 
-export function Exploration({ texts }: { texts: StationTexts }) {
+interface ExplorationProps {
+  texts: StationTexts
+  assets: PlacedAsset[]
+}
+
+export function Exploration({ texts, assets }: ExplorationProps) {
+  const t = useText()
   const containerRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<Stage | null>(null)
   const soundRef = useRef<Soundscape | null>(null)
@@ -27,6 +36,7 @@ export function Exploration({ texts }: { texts: StationTexts }) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'unsupported'>('loading')
   const [hasEntered, setHasEntered] = useState(false)
   const [near, setNear] = useState<number | null>(null)
+  const [nearAsset, setNearAsset] = useState<number | null>(null)
   const [touchedSlug, setTouchedSlug] = useState<string | null>(null)
   const [tourStop, setTourStop] = useState<number | null>(null)
   const [isMuted, setIsMuted] = useState(false)
@@ -65,6 +75,8 @@ export function Exploration({ texts }: { texts: StationTexts }) {
             setNear(index)
             setTouchedSlug(null)
           },
+          onNearAsset: setNearAsset,
+          assets,
           onInteract: collect,
           onTakeover: () => setTourStop(null),
         })
@@ -83,7 +95,7 @@ export function Exploration({ texts }: { texts: StationTexts }) {
       soundRef.current?.dispose()
       soundRef.current = null
     }
-  }, [collect])
+  }, [collect, assets])
 
   useEffect(() => {
     if (tourStop !== null) stageRef.current?.travelTo(tourStop)
@@ -124,12 +136,12 @@ export function Exploration({ texts }: { texts: StationTexts }) {
   if (status === 'unsupported') {
     return (
       <div className="narrow-page">
-        <h1>Planet 3D tidak bisa dibuka di sini</h1>
-        <p className="lead">Peramban ini tidak menyediakan WebGL. Ketujuh arsipnya tetap bisa dibaca.</p>
+        <h1>{t('jelajah.tanpa3dJudul')}</h1>
+        <p className="lead">{t('jelajah.tanpa3dIsi')}</p>
         <ul className="stage-fallback">
-          {STATIONS.map(({ slug, label }) => (
+          {STATIONS.filter(({ slug }) => texts[slug]).map(({ slug }) => (
             <li key={slug}>
-              <Link href={`/arsip/${slug}`}>{texts[slug]?.title ?? label}</Link>
+              <Link href={`/arsip/${slug}`}>{texts[slug].title}</Link>
             </li>
           ))}
         </ul>
@@ -142,21 +154,20 @@ export function Exploration({ texts }: { texts: StationTexts }) {
   return (
     <section className="stage" aria-label="Planet Nusantara 3D">
       <div ref={containerRef} className="stage-canvas" aria-hidden="true" />
-      {status === 'loading' && <p className="stage-loading">Menyiapkan planet...</p>}
+      {status === 'loading' && <p className="stage-loading">{t('jelajah.memuat')}</p>}
 
       {status === 'ready' && !hasEntered && (
         <div className="stage-intro">
-          <h1>Nusantara dalam satu planet</h1>
+          <h1>{t('jelajah.judul')}</h1>
           <p>
-            Tujuh bilah lontar tersebar dari Sumatra sampai Papua. Berjalan dan berlayarlah, lalu sentuh
-            pamerannya untuk mengumpulkan semuanya. Harimau Opus ikut menemani.
+            {t('jelajah.pengantar')}
           </p>
           <div className="actions">
             <button type="button" className="button button-light" onClick={() => enter(false)}>
-              Mulai berjalan
+              {t('jelajah.mulai')}
             </button>
             <button type="button" className="button button-ghost" onClick={() => enter(true)}>
-              Tonton tur otomatis
+              {t('jelajah.tonton')}
             </button>
           </div>
         </div>
@@ -166,7 +177,7 @@ export function Exploration({ texts }: { texts: StationTexts }) {
         <>
           <div className="stage-tools">
             <p role="status">
-              {collectedCount} dari {total} bilah
+              {t('jelajah.bilah', { didapat: collectedCount, semua: total })}
             </p>
             <button
               type="button"
@@ -174,10 +185,10 @@ export function Exploration({ texts }: { texts: StationTexts }) {
               aria-pressed={isTouring}
               onClick={() => setTourStop(isTouring ? null : (near ?? 0))}
             >
-              {isTouring ? 'Hentikan tur' : 'Tur otomatis'}
+              {isTouring ? t('jelajah.hentikanTur') : t('jelajah.tur')}
             </button>
             <button type="button" className="button button-ghost" onClick={toggleSound}>
-              {isMuted ? 'Nyalakan suara' : 'Matikan suara'}
+              {isMuted ? t('jelajah.suaraNyala') : t('jelajah.suaraMati')}
             </button>
           </div>
 
@@ -186,7 +197,7 @@ export function Exploration({ texts }: { texts: StationTexts }) {
             {station !== null && near !== null ? (
               <StationPanel
                 key={station.slug}
-                station={station}
+                slug={station.slug}
                 text={texts[station.slug]}
                 hasTouched={touchedSlug === station.slug}
                 isComplete={collectedCount === total}
@@ -197,17 +208,18 @@ export function Exploration({ texts }: { texts: StationTexts }) {
                 }}
                 onStep={(step) => travelTo(stepStation(near, step, total))}
               />
+            ) : nearAsset !== null ? (
+              <AssetPanel key={assets[nearAsset].id} asset={assets[nearAsset]} />
             ) : (
               <p className="stage-controls">
-                <span className="for-keyboard">Jalan dengan tombol panah atau WASD.</span>
-                <span className="for-touch">Jalan dengan joystick.</span> Bisa juga ketuk tanah. Geser untuk
-                melihat sekeliling.
+                <span className="for-keyboard">{t('jelajah.petunjukLaptop')}</span>
+                <span className="for-touch">{t('jelajah.petunjukPonsel')}</span> {t('jelajah.petunjukLain')}
               </p>
             )}
           </div>
 
           <nav className="stage-stops" aria-label="Pameran">
-            {STATIONS.map(({ slug, label }, index) => (
+            {STATIONS.map(({ slug }, index) => (
               <button
                 key={slug}
                 type="button"
@@ -215,8 +227,21 @@ export function Exploration({ texts }: { texts: StationTexts }) {
                 data-collected={collected.includes(slug)}
                 onClick={() => travelTo(index)}
               >
-                {label}
+                {t(`pameran.${slug}.label`)}
                 {collected.includes(slug) && <span className="visually-hidden"> (sudah didapat)</span>}
+              </button>
+            ))}
+            {assets.map(({ id, name }, index) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={index === nearAsset ? 'step' : undefined}
+                onClick={() => {
+                  setTourStop(null)
+                  stageRef.current?.travelToAsset(index)
+                }}
+              >
+                {name}
               </button>
             ))}
           </nav>

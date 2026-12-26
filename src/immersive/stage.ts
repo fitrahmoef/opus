@@ -6,10 +6,19 @@ import { createPlayer } from '@/immersive/world/figure'
 import { createInkRenderer } from '@/immersive/world/ink'
 import { createIslands } from '@/immersive/world/islands'
 import { createPlanet } from '@/immersive/world/planet'
-import { groundRadius, PLANET_RADIUS, SEA_RADIUS, shoreDistance } from '@/immersive/world/terrain'
+import {
+  groundRadius,
+  PLANET_RADIUS,
+  SEA_RADIUS,
+  setAssetCourts,
+  shoreDistance,
+  toDirection,
+} from '@/immersive/world/terrain'
 import { createWalker } from '@/immersive/world/walker'
+import type { PlacedAsset } from '@/lib/mapPlaces'
 
 const NEAR_DISTANCE = 4.2
+const NEAR_ASSET_DISTANCE = 3.3
 const DRAG_TOLERANCE_PX = 6
 const WIDE_LAYOUT_PX = 800
 const ORBIT_DISTANCE = 69
@@ -21,9 +30,12 @@ type CameraMode = 'orbit' | 'follow' | 'focus'
 export interface StageOptions {
   scriptFont: string
   prefersReducedMotion: boolean
+  /** Aset budaya yang ditambahkan kurator. */
+  assets: readonly PlacedAsset[]
   playNote: (frequency: number) => void
   /** Pemain masuk atau keluar dari sekitar sebuah pameran. */
   onNear: (index: number | null) => void
+  onNearAsset: (index: number | null) => void
   onInteract: (index: number) => void
   /** Pemain mengambil kendali sendiri lewat tombol atau ketukan. */
   onTakeover: () => void
@@ -32,6 +44,7 @@ export interface StageOptions {
 export interface Stage {
   enter: () => void
   travelTo: (index: number) => void
+  travelToAsset: (index: number) => void
   interact: (index: number) => void
   steer: (sideways: number, forward: number) => void
   dispose: () => void
@@ -66,8 +79,15 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   const scene = new THREE.Scene()
   scene.background = new THREE.Color('#2f3f96')
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 160)
-  const { group: islandGroup, islands, obstacles, buildings } = createIslands(options.scriptFont, options.playNote)
-  const planet = createPlanet(islands.map((island) => island.direction))
+  setAssetCourts(options.assets.map(({ east, north }) => toDirection([east, north])))
+  const {
+    group: islandGroup,
+    islands,
+    assetPlaces,
+    obstacles,
+    buildings,
+  } = createIslands(options.scriptFont, options.playNote, options.assets)
+  const planet = createPlanet([...islands, ...assetPlaces].map(({ direction }) => direction))
   const player = createPlayer()
   const companion = createCompanion(obstacles)
   const walker = createWalker(islands[0].standing, obstacles)
@@ -83,6 +103,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
 
   let mode: CameraMode = 'orbit'
   let near: number | null = null
+  let nearAsset: number | null = null
   let blend = 1
   let blendSeconds = 1
   let blendOrigin: View | null = null
@@ -152,7 +173,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
       camera.quaternion.copy(target.rotation)
     }
 
-    const isPanelOpen = mode !== 'orbit' && near !== null
+    const isPanelOpen = mode !== 'orbit' && (near !== null || nearAsset !== null)
     const nextShift = approach(panelShift, isPanelOpen ? 1 : 0, 4, delta)
     if (Math.abs(nextShift - panelShift) > 0.0005) {
       panelShift = nextShift
@@ -187,12 +208,22 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
     updateProjection()
   }
 
+  function findNear(places: readonly { direction: THREE.Vector3 }[], reachable: number): number | null {
+    const index = places.findIndex(({ direction }) => walker.position.angleTo(direction) * PLANET_RADIUS < reachable)
+    return index === -1 ? null : index
+  }
+
   function updateNear() {
-    const next = islands.findIndex((island) => walker.position.angleTo(island.direction) * PLANET_RADIUS < NEAR_DISTANCE)
-    const nextNear = next === -1 ? null : next
-    if (nextNear === near) return
-    near = nextNear
-    options.onNear(near)
+    const nextNear = findNear(islands, NEAR_DISTANCE)
+    const nextAsset = nextNear === null ? findNear(assetPlaces, NEAR_ASSET_DISTANCE) : null
+    if (nextNear !== near) {
+      near = nextNear
+      options.onNear(near)
+    }
+    if (nextAsset !== nearAsset) {
+      nearAsset = nextAsset
+      options.onNearAsset(nearAsset)
+    }
   }
 
   function updatePlayer(delta: number) {
@@ -204,14 +235,15 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
     const wasTraveling = walker.isTraveling()
     const isMoving = walker.update({ steer, pace: steering.getPace() }, delta)
     if (mode !== 'orbit') updateNear()
-    if (wasTraveling && !walker.isTraveling() && near !== null) walker.face(islands[near].direction)
+    const spot = near !== null ? islands[near] : nearAsset !== null ? assetPlaces[nearAsset] : null
+    if (wasTraveling && !walker.isTraveling() && spot) walker.face(spot.direction)
 
     // Kamera perlahan berputar ke belakang pemain, kecuali saat pemain memutarnya sendiri.
     cameraHeading.addScaledVector(walker.position, -cameraHeading.dot(walker.position)).normalize()
     // Berjalan mundur tidak memutar kamera, supaya arah tombolnya tetap sama.
     const isBackingUp = steer !== null && steer.dot(cameraHeading) < -0.1
     const pull = isBackingUp ? 0 : steer ? 0.9 : 2.2
-    if (isMoving || near !== null) {
+    if (isMoving || spot) {
       cameraHeading
         .lerp(walker.facing, steering.isLooking() ? 0 : 1 - Math.exp(-pull * delta))
         .addScaledVector(walker.position, -cameraHeading.dot(walker.position))
@@ -273,9 +305,8 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
     return owner ? { index: owner.userData.station as number, object: hit.object } : null
   }
 
-  function travelTo(index: number) {
+  function goTo({ standing, direction }: { standing: THREE.Vector3; direction: THREE.Vector3 }) {
     setMode('follow')
-    const { standing, direction } = islands[index]
     if (options.prefersReducedMotion) {
       walker.teleport(standing, direction)
       cameraHeading.copy(walker.facing)
@@ -327,7 +358,7 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
       interact(picked.index, picked.object)
       options.onInteract(picked.index)
     } else if (picked) {
-      travelTo(picked.index)
+      goTo(islands[picked.index])
     } else {
       const ground = raycaster.ray.intersectSphere(planetSphere, new THREE.Vector3())
       if (!ground) return
@@ -371,7 +402,8 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
       setMode('follow')
       updateProjection()
     },
-    travelTo,
+    travelTo: (index) => goTo(islands[index]),
+    travelToAsset: (index) => goTo(assetPlaces[index]),
     interact: (index) => interact(index),
     steer: steering.setStick,
     dispose: () => {

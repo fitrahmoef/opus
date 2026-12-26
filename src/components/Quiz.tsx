@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { useText } from '@/components/SiteContent'
 import { pairLines, splitLines } from '@/lib/text'
 import type { QuizQuestion } from '@/lib/types'
 
@@ -14,6 +15,7 @@ interface QuizProps {
 }
 
 export function Quiz({ slug, summary, contentLocal, contentId, questions }: QuizProps) {
+  const t = useText()
   const [hasStarted, setHasStarted] = useState(false)
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
@@ -29,7 +31,7 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
     return (
       <section className="quiz">
         <p>{summary}</p>
-        <h2>Baca dulu</h2>
+        <h2>{t('kuis.bacaDulu')}</h2>
         <ul className="quiz-reading">
           {pairs
             ? pairs.map(({ local, indonesian }, index) => (
@@ -40,7 +42,7 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
             : splitLines(contentId).map((line, index) => <li key={index}>{line}</li>)}
         </ul>
         <button type="button" className="button" onClick={() => setHasStarted(true)}>
-          Mulai {questions.length} soal
+          {t('kuis.mulai', { jumlah: questions.length })}
         </button>
       </section>
     )
@@ -51,33 +53,33 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
     return (
       <section className="quiz">
         <h2 tabIndex={-1} ref={(node) => node?.focus()}>
-          Benar {score} dari {questions.length} soal
+          {t('kuis.skor', { benar: score, jumlah: questions.length })}
         </h2>
         <p>
           {score === questions.length
-            ? 'Semua tepat. Lanjutkan ke arsip lain.'
-            : 'Cek lagi jawaban di bawah, lalu coba sekali lagi.'}
+            ? t('kuis.semuaBenar')
+            : t('kuis.adaSalah')}
         </p>
         <ol className="quiz-review">
           {questions.map((item, index) => (
             <li key={item.question}>
               <p>{item.question}</p>
-              {answers[index] !== item.answerIndex && <p>Jawabanmu: {item.options[answers[index]]}</p>}
+              {answers[index] !== item.answerIndex && <p>{t('kuis.jawabanmu', { jawaban: item.options[answers[index]] })}</p>}
               <p>
-                <strong>Jawaban benar: {item.options[item.answerIndex]}</strong>
+                <strong>{t('kuis.jawabanBenar', { jawaban: item.options[item.answerIndex] })}</strong>
               </p>
             </li>
           ))}
         </ol>
         <div className="actions">
           <button type="button" className="button" onClick={restart}>
-            Ulangi kuis
+            {t('kuis.ulangi')}
           </button>
           <Link className="button button-outline" href={`/arsip/${slug}`}>
-            Baca arsip
+            {t('kuis.bacaArsip')}
           </Link>
           <Link className="button button-outline" href="/">
-            Lihat koleksi
+            {t('kuis.lihatKoleksi')}
           </Link>
         </div>
       </section>
@@ -91,7 +93,7 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
   return (
     <section className="quiz">
       <p>
-        Soal {step + 1} dari {questions.length}
+        {t('kuis.soal', { nomor: step + 1, jumlah: questions.length })}
       </p>
       <progress value={step + (hasAnswered ? 1 : 0)} max={questions.length} aria-label="Kemajuan kuis" />
       <h2 key={step} tabIndex={-1} ref={(node) => node?.focus()}>
@@ -119,7 +121,7 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
       <div role="status">{hasAnswered && <p className="quiz-explanation">{explanation}</p>}</div>
       {hasAnswered && (
         <button type="button" className="button" onClick={() => setStep(step + 1)}>
-          {step + 1 === questions.length ? 'Lihat hasil' : 'Soal berikutnya'}
+          {step + 1 === questions.length ? t('kuis.lihatHasil') : t('kuis.berikutnya')}
         </button>
       )}
     </section>

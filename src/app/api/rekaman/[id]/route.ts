@@ -1,6 +1,6 @@
 import { findArchiveById, findRecording } from '@/lib/archives'
+import { getCurator } from '@/lib/curatorSession'
 import { getDatabase } from '@/lib/db'
-import { isCurator } from '@/lib/session'
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -8,7 +8,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const archive = await findArchiveById(db, id)
 
   // Rekaman yang belum disetujui hanya boleh didengar kurator.
-  const isAllowed = archive?.verificationStatus === 'verified' || (await isCurator())
+  const isAllowed = archive?.verificationStatus === 'verified' || (await getCurator()) !== null
   const recording = archive && isAllowed ? await findRecording(db, id) : null
   if (!recording) return new Response('Rekaman tidak ditemukan', { status: 404 })
 

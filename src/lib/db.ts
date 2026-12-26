@@ -55,6 +55,39 @@ const SCHEMA = [
     due_at INTEGER NOT NULL,
     PRIMARY KEY (reader_id, book_slug)
   )`,
+  `CREATE TABLE IF NOT EXISTS curators (
+    id TEXT PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  )`,
+  // Arsip bawaan yang dihapus kurator dicatat, supaya tidak ditanam lagi saat server menyala.
+  `CREATE TABLE IF NOT EXISTS removed_seeds (id TEXT PRIMARY KEY)`,
+  `CREATE TABLE IF NOT EXISTS book_edits (
+    slug TEXT PRIMARY KEY,
+    data TEXT,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS site_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS images (
+    owner TEXT PRIMARY KEY,
+    version TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    data BLOB NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS map_assets (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL,
+    model TEXT NOT NULL,
+    east REAL NOT NULL,
+    north REAL NOT NULL,
+    archive_slug TEXT,
+    created_at TEXT NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS ask_usage (
     id TEXT PRIMARY KEY,
     uses INTEGER NOT NULL,
@@ -87,7 +120,8 @@ export async function prepareDatabase(client: Client): Promise<Client> {
           id, slug, title, category, region, language, speech_lang, script, summary,
           content_local, content_id, source_name, source_url, recorded_year, license_type,
           verification_status, quiz, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'verified', ?, ?, ?)`,
+        ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'verified', ?, ?, ?
+        WHERE NOT EXISTS (SELECT 1 FROM removed_seeds WHERE id = ?)`,
         args: [
           `seed-${entry.slug}`,
           entry.slug,
@@ -107,6 +141,7 @@ export async function prepareDatabase(client: Client): Promise<Client> {
           JSON.stringify(entry.quiz),
           createdAt,
           createdAt,
+          `seed-${entry.slug}`,
         ],
       }
     }),
@@ -116,7 +151,7 @@ export async function prepareDatabase(client: Client): Promise<Client> {
   // Basis data lama menyimpan beberapa arsip awal tanpa tautan sumber.
   await client.batch(
     SEED_ARCHIVES.map(({ slug, sourceName, sourceUrl }) => ({
-      sql: 'UPDATE archives SET source_name = ?, source_url = ? WHERE id = ? AND source_url IS NULL',
+      sql: 'UPDATE archives SET source_name = ?, source_url = ? WHERE id = ? AND source_url IS NULL AND updated_at = created_at',
       args: [sourceName, sourceUrl, `seed-${slug}`],
     })),
     'write',

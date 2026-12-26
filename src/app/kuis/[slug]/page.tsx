@@ -6,6 +6,7 @@ import { Quiz } from '@/components/Quiz'
 import { findVerifiedArchive } from '@/lib/archives'
 import { CATEGORY_CLASS } from '@/lib/category'
 import { getDatabase } from '@/lib/db'
+import { getText } from '@/lib/siteContent'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,13 +22,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function QuizPage({ params }: PageProps) {
+  const t = await getText()
   const archive = await loadArchive((await params).slug)
   if (!archive) notFound()
 
   return (
     <div className={`narrow-page ${CATEGORY_CLASS[archive.category]}`}>
       <Link href={`/arsip/${archive.slug}`} className="back-link">
-        Kembali ke arsip
+        {t('kuis.kembali')}
       </Link>
       <h1>{archive.title}</h1>
       {archive.quiz.length > 0 ? (
@@ -39,7 +41,7 @@ export default async function QuizPage({ params }: PageProps) {
           questions={archive.quiz}
         />
       ) : (
-        <p>Arsip ini belum punya kuis. Bacaannya tetap bisa dibuka.</p>
+        <p>{t('kuis.kosong')}</p>
       )}
     </div>
   )

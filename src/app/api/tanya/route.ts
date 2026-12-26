@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { BOOKS } from '@/data/books'
 import { listArchives } from '@/lib/archives'
 import { answerFromSearch, askModel, askSchema, getModelConfig, takeAskQuota } from '@/lib/ask'
 import { searchPassages, toPassages } from '@/lib/askSearch'
+import { listBooks } from '@/lib/books'
 import { getDatabase } from '@/lib/db'
 import { getSessionSecret } from '@/lib/session'
 
@@ -16,7 +16,8 @@ export async function POST(request: NextRequest) {
 
   const input = parsed.data
   const db = await getDatabase()
-  const passages = searchPassages(toPassages(await listArchives(db, 'verified'), BOOKS), input.question, {
+  const [archives, books] = await Promise.all([listArchives(db, 'verified'), listBooks(db)])
+  const passages = searchPassages(toPassages(archives, books), input.question, {
     previousQuestion: input.history.findLast(({ role }) => role === 'user')?.text,
     currentPath: input.currentPath,
   })

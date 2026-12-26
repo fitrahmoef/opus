@@ -1,5 +1,7 @@
 import type { StationSlug } from '@/immersive/stations'
 
+export const PLANET_RADIUS = 20
+
 /** Titik di peta datar Mercator, dalam radian: [ke timur, ke utara]. */
 export type MapPoint = readonly [east: number, north: number]
 

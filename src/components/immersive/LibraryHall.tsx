@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { borrow } from '@/app/buku/actions'
+import { useText } from '@/components/SiteContent'
 import { Joystick } from '@/components/immersive/Joystick'
 import { createLibraryStage, type LibraryStage } from '@/immersive/library/stage'
 import type { BookCard } from '@/lib/bookTypes'
@@ -14,6 +15,7 @@ export interface LibraryHallProps {
 }
 
 export function LibraryHall({ shelves, loanedSlugs, isSignedIn }: LibraryHallProps) {
+  const t = useText()
   const containerRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<LibraryStage | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'unsupported'>('loading')
@@ -85,7 +87,7 @@ export function LibraryHall({ shelves, loanedSlugs, isSignedIn }: LibraryHallPro
   return (
     <section className="stage library-stage" aria-label="Ruang perpustakaan 3D">
       <div ref={containerRef} className="stage-canvas" aria-hidden="true" />
-      {status === 'loading' && <p className="stage-loading">Menata buku di rak...</p>}
+      {status === 'loading' && <p className="stage-loading">{t('perpustakaan.memuat')}</p>}
 
       {status === 'ready' && !book && (
         <div className="stage-dock">
@@ -93,21 +95,19 @@ export function LibraryHall({ shelves, loanedSlugs, isSignedIn }: LibraryHallPro
           <div className="stage-controls">
             {shelf !== null ? (
               <p role="status">
-                Rak {shelves[shelf].name}, {shelves[shelf].books.length} buku. Ketuk sampul untuk
-                mengambilnya.
+                {t('perpustakaan.diRak', { rak: shelves[shelf].name, jumlah: shelves[shelf].books.length })}
               </p>
             ) : isWalking && nearShelf !== null ? (
               <>
-                <p role="status">Kamu di depan rak {shelves[nearShelf].name}.</p>
+                <p role="status">{t('perpustakaan.dekatRak', { rak: shelves[nearShelf].name })}</p>
                 <button type="button" className="button button-light" onClick={() => goTo(nearShelf)}>
-                  Lihat bukunya<span className="for-keyboard"> (E)</span>
+                  {t('perpustakaan.lihatBuku')}<span className="for-keyboard"> (E)</span>
                 </button>
               </>
             ) : (
               <p>
-                <span className="for-keyboard">Jalan dengan tombol panah atau WASD.</span>
-                <span className="for-touch">Jalan dengan joystick.</span> Bisa juga ketuk lantai atau pilih
-                rak.
+                <span className="for-keyboard">{t('perpustakaan.petunjukLaptop')}</span>
+                <span className="for-touch">{t('perpustakaan.petunjukPonsel')}</span> {t('perpustakaan.petunjukLain')}
               </p>
             )}
           </div>
@@ -122,27 +122,27 @@ export function LibraryHall({ shelves, loanedSlugs, isSignedIn }: LibraryHallPro
               {book.genre} dari {book.province}
             </p>
             <p>{book.summary}</p>
-            {!isSignedIn && <p className="library-note">Meminjam perlu masuk ke akun dulu.</p>}
+            {!isSignedIn && <p className="library-note">{t('perpustakaan.perluMasuk')}</p>}
             <div className="actions">
               {loanedSlugs.includes(book.slug) ? (
                 <Link className="button" href={`/buku/${book.slug}`}>
-                  Lanjut membaca
+                  {t('perpustakaan.lanjut')}
                 </Link>
               ) : (
                 <>
                   <form action={borrow}>
                     <input type="hidden" name="slug" value={book.slug} />
-                    <button className="button">Pinjam</button>
+                    <button className="button">{t('perpustakaan.pinjam')}</button>
                   </form>
                   <Link className="button button-outline" href={`/buku/${book.slug}`}>
-                    Baca bab pertama
+                    {t('perpustakaan.babPertama')}
                   </Link>
                 </>
               )}
             </div>
             <div className="stage-steps">
               <button type="button" onClick={putBack}>
-                Kembalikan ke rak
+                {t('perpustakaan.keRak')}
               </button>
             </div>
           </div>
@@ -155,7 +155,7 @@ export function LibraryHall({ shelves, loanedSlugs, isSignedIn }: LibraryHallPro
           aria-current={shelf === null && !isWalking ? 'step' : undefined}
           onClick={() => goTo(null)}
         >
-          Seluruh ruang
+          {t('perpustakaan.seluruhRuang')}
         </button>
         {shelves.map(({ name }, index) => (
           <button

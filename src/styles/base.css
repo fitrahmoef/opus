@@ -20,19 +20,19 @@
 
 .cat-naskah {
   --warna: var(--naskah);
-  --motif: url('/motif/kawung.svg');
+  --motif: var(--motif-naskah, url('/motif/kawung.svg'));
 }
 .cat-bahasa {
   --warna: var(--bahasa);
-  --motif: url('/motif/mega.svg');
+  --motif: var(--motif-bahasa, url('/motif/mega.svg'));
 }
 .cat-kriya {
   --warna: var(--kriya);
-  --motif: url('/motif/parang.svg');
+  --motif: var(--motif-kriya, url('/motif/parang.svg'));
 }
 .cat-tradisi {
   --warna: var(--tradisi);
-  --motif: url('/motif/tumpal.svg');
+  --motif: var(--motif-tradisi, url('/motif/tumpal.svg'));
 }
 
 *,

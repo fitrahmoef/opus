@@ -4,14 +4,14 @@ import { CATEGORIES } from '@/lib/types'
 export const MAX_RECORDING_BYTES = 2 * 1024 * 1024
 export const LICENSES = ['Domain publik', 'CC BY 4.0', 'CC BY-SA 4.0', 'CC BY-NC 4.0'] as const
 
-const requiredText = (label: string, min: number, max: number) =>
+export const requiredText = (label: string, min: number, max: number) =>
   z
     .string()
     .trim()
     .min(min, `${label} minimal ${min} karakter.`)
     .max(max, `${label} maksimal ${max} karakter.`)
 
-const optionalText = (max: number) =>
+export const optionalText = (max: number) =>
   z
     .string()
     .trim()

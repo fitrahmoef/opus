@@ -1,23 +1,26 @@
 import { MathUtils, Vector3 } from 'three'
 import { STATIONS, type StationSlug } from '@/immersive/stations'
-import { COASTLINES, STATION_PLACES, type MapPoint } from '@/immersive/world/nusantara'
+import { COASTLINES, PLANET_RADIUS, STATION_PLACES, type MapPoint } from '@/immersive/world/nusantara'
 
-export const PLANET_RADIUS = 20
+export { PLANET_RADIUS }
 export const SEA_RADIUS = PLANET_RADIUS - 0.2
 const SEABED_DEPTH = 0.7
 
 /** Halaman pameran selalu daratan, walau pantai aslinya lebih sempit. */
 const COURT_ANGLE = 3.8 / PLANET_RADIUS
+/** Aset tambahan cukup halaman kecil, jadi bisa ditaruh di pulau sempit atau di laut. */
+const ASSET_COURT_ANGLE = 3.3 / PLANET_RADIUS
 /** Lebih jauh dari ini ke pantai tidak perlu dihitung. */
 const FAR_SHORE = 0.18
 /** Di atas lintang ini (radian) hanya ada laut, jadi tidak dihitung. */
 const POLAR_LATITUDE = 1.2
+const NEAR_COURT = Math.cos(COURT_ANGLE + FAR_SHORE)
 const GRID = { columns: 512, rows: 256 }
 const FULL_TURN = Math.PI * 2
 
 export const REGIONS = Object.keys(COASTLINES)
 
-function toDirection([east, north]: MapPoint): Vector3 {
+export function toDirection([east, north]: MapPoint): Vector3 {
   const latitude = 2 * Math.atan(Math.exp(north)) - Math.PI / 2
   const spread = Math.cos(latitude)
   return new Vector3(spread * Math.sin(east), Math.sin(latitude), spread * Math.cos(east))
@@ -27,7 +30,13 @@ export function stationDirection(slug: StationSlug): Vector3 {
   return toDirection(STATION_PLACES[slug])
 }
 
-const courts = STATIONS.map(({ slug }) => stationDirection(slug))
+interface Court {
+  center: Vector3
+  angle: number
+}
+
+const stationCourts: Court[] = STATIONS.map(({ slug }) => ({ center: stationDirection(slug), angle: COURT_ANGLE }))
+let courts = stationCourts
 
 const longitudeAt = (column: number) => (column / GRID.columns - 0.5) * FULL_TURN
 const columnAt = (longitude: number) => (longitude / FULL_TURN + 0.5) * GRID.columns
@@ -50,16 +59,16 @@ function fillInside(points: readonly MapPoint[], y: number, mark: (column: numbe
 /** Menggabungkan halaman setiap pameran ke daratan. */
 function addCourts(shores: Float32Array) {
   const { columns, rows } = GRID
-  const farthest = Math.cos(COURT_ANGLE + FAR_SHORE)
   const direction = new Vector3()
   for (let cell = 0; cell < shores.length; cell += 1) {
     const latitude = ((Math.floor(cell / columns) + 0.5) / rows - 0.5) * Math.PI
     const longitude = longitudeAt(cell % columns)
     const spread = Math.cos(latitude)
     direction.set(spread * Math.sin(longitude), Math.sin(latitude), spread * Math.cos(longitude))
-    for (const court of courts) {
-      const closeness = direction.dot(court)
-      if (closeness > farthest) shores[cell] = Math.max(shores[cell], COURT_ANGLE - Math.acos(Math.min(1, closeness)))
+    for (const { center, angle } of courts) {
+      const closeness = direction.dot(center)
+      if (closeness < NEAR_COURT) continue
+      shores[cell] = Math.max(shores[cell], angle - Math.acos(Math.min(1, closeness)))
     }
   }
 }
@@ -117,6 +126,12 @@ function createCoastGrid() {
 }
 
 let coastGrid: ReturnType<typeof createCoastGrid> | null = null
+
+/** Menyiapkan daratan untuk aset kurator. Dipanggil sebelum planet dibentuk. */
+export function setAssetCourts(centers: readonly Vector3[]) {
+  courts = [...stationCourts, ...centers.map((center) => ({ center, angle: ASSET_COURT_ANGLE }))]
+  coastGrid = null
+}
 
 function locate({ x, y, z }: Vector3) {
   const { columns, rows } = GRID

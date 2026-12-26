@@ -1,22 +1,26 @@
+'use client'
+
+import { useText } from '@/components/SiteContent'
 import { findUrl } from '@/lib/text'
 import type { Archive } from '@/lib/types'
 
 export function Provenance({ archive }: { archive: Archive }) {
+  const t = useText()
   // Kontributor boleh menempel tautan langsung di kolom sumber.
   const sourceUrl = archive.sourceUrl ?? findUrl(archive.sourceName)
   const rows = [
-    ['Daerah', archive.region],
-    ['Bahasa', archive.language],
-    ['Tahun pencatatan', archive.recordedYear ?? 'Tidak diketahui pasti'],
-    ['Lisensi', archive.licenseType],
-    ...(archive.contributorName ? [['Kontributor', archive.contributorName]] : []),
+    [t('arsip.daerah'), archive.region],
+    [t('arsip.bahasa'), archive.language],
+    [t('arsip.tahun'), archive.recordedYear ?? t('arsip.tahunKosong')],
+    [t('arsip.lisensi'), archive.licenseType],
+    ...(archive.contributorName ? [[t('arsip.kontributor'), archive.contributorName]] : []),
   ]
   return (
     <section className="provenance" aria-labelledby="asal-usul">
-      <h2 id="asal-usul">Asal-usul arsip</h2>
+      <h2 id="asal-usul">{t('arsip.asalUsul')}</h2>
       <dl>
         <div>
-          <dt>Sumber</dt>
+          <dt>{t('arsip.sumber')}</dt>
           <dd>
             {sourceUrl ? (
               <a href={sourceUrl} target="_blank" rel="noreferrer">
@@ -34,7 +38,7 @@ export function Provenance({ archive }: { archive: Archive }) {
           </div>
         ))}
       </dl>
-      {archive.curatorNote && <p>Catatan kurator: {archive.curatorNote}</p>}
+      {archive.curatorNote && <p>{t('arsip.catatan')}: {archive.curatorNote}</p>}
     </section>
   )
 }

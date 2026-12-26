@@ -7,8 +7,11 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google'
 import { AskTiger } from '@/components/AskTiger'
+import { SiteContentProvider } from '@/components/SiteContent'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { imageUrl } from '@/lib/images'
+import { loadSiteContent, toCssVariables } from '@/lib/siteContent'
 import '@/styles/base.css'
 import '@/styles/catalog.css'
 import '@/styles/reader.css'
@@ -28,6 +31,9 @@ const buginese = Noto_Sans_Buginese({
 })
 const rejang = Noto_Sans_Rejang({ subsets: ['rejang'], weight: '400', variable: '--font-rejang', preload: false })
 
+// Tulisan, warna, dan gambar bisa diganti kurator kapan saja.
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: { default: 'Opus, perpustakaan budaya daerah', template: '%s | Opus' },
   description:
@@ -36,18 +42,21 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#232f72' }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const content = await loadSiteContent()
   const fonts = [display, body, javanese, buginese, rejang].map((font) => font.variable).join(' ')
   return (
-    <html lang="id" className={fonts}>
+    <html lang="id" className={fonts} style={toCssVariables(content)}>
       <body>
         <a className="skip-link" href="#isi">
           Langsung ke isi
         </a>
-        <SiteHeader />
-        <main id="isi">{children}</main>
-        <SiteFooter />
-        <AskTiger />
+        <SiteContentProvider texts={content.texts} logoUrl={imageUrl(content.images, 'situs/logo')}>
+          <SiteHeader />
+          <main id="isi">{children}</main>
+          <SiteFooter />
+          <AskTiger />
+        </SiteContentProvider>
       </body>
     </html>
   )

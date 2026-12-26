@@ -1,8 +1,10 @@
 'use client'
 
+import { useText } from '@/components/SiteContent'
 import { useSavedArchives } from '@/components/useSavedArchives'
 
 export function SaveButton({ slug }: { slug: string }) {
+  const t = useText()
   const { savedSlugs, toggleSaved } = useSavedArchives()
   const isSaved = savedSlugs.includes(slug)
   return (
@@ -21,7 +23,7 @@ export function SaveButton({ slug }: { slug: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      {isSaved ? 'Tersimpan' : 'Simpan'}
+      {isSaved ? t('umum.tersimpan') : t('umum.simpan')}
     </button>
   )
 }

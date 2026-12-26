@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { filterArchives, parseFilter, serializeFilter } from '@/lib/catalog'
-import { isSessionValid, signSession } from '@/lib/session'
+import { readToken, signToken } from '@/lib/session'
 import { findUrl, pairLines, slugify } from '@/lib/text'
 import type { ArchiveSummary } from '@/lib/types'
 import { contributionSchema, detectAudioMime, toFieldErrors } from '@/lib/validation'
@@ -61,11 +61,11 @@ test('slug tetap terbentuk untuk judul beraksara daerah', () => {
 
 test('sesi kurator ditolak bila kedaluwarsa atau diubah', () => {
   const secret = 's'.repeat(32)
-  const token = signSession(2000, secret)
+  const token = signToken('kurator', 'utama', 2000, secret)
 
-  expect(isSessionValid(token, secret, 1000)).toBe(true)
-  expect(isSessionValid(token, secret, 3000)).toBe(false)
-  expect(isSessionValid(token.replace('2000', '9000'), secret, 1000)).toBe(false)
+  expect(readToken('kurator', token, secret, 1000)).toBe('utama')
+  expect(readToken('kurator', token, secret, 3000)).toBeNull()
+  expect(readToken('kurator', token.replace('2000', '9000'), secret, 1000)).toBeNull()
 })
 
 test('jenis audio dibaca dari isi berkas', () => {

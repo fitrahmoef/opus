@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { useText } from '@/components/SiteContent'
 import { useSpeech } from '@/components/useSpeech'
 import type { Narration } from '@/lib/narration'
 import { pairLines, splitLines } from '@/lib/text'
@@ -25,6 +26,7 @@ const NORMAL_RATE = 1
 const SLOW_RATE = 0.7
 
 export function Reader({ contentLocal, contentId, language, speechLang, audioUrl, narration }: ReaderProps) {
+  const t = useText()
   const hasLocal = contentLocal !== ''
   const pairs = pairLines(contentLocal, contentId)
   const [mode, setMode] = useState<ReadingMode>(hasLocal ? 'local' : 'indonesian')
@@ -39,9 +41,9 @@ export function Reader({ contentLocal, contentId, language, speechLang, audioUrl
   const activeLine = speech.state.status === 'playing' ? speech.state.lineIndex : null
 
   const modes: { value: ReadingMode; label: string }[] = [
-    { value: 'local', label: `Bahasa ${language}` },
-    { value: 'indonesian', label: 'Bahasa Indonesia' },
-    { value: 'both', label: 'Berdampingan' },
+    { value: 'local', label: t('arsip.modeDaerah', { bahasa: language }) },
+    { value: 'indonesian', label: t('arsip.modeIndonesia') },
+    { value: 'both', label: t('arsip.modeBerdampingan') },
   ]
 
   function changeMode(next: ReadingMode) {
@@ -61,15 +63,15 @@ export function Reader({ contentLocal, contentId, language, speechLang, audioUrl
         </div>
       ) : (
         <p className="notice">
-          Teks bahasa daerah untuk arsip ini belum ada.{' '}
-          <Link href="/kontribusi">Bantu melengkapinya</Link>
+          {t('arsip.tanpaTeks')}{' '}
+          <Link href="/kontribusi">{t('arsip.bantuLengkapi')}</Link>
         </p>
       )}
 
       <div className="listen">
         {audioUrl && (
           <div className="recording">
-            <p>Rekaman kontributor</p>
+            <p>{t('arsip.rekaman')}</p>
             <audio controls preload="metadata" src={audioUrl} />
           </div>
         )}
@@ -79,18 +81,18 @@ export function Reader({ contentLocal, contentId, language, speechLang, audioUrl
             className="button"
             onClick={() => (activeLine === null ? speech.play(rate) : speech.stop())}
           >
-            {activeLine === null ? 'Bacakan semua' : 'Berhenti'}
+            {activeLine === null ? t('arsip.bacakan') : t('arsip.berhenti')}
           </button>
           <label className="check">
             <input type="checkbox" checked={isSlow} onChange={(event) => setIsSlow(event.target.checked)} />
-            Pelan
+            {t('arsip.pelan')}
           </label>
           <p role="status">
             {speech.state.status === 'unavailable'
-              ? 'Peramban ini tidak punya suara bahasa Indonesia. Coba buka di Microsoft Edge atau Chrome Android.'
+              ? t('arsip.tanpaSuara')
               : isLocalSpoken && !VOICED_LANGUAGES.includes(speechLang)
-                ? `Dibacakan suara sintetis Indonesia. Penutur ${language} bisa melafalkannya berbeda.`
-                : 'Dibacakan suara sintetis.'}
+                ? t('arsip.suaraIndonesia', { bahasa: language })
+                : t('arsip.suara')}
           </p>
         </div>
       </div>

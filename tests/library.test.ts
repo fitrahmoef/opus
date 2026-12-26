@@ -8,9 +8,8 @@ import { countDaysLeft, suggestBooks } from '@/lib/desk'
 import { getSignInOrigin, readIdToken } from '@/lib/google'
 import { borrowBook, listLoans, LOAN_DAYS, MAX_LOANS, returnBook } from '@/lib/loans'
 import { findOrCreateGoogleReader, registerReader, signInReader } from '@/lib/readers'
-import { readReaderToken, signReaderToken } from '@/lib/readerSession'
 import { toReturnPath } from '@/lib/returnPath'
-import { isSessionValid } from '@/lib/session'
+import { readToken, signToken } from '@/lib/session'
 import { accountSchema } from '@/lib/validation'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -50,7 +49,7 @@ describe('isi rak', () => {
 describe('akun pembaca', () => {
   test('mendaftar lalu masuk dengan sandi yang benar', async () => {
     const reader = await registerReader(db, 'warga', PASSWORD)
-    expect(await signInReader(db, 'warga', PASSWORD)).toEqual({ reader })
+    expect(await signInReader(db, 'warga', PASSWORD)).toEqual(reader)
     expect(await signInReader(db, 'warga', 'salah-semua')).toEqual({ failure: 'wrong' })
     expect(await signInReader(db, 'tidak-ada', PASSWORD)).toEqual({ failure: 'wrong' })
   })
@@ -67,7 +66,7 @@ describe('akun pembaca', () => {
     await registerReader(db, 'warga', PASSWORD)
     for (let attempt = 0; attempt < 5; attempt += 1) await signInReader(db, 'warga', 'salah-semua', now)
     expect(await signInReader(db, 'warga', PASSWORD, now)).toEqual({ failure: 'locked' })
-    expect(await signInReader(db, 'warga', PASSWORD, now + 16 * 60_000)).toHaveProperty('reader')
+    expect(await signInReader(db, 'warga', PASSWORD, now + 16 * 60_000)).toHaveProperty('id')
   })
 
   test('akun Google yang sama tetap satu pembaca', async () => {
@@ -77,11 +76,11 @@ describe('akun pembaca', () => {
   })
 
   test('token sesi menolak yang diubah, kedaluwarsa, dan tidak berlaku untuk kurator', () => {
-    const token = signReaderToken('abc', 2000, 'rahasia')
-    expect(readReaderToken(token, 'rahasia', 1000)).toBe('abc')
-    expect(readReaderToken(token, 'rahasia', 2000)).toBeNull()
-    expect(readReaderToken(token.replace('abc', 'abd'), 'rahasia', 1000)).toBeNull()
-    expect(isSessionValid(token, 'rahasia', 1000)).toBe(false)
+    const token = signToken('pembaca', 'abc', 2000, 'rahasia')
+    expect(readToken('pembaca', token, 'rahasia', 1000)).toBe('abc')
+    expect(readToken('pembaca', token, 'rahasia', 2000)).toBeNull()
+    expect(readToken('pembaca', token.replace('abc', 'abd'), 'rahasia', 1000)).toBeNull()
+    expect(readToken('kurator', token, 'rahasia', 1000)).toBeNull()
   })
 })
 
@@ -111,10 +110,10 @@ test('sisa hari dibulatkan ke atas dan tidak pernah minus', () => {
 test('saran bacaan mendahulukan rak yang belum dipinjam', () => {
   const loaned = SHELVES.slice(0, 2).map(({ books }) => books[0].slug)
   const loanedShelves = SHELVES.slice(0, 2).flatMap(({ books }) => books.map(({ slug }) => slug))
-  const slugs = suggestBooks(loaned, 4, 0).map(({ slug }) => slug)
+  const slugs = suggestBooks([...SHELVES], loaned, 4, 0).map(({ slug }) => slug)
   expect(new Set(slugs).size).toBe(4)
   expect(slugs.some((slug) => loanedShelves.includes(slug))).toBe(false)
-  expect(suggestBooks(loaned, 6, 0).some(({ slug }) => loaned.includes(slug))).toBe(false)
+  expect(suggestBooks([...SHELVES], loaned, 6, 0).some(({ slug }) => loaned.includes(slug))).toBe(false)
 })
 
 describe('token Google', () => {

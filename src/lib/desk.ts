@@ -1,4 +1,5 @@
-import { SHELVES, toBookCard } from '@/data/books'
+import { toBookCard } from '@/data/books'
+import type { Shelf } from '@/lib/books'
 import type { BookCard } from '@/lib/bookTypes'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -8,10 +9,15 @@ export function countDaysLeft(dueAt: number, now = Date.now()): number {
 }
 
 /** Satu buku dari tiap rak, mendahulukan rak yang belum dipinjam. Pilihannya berganti tiap hari. */
-export function suggestBooks(loanedSlugs: readonly string[], count: number, now = Date.now()): BookCard[] {
+export function suggestBooks(
+  allShelves: readonly Shelf[],
+  loanedSlugs: readonly string[],
+  count: number,
+  now = Date.now(),
+): BookCard[] {
   const day = Math.floor(now / DAY_MS)
   const isLoaned = ({ slug }: { slug: string }) => loanedSlugs.includes(slug)
-  const rotated = SHELVES.map((_, index) => SHELVES[(index + day) % SHELVES.length])
+  const rotated = allShelves.map((_, index) => allShelves[(index + day) % allShelves.length])
   const shelves = [
     ...rotated.filter(({ books }) => !books.some(isLoaned)),
     ...rotated.filter(({ books }) => books.some(isLoaned)),

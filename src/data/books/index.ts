@@ -7,7 +7,7 @@ import { SUMATRA_BOOKS } from '@/data/books/sumatra'
 import type { Book, BookCard } from '@/lib/bookTypes'
 
 /** Satu rak untuk tiap gugus pulau, urut dari barat ke timur. */
-export const SHELVES: readonly { name: string; books: readonly Book[] }[] = [
+export const SHELVES: readonly { name: string; books: Book[] }[] = [
   { name: 'Sumatra', books: SUMATRA_BOOKS },
   { name: 'Jawa', books: JAWA_BOOKS },
   { name: 'Bali dan Nusa Tenggara', books: BALI_NUSRA_BOOKS },
@@ -17,10 +17,6 @@ export const SHELVES: readonly { name: string; books: readonly Book[] }[] = [
 ]
 
 export const BOOKS: readonly Book[] = SHELVES.flatMap(({ books }) => books)
-
-export function findBook(slug: string): Book | null {
-  return BOOKS.find((book) => book.slug === slug) ?? null
-}
 
 export function toBookCard({ slug, title, province, genre, summary }: Book): BookCard {
   return { slug, title, province, genre, summary }
