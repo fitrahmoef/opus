@@ -44,12 +44,16 @@ export function toPassages(archives: readonly Archive[], books: readonly Book[])
       labels: `arsip ${archive.region} ${archive.language} ${archive.category}`,
       text: [archive.summary, archive.contentLocal, archive.contentId].filter(Boolean).join('\n'),
     })),
-    // Bab lanjutan tidak ikut karena hanya untuk peminjam.
+    // Isi bab lanjutan tidak ikut karena hanya untuk peminjam.
     ...books.map((book) => ({
       title: book.title,
       href: `/buku/${book.slug}`,
       labels: `buku ${book.province} ${book.genre}`,
-      text: `${book.summary}\n${book.chapters[0].text}`,
+      text: [
+        book.summary,
+        `Judul bab berikutnya, khusus peminjam: ${book.chapters.slice(1).map(({ title }) => title).join('; ')}`,
+        book.chapters[0].text,
+      ].join('\n'),
     })),
     ...GUIDES,
   ]
