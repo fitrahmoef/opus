@@ -45,7 +45,11 @@ export function AskTiger() {
   }, [isOpen, isAdult])
 
   useEffect(() => {
-    log.current?.scrollTo({ top: log.current.scrollHeight })
+    // Pertanyaan terakhir ditaruh di atas supaya jawaban panjang terbaca dari awal.
+    const box = log.current
+    const question = [...(box?.querySelectorAll('.ask-user') ?? [])].at(-1)
+    if (!box || !question) return
+    box.scrollTop += question.getBoundingClientRect().top - box.getBoundingClientRect().top - 16
   }, [messages, isWaiting])
 
   if (HIDDEN_ON.some((path) => pathname.startsWith(path))) return null
