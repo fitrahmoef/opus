@@ -62,7 +62,7 @@ const GUIDES: Passage[] = [
     'Privasi',
     '/privasi',
     'privasi data pribadi aman keamanan disimpan hapus',
-    'Opus hanya menyimpan data yang diperlukan untuk akun, pinjaman, dan kiriman arsip. Isi obrolan dengan harimau tidak disimpan. Rincian dan cara menghapus data ada di halaman Privasi.',
+    'Opus hanya menyimpan data yang diperlukan untuk akun, pinjaman, dan kiriman arsip. Opus tidak menyimpan isi obrolan dengan harimau, tetapi bila AI Gemini dicentang, pertanyaannya dikirim ke Google dan bisa dipakai Google untuk mengembangkan layanannya. Rincian dan cara menghapus data ada di halaman Privasi.',
   ),
 ]
 
@@ -149,7 +149,7 @@ export function searchPassages(
   const ranked = [...scores].sort((a, b) => b[1] - a[1])
   const best = ranked[0]?.[1] ?? 0
   const found = ranked.filter(([, score]) => score >= best * 0.35).map(([passage]) => passage)
-  const current = passages.find(({ href }) => href === options.currentPath)
+  const current = passages.find(({ href }) => /^\/(arsip|buku)\//.test(href) && href === options.currentPath)
   // Sapaan seperti "halo" tidak menyisakan kata kunci, jadi harimau memperkenalkan Opus.
   if (terms.size === 0 && !current) return passages.filter((passage) => passage === ABOUT)
   return current ? [...found.filter((passage) => passage !== current).slice(0, count - 1), current] : found.slice(0, count)

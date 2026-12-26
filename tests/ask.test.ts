@@ -43,7 +43,7 @@ test('setiap judul arsip dan buku menemukan halamannya sendiri', () => {
 test('halaman yang sedang dibuka ikut menjadi catatan, topik asing tidak menemukan apa pun', () => {
   const found = searchPassages(passages, 'ini artinya apa?', { currentPath: '/arsip/ngarot-lelea' })
   expect(found.map(({ href }) => href)).toEqual(['/arsip/ngarot-lelea'])
-  expect(searchPassages(passages, 'javascript framework')).toEqual([])
+  expect(searchPassages(passages, 'javascript framework', { currentPath: '/' })).toEqual([])
 })
 
 test('bab lanjutan buku tidak pernah dikirim ke model', () => {
