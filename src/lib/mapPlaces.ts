@@ -55,6 +55,9 @@ export interface MapAsset {
   /** Provinsi asalnya, atau null bila tidak diisi. */
   region: string | null
   archiveSlug: string | null
+  /** Kosong pada aset yang ditambahkan sebelum sumber wajib diisi. */
+  sourceName: string | null
+  sourceUrl: string | null
 }
 export type MapAssetInput = Omit<MapAsset, 'id'>
 

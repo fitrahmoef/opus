@@ -14,7 +14,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: -3.42,
     north: 1.09,
     description:
-      'Rumah panggung Aceh dari kayu. Kolong di bawahnya dipakai untuk menyimpan barang dan berkumpul.',
+      'Rumah panggung Aceh dari kayu. Kolong di bawahnya dipakai untuk menyimpan hasil panen, menumbuk padi, dan beristirahat.',
+    sourceName: 'detikSumut, Mengenal Rumah Adat Aceh',
+    sourceUrl: 'https://www.detik.com/sumut/budaya/d-6961659/mengenal-rumah-adat-aceh-ruang-elemen-hingga-makna-filosofisnya',
   },
   {
     slug: 'sumatera-barat',
@@ -26,6 +28,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.408,
     description:
       'Rumah kaum orang Minangkabau. Ujung atapnya yang melengkung disebut gonjong.',
+    sourceName: 'Wikipedia, Rumah Gadang',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Rumah_gadang',
   },
   {
     slug: 'riau',
@@ -37,6 +41,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.566,
     description:
       'Perahu dari satu batang kayu utuh untuk berlomba di Batang Kuantan. Anak yang menari di haluan disebut Anak Coki atau Togak Luan.',
+    sourceName: 'Kompas TV, Tradisi Pacu Jalur Riau',
+    sourceUrl: 'https://www.kompas.tv/lifestyle/604099/mengenal-arti-aura-farming-istilah-gaul-viral-berkat-bocah-pacu-jalur-riau?page=all',
   },
   {
     slug: 'jambi',
@@ -48,6 +54,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.27,
     description:
       'Kompleks candi Buddha di tepi Batanghari. Candi aslinya disusun dari bata merah.',
+    sourceName: 'Wikipedia, Kompleks Candi Muaro Jambi',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Kompleks_Candi_Muaro_Jambi',
   },
   {
     slug: 'bengkulu',
@@ -59,6 +67,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.073,
     description:
       'Menara hias yang diarak setiap Muharam untuk mengenang Husain, cucu Nabi Muhammad.',
+    sourceName: 'Cari Bengkulu, Apa Itu Festival Tabot',
+    sourceUrl: 'https://caribengkulu.com/post/apa-itu-festival-tabot-bengkulu-panduan-lengkap-sejarah-ritual-dan-maknanya.html',
   },
   {
     slug: 'sumatera-selatan',
@@ -70,6 +80,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.078,
     description:
       'Kain tenun berbenang emas. Benangnya diselipkan dengan tangan, dan tiap motif punya nama.',
+    sourceName: 'Wikipedia, Songket',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Songket',
   },
   {
     slug: 'lampung',
@@ -80,7 +92,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: -2.054,
     north: -0.159,
     description:
-      'Mahkota berlekuk yang dipakai pengantin perempuan. Bentuknya juga menghiasi banyak bangunan di Lampung.',
+      'Mahkota berlekuk yang dipakai pengantin perempuan. Bentuknya juga dipakai pada gapura dan Menara Siger di Bakauheni.',
+    sourceName: 'Wikipedia, Siger',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Siger',
   },
   {
     slug: 'bangka-belitung',
@@ -92,6 +106,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.168,
     description:
       'Perahu kecil berisi persembahan yang dilepas suku Sawang ke laut menjelang musim barat.',
+    sourceName: 'Wikipedia, Buang jung',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Buang_jung',
   },
   {
     slug: 'banten',
@@ -102,7 +118,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: -1.81,
     north: -0.575,
     description:
-      'Lumbung padi orang Kanekes. Padi kering di dalamnya disimpan untuk bertahun-tahun.',
+      'Lumbung padi orang Baduy di Kanekes. Padi di dalamnya bisa disimpan bertahun-tahun.',
+    sourceName: 'Wikipedia, Leuit',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Leuit',
   },
   {
     slug: 'dki-jakarta',
@@ -114,6 +132,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: -0.14,
     description:
       'Boneka besar Betawi yang diarak berpasangan. Dulu dibuat sebagai penolak bala.',
+    sourceName: 'ANTARA, Sejarah ondel-ondel',
+    sourceUrl: 'https://www.antaranews.com/berita/4824725/sejarah-ondel-ondel-sebagai-warisan-budaya-jakarta-yang-terus-hidup',
   },
   {
     slug: 'jawa-timur',
@@ -125,6 +145,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: -1.058,
     description:
       'Topeng kepala singa berhias bulu merak dari Ponorogo. Penarinya menahan topeng ini dengan gigi.',
+    sourceName: 'Wikipedia, Reog',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Reog_Ponorogo',
   },
   {
     slug: 'kalimantan-barat',
@@ -136,6 +158,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.524,
     description:
       'Satu rumah panggung yang dihuni banyak keluarga, dengan bilik yang berderet memanjang.',
+    sourceName: 'Wikipedia, Rumah Betang',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Rumah_betang',
   },
   {
     slug: 'kalimantan-tengah',
@@ -146,7 +170,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: -0.79,
     north: 0.26,
     description:
-      'Perisai kayu orang Dayak. Ukirannya dipercaya memberi kekuatan kepada pemegangnya.',
+      'Perisai kayu orang Dayak. Ukirannya dipercaya membangkitkan semangat dan melindungi pemiliknya.',
+    sourceName: 'Liputan6, Mengenal Talawang',
+    sourceUrl: 'https://www.liputan6.com/regional/read/5834661/mengenal-talawang-simbol-budaya-dan-alat-pertahanan-suku-dayak',
   },
   {
     slug: 'kalimantan-selatan',
@@ -157,7 +183,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: -0.401,
     north: 0.136,
     description:
-      'Rumah adat Banjar dengan atap tengah yang menjulang curam.',
+      'Rumah adat Banjar dengan atap tengah yang tinggi dan lancip. Di keraton Banjar dulu, bentuk ini menjadi kediaman raja.',
+    sourceName: 'Wikipedia, Rumah Bubungan Tinggi',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Rumah_Bubungan_Tinggi',
   },
   {
     slug: 'kalimantan-timur',
@@ -169,6 +197,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.42,
     description:
       'Makhluk dalam cerita Kutai yang berbelalai, bersayap, dan bermahkota. Ia menjadi lambang Kesultanan Kutai.',
+    sourceName: 'Wikipedia, Lembuswana',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Lembuswana',
   },
   {
     slug: 'kalimantan-utara',
@@ -180,6 +210,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.81,
     description:
       'Perahu hias berhaluan tujuh dari Tarakan. Perahu ini diarak, lalu dihanyutkan ke laut saat Iraw Tengkayu.',
+    sourceName: 'detikKalimantan, Iraw Tengkayu',
+    sourceUrl: 'https://www.detik.com/kalimantan/budaya/d-8000731/iraw-tengkayu-tradisi-pesta-laut-yang-sarat-makna-dari-suku-tidung',
   },
   {
     slug: 'nusa-tenggara-barat',
@@ -190,7 +222,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 1.41,
     north: -0.729,
     description:
-      'Lumbung padi orang Sasak di Lombok. Atapnya melengkung seperti topi, dan badannya diangkat supaya aman dari tikus.',
+      'Lumbung padi orang Sasak di Lombok. Atapnya melengkung tinggi, dan piringan kayu di tiangnya menghalangi tikus naik.',
+    sourceName: 'Warisan Bangsa, Bale Lumbung Sasak',
+    sourceUrl: 'https://warisanbangsa.com/bale-lumbung-sasak-bangunan-sederhana-yang-menyimpan-cara-leluhur-menjaga-pangan/',
   },
   {
     slug: 'nusa-tenggara-timur',
@@ -202,6 +236,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: -0.89,
     description:
       'Alat musik petik dari Pulau Rote. Dawainya mengelilingi tabung bambu, dan daun lontar menjadi ruang gemanya.',
+    sourceName: 'Pemerintah Kabupaten Rote Ndao, Alat Musik Sasando',
+    sourceUrl: 'https://rotendaokab.go.id/alat-musik-sasando.php',
   },
   {
     slug: 'sulawesi-utara',
@@ -212,7 +248,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 1.075,
     north: 0.57,
     description:
-      'Alat musik bilah kayu dari Minahasa. Namanya datang dari bunyinya: tong, ting, tang.',
+      'Alat musik bilah kayu dari Minahasa. Namanya datang dari bunyinya: tong untuk nada rendah, ting nada tinggi, dan tang nada tengah.',
+    sourceName: 'Indonesia Kaya, Kolintang',
+    sourceUrl: 'https://indonesiakaya.com/pustaka-indonesia/kolintang-indahnya-nada-dari-minahasa/',
   },
   {
     slug: 'sulawesi-tengah',
@@ -223,7 +261,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 0.724,
     north: 0.271,
     description:
-      'Arca batu besar yang berdiri miring di Lembah Bada, Poso. Siapa pembuatnya belum diketahui pasti.',
+      'Arca batu besar yang berdiri miring di Lembah Bada, Poso. Cara orang dulu membuatnya belum diketahui pasti.',
+    sourceName: 'Dinas Pariwisata Sulawesi Tengah, Patung Palindo',
+    sourceUrl: 'https://pariwisata.sultengprov.go.id/data-pariwisata/daya-tarik-wisata/dtw-kabupaten-poso/76-patung-palindo.html',
   },
   {
     slug: 'sulawesi-barat',
@@ -235,6 +275,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.13,
     description:
       'Perahu layar bercadik nelayan Mandar. Lambungnya sempit dan runcing, sehingga lajunya kencang.',
+    sourceName: 'Wikipedia, Sandeq',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Sandeq',
   },
   {
     slug: 'sulawesi-selatan',
@@ -245,7 +287,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 0.491,
     north: -0.134,
     description:
-      'Rumah adat Toraja beratap melengkung. Tanduk kerbau di tiang depannya berasal dari upacara keluarga.',
+      'Rumah adat Toraja beratap melengkung. Tanduk di tiang depannya berasal dari kerbau yang dikurbankan saat upacara kematian keluarga.',
+    sourceName: 'Jurnal Alliri UNM, Fungsi Sosial Rumah Adat Tongkonan',
+    sourceUrl: 'https://ojs.unm.ac.id/JSB/article/view/47191',
   },
   {
     slug: 'sulawesi-tenggara',
@@ -257,6 +301,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: -0.048,
     description:
       'Benteng batu Kesultanan Buton di atas bukit Baubau. Dindingnya mengelilingi kampung yang masih dihuni.',
+    sourceName: 'Cekricek, Benteng Keraton Buton',
+    sourceUrl: 'https://cekricek.id/benteng-keraton-buton/',
   },
   {
     slug: 'gorontalo',
@@ -268,6 +314,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.609,
     description:
       'Kain sulam dari Gorontalo. Sebagian benangnya dicabut dulu, lalu celahnya disulam dengan tangan.',
+    sourceName: 'Wikipedia, Karawo',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Karawo',
   },
   {
     slug: 'maluku',
@@ -278,7 +326,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 1.552,
     north: 0.107,
     description:
-      'Balai adat tanpa dinding untuk musyawarah dan upacara negeri. Siapa pun bisa melihat ke dalamnya.',
+      'Balai adat untuk musyawarah dan upacara negeri. Sengaja dibuat tanpa dinding supaya roh leluhur leluasa keluar masuk.',
+    sourceName: 'Wikipedia, Baileo',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Baileo',
   },
   {
     slug: 'maluku-utara',
@@ -290,6 +340,8 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: 0.612,
     description:
       'Perahu dayung bercadik yang dulu dipakai armada Kesultanan Ternate dan Tidore.',
+    sourceName: 'Wikipedia, Kora-kora',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Kora-kora',
   },
   {
     slug: 'papua-barat-daya',
@@ -300,7 +352,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 1.932,
     north: 0.424,
     description:
-      'Tanda bahwa hasil laut sedang tidak boleh diambil. Setelah waktunya tiba, sasi dibuka dan panen dimulai.',
+      'Aturan adat yang menutup sebagian laut untuk sementara. Setelah waktunya tiba, sasi dibuka dan hasil lautnya dipanen.',
+    sourceName: 'ANTARA, Sasi laut di Raja Ampat',
+    sourceUrl: 'https://www.antaranews.com/berita/2762017/kelompok-perempuan-raja-ampat-panen-biota-laut-hasil-konservasi-adat',
   },
   {
     slug: 'papua-barat',
@@ -311,7 +365,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 2.251,
     north: 0.265,
     description:
-      'Rumah orang Arfak di pegunungan Manokwari. Tiang penyangganya rapat dan banyak, jadi disebut kaki seribu.',
+      'Rumah orang Arfak di Pegunungan Arfak. Tiang penyangganya kecil tetapi banyak sekali, jadi disebut kaki seribu.',
+    sourceName: 'Bobo, Rumah Kaki Seribu',
+    sourceUrl: 'https://bobo.grid.id/read/08673437/rumah-kaki-seribu-rumah-khas-pegunungan-arfak?page=all',
   },
   {
     slug: 'papua-tengah',
@@ -322,7 +378,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 2.587,
     north: -0.004,
     description:
-      'Gendang kayu berongga yang mengiringi nyanyian dan tarian di pesisir Mimika.',
+      'Gendang kayu suku Kamoro untuk upacara adat dan pesta. Laki-laki menabuhnya, perempuan menari.',
+    sourceName: 'Liputan6, Tifa Kamoro',
+    sourceUrl: 'https://www.liputan6.com/regional/read/6060372/tifa-kamoro-alat-musik-sakral-yang-direkatkan-dengan-darah-di-papua',
   },
   {
     slug: 'papua-pegunungan',
@@ -333,7 +391,9 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     east: 3.281,
     north: -0.174,
     description:
-      'Rumah bundar beratap ilalang di Lembah Baliem. Dindingnya rapat supaya hangat di udara pegunungan.',
+      'Rumah bundar beratap jerami di Lembah Baliem. Dindingnya tertutup tanpa jendela supaya tetap hangat di udara pegunungan.',
+    sourceName: 'KPU Papua Pegunungan, Honai',
+    sourceUrl: 'https://papuapegunungan.kpu.go.id/blog/read/1333_honai-sejarah-dan-perkembangan-rumah-adat-khas-papua-yang-sarat-makna-budaya',
   },
   {
     slug: 'papua-selatan',
@@ -345,5 +405,39 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
     north: -0.438,
     description:
       'Tiang ukir berisi sosok leluhur yang bersusun ke atas, dibuat untuk mengenang orang yang meninggal.',
+    sourceName: 'Wikipedia, Bisj pole',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Bisj_pole',
   },
 ]
+
+/** Keterangan lama yang sudah diperbaiki, supaya basis data yang terisi lebih dulu ikut diperbarui. */
+export const REPLACED_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  aceh:
+    'Rumah panggung Aceh dari kayu. Kolong di bawahnya dipakai untuk menyimpan barang dan berkumpul.',
+  lampung:
+    'Mahkota berlekuk yang dipakai pengantin perempuan. Bentuknya juga menghiasi banyak bangunan di Lampung.',
+  banten:
+    'Lumbung padi orang Kanekes. Padi kering di dalamnya disimpan untuk bertahun-tahun.',
+  'kalimantan-tengah':
+    'Perisai kayu orang Dayak. Ukirannya dipercaya memberi kekuatan kepada pemegangnya.',
+  'kalimantan-selatan':
+    'Rumah adat Banjar dengan atap tengah yang menjulang curam.',
+  'nusa-tenggara-barat':
+    'Lumbung padi orang Sasak di Lombok. Atapnya melengkung seperti topi, dan badannya diangkat supaya aman dari tikus.',
+  'sulawesi-utara':
+    'Alat musik bilah kayu dari Minahasa. Namanya datang dari bunyinya: tong, ting, tang.',
+  'sulawesi-tengah':
+    'Arca batu besar yang berdiri miring di Lembah Bada, Poso. Siapa pembuatnya belum diketahui pasti.',
+  'sulawesi-selatan':
+    'Rumah adat Toraja beratap melengkung. Tanduk kerbau di tiang depannya berasal dari upacara keluarga.',
+  maluku:
+    'Balai adat tanpa dinding untuk musyawarah dan upacara negeri. Siapa pun bisa melihat ke dalamnya.',
+  'papua-barat-daya':
+    'Tanda bahwa hasil laut sedang tidak boleh diambil. Setelah waktunya tiba, sasi dibuka dan panen dimulai.',
+  'papua-barat':
+    'Rumah orang Arfak di pegunungan Manokwari. Tiang penyangganya rapat dan banyak, jadi disebut kaki seribu.',
+  'papua-tengah':
+    'Gendang kayu berongga yang mengiringi nyanyian dan tarian di pesisir Mimika.',
+  'papua-pegunungan':
+    'Rumah bundar beratap ilalang di Lembah Baliem. Dindingnya rapat supaya hangat di udara pegunungan.',
+}

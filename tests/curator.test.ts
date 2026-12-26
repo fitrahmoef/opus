@@ -14,6 +14,7 @@ import { addCurator, findCurator, listCurators, removeCurator, signInCurator } f
 import { prepareDatabase } from '@/lib/db'
 import { detectImageMime, findImage, imageUrl, listImageVersions, saveImage } from '@/lib/images'
 import { borrowBook, listLoans } from '@/lib/loans'
+import { REPLACED_DESCRIPTIONS } from '@/data/mapAssets'
 import { listMapAssets, removeMapAsset, saveMapAsset } from '@/lib/mapAssets'
 import { distanceBetween, findPlaceProblem, suggestPlace, type MapAssetInput } from '@/lib/mapPlaces'
 import { registerReader } from '@/lib/readers'
@@ -209,6 +210,8 @@ describe('aset di peta', () => {
     north: 0.35,
     region: 'Kalimantan Tengah',
     archiveSlug: null,
+    sourceName: 'Wikipedia, Rumah Betang',
+    sourceUrl: 'https://id.wikipedia.org/wiki/Rumah_betang',
   }
 
   test('aset disimpan, dipindah, lalu dihapus beserta fotonya', async () => {
@@ -225,7 +228,8 @@ describe('aset di peta', () => {
     const seeded = await listMapAssets(db)
     const stationRegions = SEED_ARCHIVES.filter(({ slug }) => STATIONS.some((station) => station.slug === slug)).map(({ region }) => region)
     expect(new Set([...stationRegions, ...seeded.map(({ region }) => region)])).toEqual(new Set(PROVINCES))
-    for (const { id, east, north, archiveSlug } of seeded) {
+    for (const { id, east, north, archiveSlug, sourceUrl } of seeded) {
+      expect(sourceUrl).toMatch(/^https:\/\//)
       expect(findPlaceProblem([east, north], seeded.filter((other) => other.id !== id))).toBeNull()
       expect(SEED_ARCHIVES.some(({ slug }) => slug === archiveSlug)).toBe(true)
     }
@@ -242,6 +246,18 @@ describe('aset di peta', () => {
     await db.execute('ALTER TABLE map_assets DROP COLUMN region')
     await prepareDatabase(db)
     expect((await listMapAssets(db))[0]).toHaveProperty('region')
+  })
+
+  test('keterangan bawaan lama diperbarui, tulisan kurator dibiarkan', async () => {
+    const setDescription = (id: string, text: string) =>
+      db.execute({ sql: 'UPDATE map_assets SET description = ?, source_name = NULL, source_url = NULL WHERE id = ?', args: [text, id] })
+    await setDescription('peta-maluku', REPLACED_DESCRIPTIONS.maluku)
+    await setDescription('peta-aceh', 'Tulisan kurator sendiri.')
+    await prepareDatabase(db)
+    const saved = new Map((await listMapAssets(db)).map((entry) => [entry.id, entry]))
+    expect(saved.get('peta-maluku')).toMatchObject({ sourceName: 'Wikipedia, Baileo' })
+    expect(saved.get('peta-maluku')?.description).toContain('roh leluhur')
+    expect(saved.get('peta-aceh')).toMatchObject({ description: 'Tulisan kurator sendiri.', sourceUrl: null })
   })
 
   test('letak yang bertumpuk atau di luar peta ditolak', () => {

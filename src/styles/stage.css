@@ -224,6 +224,15 @@
   font-weight: 700;
 }
 
+.stage-source {
+  font-size: 0.9375rem;
+}
+
+.stage-source a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
 .stage-stops button {
   flex: 1 0 auto;
   min-height: 2.75rem;

@@ -54,7 +54,7 @@ Bab pertama setiap buku bebas dibaca. Untuk membaca sampai selesai atau mengundu
 
 Kepulauan Indonesia dibungkus menjadi satu planet kecil, dari Sumatra sampai Papua, dan bisa dijelajahi dengan berjalan dan berlayar. Tujuh pamerannya berdiri di daerah asalnya. Garis pantainya diambil dari peta sungguhan; Jawa, Bali, dan Lingga diperbesar supaya pamerannya muat. Harimau Opus ikut menemani. Setiap pameran bereaksi saat disentuh: angklung berbunyi, kain batik tercelup, bundel lontar terbuka.
 
-Di antara pameran itu berdiri 31 aset budaya, sehingga ke-38 provinsi terwakili: jalur dari Riau, reog dari Jawa Timur, tongkonan dari Sulawesi Selatan, sampai patung bisj dari Papua Selatan. Pilih provinsinya di bagian bawah layar, lalu tokohnya berjalan ke sana.
+Di antara pameran itu berdiri 31 aset budaya, sehingga ke-38 provinsi terwakili: jalur dari Riau, reog dari Jawa Timur, tongkonan dari Sulawesi Selatan, sampai patung bisj dari Papua Selatan. Tiap aset menautkan sumber keterangannya. Pilih provinsinya di bagian bawah layar, lalu tokohnya berjalan ke sana.
 
 <table>
   <tr>

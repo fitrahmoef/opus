@@ -102,6 +102,8 @@ function listFields(asset: MapAsset | null, archives: Archive[], photo: string |
       options: [{ value: '', label: 'Tidak diisi' }, ...[...PROVINCES].sort().map((name) => ({ value: name, label: name }))],
     },
     { name: 'description', label: 'Keterangan', kind: 'textarea', value: asset?.description },
+    { name: 'sourceName', label: 'Sumber', value: asset?.sourceName, hint: 'Buku, lembaga, atau media yang memuat keterangan di atas' },
+    { name: 'sourceUrl', label: 'Tautan sumber', value: asset?.sourceUrl },
     {
       name: 'archiveSlug',
       label: 'Arsip terkait',
