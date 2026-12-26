@@ -1,16 +1,16 @@
 import * as THREE from 'three'
 import { createRandom, createToon, NO_INK_LAYER, paintTexture } from '@/immersive/toolkit'
-import { groundRadius, PLANET_RADIUS, SEA_RADIUS, shoreDistance } from '@/immersive/world/terrain'
+import { groundRadius, PLANET_RADIUS, regionAt, SEA_RADIUS, shoreDistance } from '@/immersive/world/terrain'
 
 const SAND = '#f0d59a'
-const GRASS = ['#8fbf5a', '#a9b957', '#5fa65c', '#9cb863', '#7fb07a', '#79c05f', '#6db388']
+const GRASS = ['#8fbf5a', '#a9b957', '#5fa65c', '#9cb863', '#7fb07a', '#79c05f', '#6db388', '#94c45c', '#7fb86a']
 const COURT_RADIUS = 2.5
 
-export function createPlanet(islands: readonly THREE.Vector3[]) {
+export function createPlanet(stations: readonly THREE.Vector3[]) {
   const group = new THREE.Group()
-  const sea = createSea(islands)
+  const sea = createSea()
   const clouds = createClouds()
-  group.add(createLand(islands), sea, clouds)
+  group.add(createLand(stations), sea, clouds)
   return {
     group,
     update: (time: number) => {
@@ -20,8 +20,14 @@ export function createPlanet(islands: readonly THREE.Vector3[]) {
   }
 }
 
-function createLand(islands: readonly THREE.Vector3[]): THREE.Mesh {
-  const geometry = new THREE.IcosahedronGeometry(1, 56)
+function nearestDistance(direction: THREE.Vector3, stations: readonly THREE.Vector3[]): number {
+  let closeness = -1
+  for (const station of stations) closeness = Math.max(closeness, direction.dot(station))
+  return Math.acos(Math.min(1, closeness)) * PLANET_RADIUS
+}
+
+function createLand(stations: readonly THREE.Vector3[]): THREE.Mesh {
+  const geometry = new THREE.IcosahedronGeometry(1, 64)
   const position = geometry.getAttribute('position')
   const shores = new Float32Array(position.count)
   const centers = new Float32Array(position.count)
@@ -31,12 +37,10 @@ function createLand(islands: readonly THREE.Vector3[]): THREE.Mesh {
 
   for (let index = 0; index < position.count; index += 1) {
     direction.fromBufferAttribute(position, index).normalize()
-    const distances = islands.map((island) => direction.angleTo(island))
-    const nearest = distances.indexOf(Math.min(...distances))
-    const shore = shoreDistance(direction, islands)
+    const shore = shoreDistance(direction)
     shores[index] = shore
-    centers[index] = distances[nearest] * PLANET_RADIUS
-    palette[nearest % palette.length].toArray(colors, index * 3)
+    centers[index] = nearestDistance(direction, stations)
+    palette[regionAt(direction) % palette.length].toArray(colors, index * 3)
     const radius = groundRadius(shore)
     position.setXYZ(index, direction.x * radius, direction.y * radius, direction.z * radius)
   }
@@ -95,12 +99,12 @@ function createLand(islands: readonly THREE.Vector3[]): THREE.Mesh {
   return land
 }
 
-function createSea(islands: readonly THREE.Vector3[]) {
-  const geometry = new THREE.IcosahedronGeometry(SEA_RADIUS, 40)
+function createSea() {
+  const geometry = new THREE.IcosahedronGeometry(SEA_RADIUS, 44)
   const position = geometry.getAttribute('position')
   const direction = new THREE.Vector3()
   const shores = Float32Array.from({ length: position.count }, (_, index) =>
-    shoreDistance(direction.fromBufferAttribute(position, index).normalize(), islands),
+    shoreDistance(direction.fromBufferAttribute(position, index).normalize()),
   )
   geometry.setAttribute('aShore', new THREE.BufferAttribute(shores, 1))
 

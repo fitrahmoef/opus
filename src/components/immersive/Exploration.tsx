@@ -146,10 +146,10 @@ export function Exploration({ texts }: { texts: StationTexts }) {
 
       {status === 'ready' && !hasEntered && (
         <div className="stage-intro">
-          <h1>Satu planet, tujuh pulau</h1>
+          <h1>Nusantara dalam satu planet</h1>
           <p>
-            Bilah lontar tersebar di setiap pulau. Berjalan dan berlayarlah, lalu sentuh pamerannya untuk
-            mengumpulkan semuanya. Harimau Opus ikut menemani.
+            Tujuh bilah lontar tersebar dari Sumatra sampai Papua. Berjalan dan berlayarlah, lalu sentuh
+            pamerannya untuk mengumpulkan semuanya. Harimau Opus ikut menemani.
           </p>
           <div className="actions">
             <button type="button" className="button button-light" onClick={() => enter(false)}>
@@ -206,7 +206,7 @@ export function Exploration({ texts }: { texts: StationTexts }) {
             )}
           </div>
 
-          <nav className="stage-stops" aria-label="Pulau">
+          <nav className="stage-stops" aria-label="Pameran">
             {STATIONS.map(({ slug, label }, index) => (
               <button
                 key={slug}
