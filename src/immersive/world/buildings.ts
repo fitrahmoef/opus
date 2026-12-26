@@ -10,7 +10,7 @@ export const BUILDINGS: Record<StationSlug, () => THREE.Group> = {
   angklung: createJulangNgapak,
   'batik-tulis': createJoglo,
   'noken-papua': createHonai,
-  hanacaraka: createCandi,
+  hanacaraka: () => createCandi(),
   'dalihan-na-tolu': createRumahBolon,
   'subak-tri-hita-karana': createCandiBentar,
   'pantun-gunung-daik': createRumahPanggung,
@@ -89,10 +89,10 @@ export function createHonai(): THREE.Group {
   return group
 }
 
-export function createCandi(): THREE.Group {
+export function createCandi(colors = { block: '#b3a99a', dark: '#8d8478' }): THREE.Group {
   const group = new THREE.Group()
-  const block = stone()
-  const dark = createToon({ color: '#8d8478' })
+  const block = createToon({ color: colors.block })
+  const dark = createToon({ color: colors.dark })
   for (const [size, y, height] of [[2.3, 0.1, 0.4], [2, 0.42, 0.25], [1.4, 1.05, 1.05], [1.7, 1.65, 0.16], [1.2, 1.95, 0.45], [1.4, 2.22, 0.12], [0.85, 2.48, 0.4]]) {
     addMesh(group, new THREE.BoxGeometry(size, height, size), block, [0, y, 0])
   }

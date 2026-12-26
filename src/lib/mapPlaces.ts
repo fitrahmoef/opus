@@ -11,10 +11,35 @@ export const MAP_MODELS = {
   joglo: 'Joglo',
   honai: 'Honai',
   candi: 'Candi',
+  'candi-bata': 'Candi bata',
   'candi-bentar': 'Candi bentar',
   pinisi: 'Perahu pinisi',
   gong: 'Gong',
   tifa: 'Tifa',
+  'rumoh-aceh': 'Rumoh Aceh',
+  'bubungan-tinggi': 'Rumah bubungan tinggi',
+  leuit: 'Leuit',
+  lumbung: 'Lumbung Sasak',
+  baileo: 'Baileo',
+  'kaki-seribu': 'Rumah kaki seribu',
+  benteng: 'Benteng',
+  tabut: 'Tabut',
+  jalur: 'Perahu jalur',
+  'kora-kora': 'Kora-kora',
+  sandeq: 'Perahu sandeq',
+  perahu: 'Perahu kecil',
+  padaw: 'Padaw tujuh haluan',
+  kain: 'Kain tradisional',
+  siger: 'Siger',
+  'ondel-ondel': 'Ondel-ondel',
+  reog: 'Dadak merak reog',
+  talawang: 'Talawang',
+  lembuswana: 'Lembuswana',
+  sasando: 'Sasando',
+  kolintang: 'Kolintang',
+  megalit: 'Arca megalit',
+  sasi: 'Tanda sasi',
+  bisj: 'Patung bisj',
   papan: 'Papan bergambar',
 } as const
 export type MapModel = keyof typeof MAP_MODELS
@@ -27,6 +52,8 @@ export interface MapAsset {
   /** Letak di peta datar yang sama dengan garis pantai. */
   east: number
   north: number
+  /** Provinsi asalnya, atau null bila tidak diisi. */
+  region: string | null
   archiveSlug: string | null
 }
 export type MapAssetInput = Omit<MapAsset, 'id'>
@@ -34,7 +61,7 @@ export type MapAssetInput = Omit<MapAsset, 'id'>
 /** Yang dikirim ke planet 3D, lengkap dengan alamat fotonya. */
 export type PlacedAsset = MapAsset & { image: string | null }
 
-export const MAX_MAP_ASSETS = 30
+export const MAX_MAP_ASSETS = 60
 export const MAP_BOUNDS = { west: -3.6, east: 3.4, south: -1.15, north: 1.25 }
 
 /** Jarak minimal dalam satuan dunia, supaya bangunan dan halamannya tidak bertumpuk. */
@@ -49,19 +76,16 @@ export function distanceBetween([eastA, northA]: MapPoint, [eastB, northB]: MapP
   return Math.acos(Math.min(1, Math.max(-1, cosine))) * PLANET_RADIUS
 }
 
-/** Daerah darat yang belum punya pameran, dari Kalimantan ke pulau lain. */
-const OPEN_PLACES: readonly MapPoint[] = [
-  [-0.5, 0.35],
-  [-2.4, 0.2],
-  [0.65, 0.05],
-  [-2, -0.2],
-  [-0.6, 0.1],
-  [1.6, 0.1],
-]
+const PLACE_STEP = 0.1
 
-/** Titik awal penanda peta untuk aset baru. */
+/** Titik kosong terdekat dari tengah peta, untuk posisi awal penanda aset baru. */
 export function suggestPlace(others: readonly MapAsset[]): MapPoint {
-  return OPEN_PLACES.find((point) => findPlaceProblem(point, others) === null) ?? OPEN_PLACES[0]
+  const points: MapPoint[] = []
+  for (let east = MAP_BOUNDS.west; east <= MAP_BOUNDS.east; east += PLACE_STEP) {
+    for (let north = MAP_BOUNDS.south; north <= MAP_BOUNDS.north; north += PLACE_STEP) points.push([east, north])
+  }
+  points.sort((a, b) => Math.hypot(...a) - Math.hypot(...b))
+  return points.find((point) => findPlaceProblem(point, others) === null) ?? points[0]
 }
 
 /** Penjelasan kenapa sebuah titik tidak bisa dipakai, atau null bila kosong. */

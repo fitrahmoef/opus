@@ -9,11 +9,11 @@ import { StationPanel } from '@/components/immersive/StationPanel'
 import { useStoredSlugs } from '@/components/useStoredSlugs'
 import { createSoundscape, type Soundscape } from '@/immersive/soundscape'
 import { createStage, type Stage } from '@/immersive/stage'
-import { STATIONS, stepStation } from '@/immersive/stations'
+import { STATIONS, stepStation, type StationSlug } from '@/immersive/stations'
 import type { PlacedAsset } from '@/lib/mapPlaces'
 import type { Archive } from '@/lib/types'
 
-export type StationText = Pick<Archive, 'title' | 'summary' | 'language' | 'speechLang' | 'contentLocal'> & {
+export type StationText = Pick<Archive, 'title' | 'region' | 'summary' | 'language' | 'speechLang' | 'contentLocal'> & {
   files?: string[]
 }
 export type StationTexts = Record<string, StationText>
@@ -43,6 +43,8 @@ export function Exploration({ texts, assets }: ExplorationProps) {
   const [collected, updateCollected] = useStoredSlugs('opus:bilah')
 
   const total = STATIONS.length
+  const stops = listStops(texts, assets, (slug) => t(`pameran.${slug}.label`))
+  const currentStop = near !== null ? `pameran-${near}` : nearAsset !== null ? `aset-${nearAsset}` : ''
   const collectedCount = STATIONS.filter(({ slug }) => collected.includes(slug)).length
   const isTouring = tourStop !== null
 
@@ -126,6 +128,11 @@ export function Exploration({ texts, assets }: ExplorationProps) {
   function travelTo(index: number) {
     setTourStop(null)
     stageRef.current?.travelTo(index)
+  }
+
+  function travelToAsset(index: number) {
+    setTourStop(null)
+    stageRef.current?.travelToAsset(index)
   }
 
   function toggleSound() {
@@ -218,7 +225,25 @@ export function Exploration({ texts, assets }: ExplorationProps) {
             )}
           </div>
 
-          <nav className="stage-stops" aria-label="Pameran">
+          <nav className="stage-stops" aria-label="Pameran dan provinsi">
+            <select
+              aria-label={t('jelajah.pilihProvinsi')}
+              value={currentStop}
+              onChange={(event) => {
+                const [kind, index] = event.target.value.split('-')
+                if (kind === 'aset') travelToAsset(Number(index))
+                else travelTo(Number(index))
+              }}
+            >
+              <option value="" disabled>
+                {t('jelajah.pilihProvinsi')}
+              </option>
+              {stops.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
             {STATIONS.map(({ slug }, index) => (
               <button
                 key={slug}
@@ -231,22 +256,22 @@ export function Exploration({ texts, assets }: ExplorationProps) {
                 {collected.includes(slug) && <span className="visually-hidden"> (sudah didapat)</span>}
               </button>
             ))}
-            {assets.map(({ id, name }, index) => (
-              <button
-                key={id}
-                type="button"
-                aria-current={index === nearAsset ? 'step' : undefined}
-                onClick={() => {
-                  setTourStop(null)
-                  stageRef.current?.travelToAsset(index)
-                }}
-              >
-                {name}
-              </button>
-            ))}
           </nav>
         </>
       )}
     </section>
   )
+}
+
+/** Semua tempat yang bisa didatangi, urut menurut provinsi. */
+function listStops(texts: StationTexts, assets: PlacedAsset[], labelOf: (slug: StationSlug) => string) {
+  const stations = STATIONS.map(({ slug }, index) => ({
+    value: `pameran-${index}`,
+    region: texts[slug]?.region ?? null,
+    name: labelOf(slug),
+  }))
+  const places = assets.map(({ region, name }, index) => ({ value: `aset-${index}`, region, name }))
+  return [...stations, ...places]
+    .map(({ value, region, name }) => ({ value, label: region ? `${region}: ${name}` : name }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'id'))
 }
