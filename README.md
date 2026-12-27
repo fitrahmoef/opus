@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://opus-budaya.vercel.app"><b>Buka situsnya</b></a> &nbsp;·&nbsp;
   <a href="#fitur">Fitur</a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/yfTN4sIUpm8"><b>Tonton video demo</b></a> &nbsp;·&nbsp;
   <a href="#tech-stack">Tech stack</a> &nbsp;·&nbsp;
   <a href="#menjalankan-di-komputer-sendiri">Menjalankan</a> &nbsp;·&nbsp;
   <a href="#identitas-visual">Identitas visual</a>
