@@ -277,6 +277,14 @@ h2:focus {
   margin-bottom: 0.75rem;
 }
 
+.signup-note {
+  width: 100%;
+  max-width: 30rem;
+  padding-left: 0.8rem;
+  border-left: 4px solid var(--mengkudu);
+  font-size: 0.9375rem;
+}
+
 .notice {
   padding: 0.9rem 1.1rem;
   margin-bottom: 1.5rem;

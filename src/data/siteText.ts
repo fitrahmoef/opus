@@ -32,6 +32,8 @@ const TEXTS = {
   'umum.kaki': ['Keterangan di kaki halaman', 'Opus, perpustakaan budaya daerah. IT Competition 2026.'],
   'umum.lencana': ['Lencana arsip', 'Terverifikasi'],
   'umum.simpan': ['Tombol simpan', 'Simpan'],
+  'umum.simpanTamu': ['Ajakan daftar setelah menyimpan', 'Tersimpan di perangkat ini. Kalau mau, simpan juga di akun supaya bisa dibuka di mana saja.'],
+  'umum.daftarGratis': ['Tautan daftar', 'Daftar gratis'],
   'umum.tersimpan': ['Tombol sudah disimpan', 'Tersimpan'],
   'umum.tidakAdaJudul': ['Judul halaman tidak ditemukan', 'Bilah ini tidak ada di koleksi'],
   'umum.tidakAdaIsi': [
@@ -107,6 +109,8 @@ const TEXTS = {
   'kuis.adaSalah': ['Saat ada yang salah', 'Cek lagi jawaban di bawah, lalu coba sekali lagi.'],
   'kuis.jawabanmu': ['Jawaban pengunjung', 'Jawabanmu: {jawaban}'],
   'kuis.jawabanBenar': ['Jawaban benar', 'Jawaban benar: {jawaban}'],
+  'kuis.simpanTamu': ['Ajakan daftar setelah kuis', 'Hasil ini hanya tercatat di perangkatmu. Kalau mau, simpan di akun supaya bisa dilihat lagi.'],
+  'kuis.tersimpan': ['Nilai terbaik di akun', 'Nilai terbaikmu di akun: {benar} dari {jumlah} benar.'],
   'kuis.ulangi': ['Tombol ulangi', 'Ulangi kuis'],
   'kuis.bacaArsip': ['Tombol baca arsip', 'Baca arsip'],
   'kuis.lihatKoleksi': ['Tombol lihat koleksi', 'Lihat koleksi'],
@@ -214,7 +218,7 @@ const TEXTS = {
   'akun.masukJudul': ['Judul masuk', 'Masuk ke perpustakaan'],
   'akun.masukIsi': ['Pengantar masuk', 'Masuk untuk melihat pinjamanmu atau mengambil buku baru.'],
   'akun.daftarJudul': ['Judul daftar', 'Buat kartu perpustakaan'],
-  'akun.daftarIsi': ['Pengantar daftar', 'Gratis, dan langsung bisa meminjam sampai {buku} buku selama {hari} hari.'],
+  'akun.daftarIsi': ['Pengantar daftar', 'Gratis. Kamu bisa meminjam sampai {buku} buku selama {hari} hari, serta menyimpan arsip dan hasil kuis.'],
   'akun.googleMasuk': ['Tombol masuk Google', 'Masuk dengan Google'],
   'akun.googleDaftar': ['Tombol daftar Google', 'Daftar dengan Google'],
   'akun.googleGagal': [
@@ -241,7 +245,9 @@ const TEXTS = {
   'akun.ambilBuku': ['Tautan ambil buku', 'Ambil buku dari rak'],
   'akun.berikutnya': ['Judul saran bacaan', 'Bacaan berikutnya'],
   'akun.berikutnyaIsi': ['Isi saran bacaan', 'Bab pertama selalu bisa dibaca tanpa meminjam.'],
-  'akun.simpanan': ['Judul arsip tersimpan', 'Arsip tersimpan di perangkat ini'],
+  'akun.simpanan': ['Judul arsip tersimpan', 'Arsip tersimpan'],
+  'akun.kuis': ['Judul hasil kuis', 'Hasil kuis'],
+  'akun.kuisKosong': ['Saat belum ada hasil kuis', 'Belum ada kuis yang selesai. Kuisnya ada di halaman arsip, dan nilai terbaikmu akan muncul di sini.'],
   'akun.simpananKosong': [
     'Saat belum ada simpanan',
     'Belum ada arsip yang disimpan. Buka koleksi, lalu tekan Simpan di arsip yang ingin kamu baca lagi.',
@@ -252,13 +258,13 @@ const TEXTS = {
   'tanya.contoh1': ['Contoh pertanyaan 1', 'Apa itu Dalihan Na Tolu?'],
   'tanya.contoh2': ['Contoh pertanyaan 2', 'Cerita rakyat dari Papua'],
   'tanya.contoh3': ['Contoh pertanyaan 3', 'Opus ini untuk apa?'],
-  'tanya.pilihanAi': ['Pilihan AI', 'Jawab dengan AI Gemini (18 tahun ke atas)'],
+  'tanya.pilihanAi': ['Pilihan AI', 'Jawab dengan AI Gemini'],
   'tanya.menunggu': ['Saat menunggu jawaban', 'Harimau membuka catatan…'],
   'tanya.kolom': ['Label kolom pertanyaan', 'Pertanyaanmu'],
   'tanya.kirim': ['Tombol kirim', 'Kirim'],
   'tanya.catatanAi': ['Catatan saat AI menyala', 'Pertanyaan dikirim ke Google dan jawabannya bisa keliru.'],
   'privasi.judul': ['Judul', 'Privasi di Opus'],
-  'privasi.isi': ['Isi. Baris berawalan ## menjadi judul bagian.', `Katalog, bab pertama buku, dan planet bisa dibuka tanpa akun. Data baru disimpan saat kamu membuat akun, meminjam, atau mengirim arsip. Terakhir diperbarui 26 Desember 2026.
+  'privasi.isi': ['Isi. Baris berawalan ## menjadi judul bagian.', `Katalog, bab pertama buku, dan planet bisa dibuka tanpa akun. Data baru disimpan di server saat kamu membuat akun, memakainya, atau mengirim arsip. Terakhir diperbarui 27 Desember 2026.
 
 ## Akun pembaca
 Akun biasa menyimpan nama pengguna dan kata sandi yang sudah diacak, sehingga kata sandi aslinya tidak bisa dibaca siapa pun. Bila kamu salah memasukkan kata sandi, jumlah percobaannya dicatat sebentar untuk mencegah penebakan.
@@ -269,16 +275,19 @@ Dari Google, Opus hanya menyimpan nama dan nomor pengenal akunmu, supaya pinjama
 ## Pinjaman
 Judul yang dipinjam dan tenggatnya disimpan selama masa pinjam {hari} hari. Setelah lewat tenggat, catatannya dihapus begitu ada peminjaman berikutnya.
 
+## Arsip tersimpan dan hasil kuis
+Tanpa akun, arsip yang kamu simpan dan jawaban kuismu hanya tinggal di perangkatmu. Begitu kamu masuk, keduanya dipindahkan ke akun. Dari kuis, yang disimpan di akun hanya nilai terbaik.
+
 ## Kiriman arsip
 Nama, tulisan, dan rekaman yang kamu kirim dibaca kurator. Bila disetujui, semuanya tampil untuk umum di halaman arsip, termasuk namamu sebagai kontributor.
 
 ## Tanya Harimau
-Tanpa pilihan AI, jawaban diambil langsung dari koleksi dan tidak ada yang dikirim ke pihak lain. Bila kamu mencentang AI Gemini, pertanyaanmu dan beberapa pesan sebelumnya dikirim ke Gemini API milik Google. Google bisa memakai dan meninjaunya untuk mengembangkan layanannya, jadi jangan menulis data pribadi di sana. Pilihan ini untuk usia 18 tahun ke atas.
+Tanpa pilihan AI, jawaban diambil langsung dari koleksi dan tidak ada yang dikirim ke pihak lain. Bila kamu mencentang AI Gemini, pertanyaanmu dan beberapa pesan sebelumnya dikirim ke Gemini API milik Google. Google bisa memakai dan meninjaunya untuk mengembangkan layanannya, jadi jangan menulis data pribadi di sana. Sesuai syarat Google, pilihan ini untuk usia 18 tahun ke atas.
 
 Opus tidak menyimpan isi obrolan; riwayatnya hilang saat halaman ditutup atau dimuat ulang. Untuk membatasi pemakaian, alamat IP dicatat sementara dalam bentuk teracak.
 
 ## Cookie dan penyimpanan peramban
-Opus memakai cookie hanya untuk menjaga sesi masuk. Daftar arsip tersimpan dan bilah yang kamu kumpulkan di planet tinggal di perangkatmu. Tidak ada iklan atau pelacak.
+Opus memakai cookie hanya untuk menjaga sesi masuk. Penyimpanan peramban dipakai untuk simpanan tanpa akun dan bilah yang kamu kumpulkan di planet. Tidak ada iklan atau pelacak.
 
 ## Penyimpanan dan penghapusan
 Situs ini berjalan di Vercel dan datanya disimpan di Turso. Data tidak dijual atau dipakai untuk iklan. Untuk menghapus akun atau kiriman, hubungi tim lewat halaman Issues di GitHub, https://github.com/fitrahmoef/opus/issues. Halaman itu terbuka untuk umum, jadi cukup tulis permintaannya tanpa data pribadi.`],

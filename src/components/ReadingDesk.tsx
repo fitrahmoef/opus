@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { leaveAccount } from '@/app/akun/actions'
 import { giveBack } from '@/app/buku/actions'
+import { QuizShelf } from '@/components/QuizShelf'
 import { SavedShelf } from '@/components/SavedShelf'
 import type { Translate } from '@/data/siteText'
 import { listArchives } from '@/lib/archives'
@@ -83,6 +84,11 @@ export async function ReadingDesk({ reader }: { reader: Reader }) {
           <SavedShelf
             archives={archives.map(({ slug, title, region, category }) => ({ slug, title, region, category }))}
           />
+        </section>
+
+        <section aria-labelledby="hasil-kuis">
+          <h2 id="hasil-kuis">{t('akun.kuis')}</h2>
+          <QuizShelf archives={archives.map(({ slug, title, category }) => ({ slug, title, category }))} />
         </section>
       </div>
     </>

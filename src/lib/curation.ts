@@ -77,6 +77,8 @@ export async function removeArchive(db: Client, id: string): Promise<void> {
   await db.batch(
     [
       { sql: 'DELETE FROM recordings WHERE archive_id = ?', args: [id] },
+      { sql: 'DELETE FROM saved_archives WHERE archive_id = ?', args: [id] },
+      { sql: 'DELETE FROM quiz_results WHERE archive_id = ?', args: [id] },
       { sql: 'DELETE FROM archives WHERE id = ?', args: [id] },
       { sql: 'INSERT OR IGNORE INTO removed_seeds (id) VALUES (?)', args: [id] },
       deleteImage(`arsip/${id}`),

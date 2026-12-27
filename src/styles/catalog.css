@@ -220,6 +220,12 @@
   width: 100%;
 }
 
+/* Lebar kolom tetap mengikuti tombol, bukan panjang ajakannya. */
+.leaf-actions .signup-note {
+  width: 0;
+  min-width: 100%;
+}
+
 .empty-state {
   display: grid;
   justify-items: start;

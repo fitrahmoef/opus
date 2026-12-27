@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { useProgress } from '@/components/Progress'
+import { SignUpNote } from '@/components/SignUpNote'
 import { useText } from '@/components/SiteContent'
 import { pairLines, splitLines } from '@/lib/text'
 import type { QuizQuestion } from '@/lib/types'
@@ -16,6 +18,8 @@ interface QuizProps {
 
 export function Quiz({ slug, summary, contentLocal, contentId, questions }: QuizProps) {
   const t = useText()
+  const { isSignedIn, results, finishQuiz } = useProgress()
+  const best = results.find((item) => item.slug === slug)
   const [hasStarted, setHasStarted] = useState(false)
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
@@ -26,11 +30,19 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
     setHasStarted(false)
   }
 
+  function advance() {
+    if (step + 1 === questions.length) finishQuiz({ slug, answers })
+    setStep(step + 1)
+  }
+
+  const bestNote = best && <p>{t('kuis.tersimpan', { benar: best.correct, jumlah: best.total })}</p>
+
   if (!hasStarted) {
     const pairs = pairLines(contentLocal, contentId)
     return (
       <section className="quiz">
         <p>{summary}</p>
+        {bestNote}
         <h2>{t('kuis.bacaDulu')}</h2>
         <ul className="quiz-reading">
           {pairs
@@ -60,6 +72,7 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
             ? t('kuis.semuaBenar')
             : t('kuis.adaSalah')}
         </p>
+        {isSignedIn ? bestNote : <SignUpNote>{t('kuis.simpanTamu')}</SignUpNote>}
         <ol className="quiz-review">
           {questions.map((item, index) => (
             <li key={item.question}>
@@ -120,7 +133,7 @@ export function Quiz({ slug, summary, contentLocal, contentId, questions }: Quiz
       </div>
       <div role="status">{hasAnswered && <p className="quiz-explanation">{explanation}</p>}</div>
       {hasAnswered && (
-        <button type="button" className="button" onClick={() => setStep(step + 1)}>
+        <button type="button" className="button" onClick={advance}>
           {step + 1 === questions.length ? t('kuis.lihatHasil') : t('kuis.berikutnya')}
         </button>
       )}

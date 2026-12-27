@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { useProgress } from '@/components/Progress'
 import { useText } from '@/components/SiteContent'
-import { useSavedArchives } from '@/components/useSavedArchives'
 import { CATEGORY_CLASS } from '@/lib/category'
 import type { ArchiveSummary } from '@/lib/types'
 
@@ -10,7 +10,7 @@ type SavedArchive = Pick<ArchiveSummary, 'slug' | 'title' | 'region' | 'category
 
 export function SavedShelf({ archives }: { archives: SavedArchive[] }) {
   const t = useText()
-  const { savedSlugs } = useSavedArchives()
+  const { savedSlugs } = useProgress()
   const saved = archives.filter(({ slug }) => savedSlugs.includes(slug))
 
   if (saved.length === 0) {

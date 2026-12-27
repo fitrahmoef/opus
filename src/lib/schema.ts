@@ -50,6 +50,18 @@ export const SCHEMA = [
     due_at INTEGER NOT NULL,
     PRIMARY KEY (reader_id, book_slug)
   )`,
+  `CREATE TABLE IF NOT EXISTS saved_archives (
+    reader_id TEXT NOT NULL REFERENCES readers (id) ON DELETE CASCADE,
+    archive_id TEXT NOT NULL REFERENCES archives (id) ON DELETE CASCADE,
+    PRIMARY KEY (reader_id, archive_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS quiz_results (
+    reader_id TEXT NOT NULL REFERENCES readers (id) ON DELETE CASCADE,
+    archive_id TEXT NOT NULL REFERENCES archives (id) ON DELETE CASCADE,
+    correct INTEGER NOT NULL,
+    total INTEGER NOT NULL,
+    PRIMARY KEY (reader_id, archive_id)
+  )`,
   `CREATE TABLE IF NOT EXISTS curators (
     id TEXT PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,

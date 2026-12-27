@@ -2,11 +2,14 @@ import { createClient, type Client } from '@libsql/client'
 import { PDFDocument } from 'pdf-lib'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { BOOKS, SHELVES } from '@/data/books'
+import { SEED_ARCHIVES } from '@/data/seed'
 import { createBookPdf } from '@/lib/bookPdf'
+import { removeArchive } from '@/lib/curation'
 import { prepareDatabase, resolveDatabase } from '@/lib/db'
 import { countDaysLeft, suggestBooks } from '@/lib/desk'
 import { getSignInOrigin, readIdToken } from '@/lib/google'
 import { borrowBook, listLoans, LOAN_DAYS, MAX_LOANS, returnBook } from '@/lib/loans'
+import { loadProgress, recordQuizzes, removeFromAccount, saveToAccount } from '@/lib/progress'
 import { findOrCreateGoogleReader, registerReader, signInReader } from '@/lib/readers'
 import { toReturnPath } from '@/lib/returnPath'
 import { readToken, signToken } from '@/lib/session'
@@ -166,6 +169,51 @@ describe('peminjaman', () => {
     expect(await listLoans(db, a, later)).toEqual([])
     await borrowBook(db, b, BOOKS[1].slug, later)
     expect((await db.execute('SELECT reader_id FROM loans')).rows).toHaveLength(1)
+  })
+})
+
+describe('simpanan dan hasil kuis di akun', () => {
+  const [first, second] = SEED_ARCHIVES
+  const key = first.quiz.map(({ answerIndex }) => answerIndex)
+  const wrong = key.map((answer) => (answer === 0 ? 1 : 0))
+  const join = async (name: string) => (await registerReader(db, name, PASSWORD))!.id
+
+  test('arsip tersimpan milik masing-masing pembaca', async () => {
+    const [a, b] = [await join('sekar'), await join('bayu')]
+    await saveToAccount(db, a, [first.slug, second.slug, first.slug, 'tidak-ada'])
+    await saveToAccount(db, b, [first.slug])
+    await removeFromAccount(db, a, first.slug)
+    expect((await loadProgress(db, a)).savedSlugs).toEqual([second.slug])
+    expect((await loadProgress(db, b)).savedSlugs).toEqual([first.slug])
+  })
+
+  test('nilai kuis dihitung di server dan yang terbaik dipertahankan', async () => {
+    const id = await join('sekar')
+    await recordQuizzes(db, id, [{ slug: first.slug, answers: wrong }])
+    expect((await loadProgress(db, id)).results).toEqual([{ slug: first.slug, correct: 0, total: key.length }])
+    await recordQuizzes(db, id, [
+      { slug: first.slug, answers: key },
+      { slug: first.slug, answers: wrong },
+    ])
+    expect((await loadProgress(db, id)).results).toEqual([{ slug: first.slug, correct: key.length, total: key.length }])
+  })
+
+  test('jawaban yang tidak lengkap dan arsip yang tidak ada dilewati', async () => {
+    const id = await join('sekar')
+    await recordQuizzes(db, id, [
+      { slug: first.slug, answers: key.slice(1) },
+      { slug: 'tidak-ada', answers: key },
+    ])
+    expect((await loadProgress(db, id)).results).toEqual([])
+  })
+
+  test('ikut hilang saat arsipnya dihapus', async () => {
+    const id = await join('sekar')
+    await saveToAccount(db, id, [first.slug])
+    await recordQuizzes(db, id, [{ slug: first.slug, answers: key }])
+    await removeArchive(db, `seed-${first.slug}`)
+    expect(await loadProgress(db, id)).toEqual({ savedSlugs: [], results: [] })
+    expect((await db.execute('SELECT 1 FROM quiz_results')).rows).toHaveLength(0)
   })
 })
 

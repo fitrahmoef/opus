@@ -7,10 +7,14 @@ import {
   Plus_Jakarta_Sans,
 } from 'next/font/google'
 import { AskTiger } from '@/components/AskTiger'
+import { ProgressProvider } from '@/components/Progress'
 import { SiteContentProvider } from '@/components/SiteContent'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { getDatabase } from '@/lib/db'
 import { imageUrl } from '@/lib/images'
+import { loadProgress } from '@/lib/progress'
+import { getReader } from '@/lib/readerSession'
 import { loadSiteContent, toCssVariables } from '@/lib/siteContent'
 import '@/styles/base.css'
 import '@/styles/catalog.css'
@@ -43,7 +47,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#232f72' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const content = await loadSiteContent()
+  const [content, reader] = await Promise.all([loadSiteContent(), getReader()])
+  const progress = reader && (await loadProgress(await getDatabase(), reader.id))
   const fonts = [display, body, javanese, buginese, rejang].map((font) => font.variable).join(' ')
   return (
     <html lang="id" className={fonts} style={toCssVariables(content)}>
@@ -52,10 +57,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Langsung ke isi
         </a>
         <SiteContentProvider texts={content.texts} logoUrl={imageUrl(content.images, 'situs/logo')}>
-          <SiteHeader />
-          <main id="isi">{children}</main>
-          <SiteFooter />
-          <AskTiger />
+          <ProgressProvider key={reader?.id} account={progress}>
+            <SiteHeader />
+            <main id="isi">{children}</main>
+            <SiteFooter />
+            <AskTiger />
+          </ProgressProvider>
         </SiteContentProvider>
       </body>
     </html>

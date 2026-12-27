@@ -38,7 +38,7 @@ const GUIDES: Passage[] = [
     'Akun',
     '/akun',
     'cara daftar masuk login akun google kata sandi',
-    'Daftar dan masuk ada di halaman Akun, memakai nama pengguna dan kata sandi atau akun Google. Setelah masuk, halaman ini menampilkan buku pinjaman, sisa hari, dan arsip tersimpan. Membaca arsip dan bab pertama buku tidak perlu akun.',
+    'Daftar dan masuk ada di halaman Akun, memakai nama pengguna dan kata sandi atau akun Google. Setelah masuk, halaman ini menampilkan buku pinjaman, sisa hari, arsip tersimpan, dan hasil kuis. Membaca arsip, menyimpannya, mengerjakan kuis, dan membuka bab pertama buku tidak perlu akun.',
   ),
   guide(
     'Kontribusi',

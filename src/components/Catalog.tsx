@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { Leaf } from '@/components/Leaf'
+import { useProgress } from '@/components/Progress'
 import { useText } from '@/components/SiteContent'
-import { useSavedArchives } from '@/components/useSavedArchives'
 import { filterArchives, parseFilter, serializeFilter, type CatalogFilter } from '@/lib/catalog'
 import { CATEGORIES, type ArchiveSummary } from '@/lib/types'
 
@@ -16,7 +16,7 @@ export function Catalog({ archives }: { archives: ArchiveSummary[] }) {
   const searchParams = useSearchParams()
   const [filter, setFilter] = useState(() => parseFilter(new URLSearchParams(searchParams)))
   const [openSlug, setOpenSlug] = useState<string | null>(archives[0]?.slug ?? null)
-  const { savedSlugs } = useSavedArchives()
+  const { savedSlugs } = useProgress()
 
   const regions = [...new Set(archives.map((archive) => archive.region))].sort()
   const visibleArchives = filterArchives(archives, filter, savedSlugs)

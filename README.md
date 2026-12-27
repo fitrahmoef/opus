@@ -20,7 +20,7 @@ Ungkapan, naskah, dan tradisi daerah tersebar di banyak tempat. Sering kali yang
 
 ### Katalog yang ditarik seperti lontar
 
-Setiap arsip adalah satu bilah dalam bundel. Bilah bisa dicari, disaring menurut kategori dan daerah, lalu disimpan. Pilihan filter ikut tersimpan di URL sehingga bisa dibagikan.
+Setiap arsip adalah satu bilah dalam bundel. Bilah bisa dicari, disaring menurut kategori dan daerah, lalu disimpan tanpa perlu akun. Pilihan filter ikut tersimpan di URL sehingga bisa dibagikan.
 
 <img src="docs/gambar/katalog.jpg" alt="Katalog berbentuk bundel lontar dengan pencarian dan filter" width="100%">
 
@@ -73,6 +73,8 @@ Di antara pameran itu berdiri 31 aset budaya, sehingga ke-38 provinsi terwakili:
 
 Teks daerah dan terjemahannya bisa dibaca bergantian atau berdampingan, dengan tombol dengar di tiap baris. Setelah itu ada kuis tiga soal beserta pembahasannya.
 
+Menyimpan arsip dan mengerjakan kuis tidak perlu akun. Pengunjung yang ingin membawanya ke perangkat lain bisa mendaftar; simpanan dan hasil kuis di perangkatnya langsung pindah ke akun.
+
 <table>
   <tr>
     <td width="50%"><img src="docs/gambar/pembaca.jpg" alt="Halaman arsip Hanacaraka dengan aksara Jawa"></td>
@@ -84,7 +86,7 @@ Teks daerah dan terjemahannya bisa dibaca bergantian atau berdampingan, dengan t
 
 Maskot Opus bisa ditanya lewat tombol di sudut layar. Pertanyaan dicocokkan dulu dengan arsip, buku, dan panduan situs, lalu Gemini menyusun jawabannya hanya dari catatan yang ditemukan, lengkap dengan tautan halamannya. Bab lanjutan buku tidak ikut dikirim, jadi akhir ceritanya tetap ada di buku pinjaman.
 
-Semua umur bisa bertanya, termasuk soal Opus sendiri. Secara bawaan jawabannya diambil langsung dari koleksi tanpa AI. Jawaban Gemini menyala lewat kotak centang dan, sesuai syarat Gemini API, untuk usia 18 tahun ke atas. Saat Gemini gangguan atau kuotanya habis, jawaban kembali diambil dari koleksi. Batasnya 40 pertanyaan per 10 menit untuk tiap pengunjung.
+Semua umur bisa bertanya, termasuk soal Opus sendiri. Secara bawaan jawabannya diambil langsung dari koleksi tanpa AI. Jawaban Gemini menyala lewat satu kotak centang. Saat Gemini gangguan atau kuotanya habis, jawaban kembali diambil dari koleksi. Batasnya 40 pertanyaan per 10 menit untuk tiap pengunjung.
 
 ### Kiriman warga, diperiksa kurator
 
@@ -107,7 +109,7 @@ Setelah masuk dengan nama pengguna dan kata sandi, kurator bisa menambah, mengub
 | `/` | Katalog arsip dengan pencarian, filter, dan simpanan |
 | `/perpustakaan` | Ruang 3D dengan enam rak, ditambah daftar bukunya |
 | `/buku/[slug]` | Isi buku, peminjaman, dan unduhan PDF |
-| `/akun` | Masuk dan daftar. Setelah masuk: meja baca berisi pinjaman, sisa hari, saran bacaan, dan arsip tersimpan |
+| `/akun` | Masuk dan daftar. Setelah masuk: meja baca berisi pinjaman, sisa hari, saran bacaan, arsip tersimpan, dan hasil kuis |
 | `/jelajah` | Planet 3D berbentuk kepulauan Indonesia dengan tujuh pameran interaktif dan aset budaya 38 provinsi |
 | `/arsip/[slug]` | Teks daerah, terjemahan, pelafalan, dan asal-usul sumber |
 | `/kuis/[slug]` | Ringkasan bacaan, tiga soal, dan pembahasan |
