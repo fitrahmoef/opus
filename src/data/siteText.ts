@@ -32,7 +32,7 @@ const TEXTS = {
   'umum.kaki': ['Keterangan di kaki halaman', 'Opus, perpustakaan budaya daerah. IT Competition 2026.'],
   'umum.lencana': ['Lencana arsip', 'Terverifikasi'],
   'umum.simpan': ['Tombol simpan', 'Simpan'],
-  'umum.simpanTamu': ['Ajakan daftar setelah menyimpan', 'Tersimpan di perangkat ini. Kalau mau, simpan juga di akun supaya bisa dibuka di mana saja.'],
+  'umum.simpanTamu': ['Ajakan daftar setelah menyimpan', 'Tersimpan di browser ini saja. Kalau mau, buat akun supaya bisa dibuka dari HP atau laptop lain.'],
   'umum.daftarGratis': ['Tautan daftar', 'Daftar gratis'],
   'umum.tersimpan': ['Tombol sudah disimpan', 'Tersimpan'],
   'umum.tidakAdaJudul': ['Judul halaman tidak ditemukan', 'Bilah ini tidak ada di koleksi'],
@@ -85,7 +85,7 @@ const TEXTS = {
   'arsip.pelan': ['Pilihan pelan', 'Pelan'],
   'arsip.tanpaSuara': [
     'Saat suara tidak tersedia',
-    'Peramban ini tidak punya suara bahasa Indonesia. Coba buka di Microsoft Edge atau Chrome Android.',
+    'Browser ini tidak punya suara bahasa Indonesia. Coba buka di Microsoft Edge atau Chrome Android.',
   ],
   'arsip.suaraIndonesia': [
     'Keterangan suara Indonesia',
@@ -110,7 +110,7 @@ const TEXTS = {
   'kuis.adaSalah': ['Saat ada yang salah', 'Cek lagi jawaban di bawah, lalu coba sekali lagi.'],
   'kuis.jawabanmu': ['Jawaban pengunjung', 'Jawabanmu: {jawaban}'],
   'kuis.jawabanBenar': ['Jawaban benar', 'Jawaban benar: {jawaban}'],
-  'kuis.simpanTamu': ['Ajakan daftar setelah kuis', 'Hasil ini hanya tercatat di perangkatmu. Kalau mau, simpan di akun supaya bisa dilihat lagi.'],
+  'kuis.simpanTamu': ['Ajakan daftar setelah kuis', 'Hasil ini tersimpan di browser ini saja. Kalau mau, buat akun supaya bisa dilihat dari HP atau laptop lain.'],
   'kuis.tersimpan': ['Nilai terbaik di akun', 'Nilai terbaikmu di akun: {benar} dari {jumlah} benar.'],
   'kuis.ulangi': ['Tombol ulangi', 'Ulangi kuis'],
   'kuis.bacaArsip': ['Tombol baca arsip', 'Baca arsip'],
@@ -173,12 +173,12 @@ const TEXTS = {
   'jelajah.petunjukPonsel': ['Petunjuk di ponsel', 'Jalan dengan joystick.'],
   'jelajah.petunjukLain': ['Petunjuk lain', 'Bisa juga ketuk tanah. Geser untuk melihat sekeliling.'],
   'jelajah.tanpa3dJudul': ['Judul tanpa 3D', 'Planet 3D tidak bisa dibuka di sini'],
-  'jelajah.tanpa3dIsi': ['Isi tanpa 3D', 'Peramban ini tidak menyediakan WebGL. Ketujuh arsipnya tetap bisa dibaca.'],
+  'jelajah.tanpa3dIsi': ['Isi tanpa 3D', 'Browser ini tidak menyediakan WebGL. Ketujuh arsipnya tetap bisa dibaca.'],
   'jelajah.dengar': ['Tombol dengar', 'Dengar bahasa {bahasa}'],
   'jelajah.berhenti': ['Tombol berhenti', 'Berhenti'],
   'jelajah.pilihProvinsi': ['Pilihan provinsi', 'Pilih provinsi'],
   'jelajah.bacaArsip': ['Tombol baca arsip', 'Baca arsip'],
-  'jelajah.tanpaSuara': ['Saat suara tidak tersedia', 'Peramban ini tidak punya suara bahasa Indonesia.'],
+  'jelajah.tanpaSuara': ['Saat suara tidak tersedia', 'Browser ini tidak punya suara bahasa Indonesia.'],
   'jelajah.lengkap': ['Saat semua bilah didapat', 'Ketujuh bilah sudah lengkap.'],
   'jelajah.tambahBilah': ['Tautan setelah lengkap', 'Tambahkan bilah dari daerahmu'],
   'jelajah.sebelumnya': ['Tombol sebelumnya', 'Sebelumnya'],
@@ -277,7 +277,7 @@ Dari Google, Opus hanya menyimpan nama dan nomor pengenal akunmu, supaya pinjama
 Judul yang dipinjam dan tenggatnya disimpan selama masa pinjam {hari} hari. Setelah lewat tenggat, catatannya dihapus begitu ada peminjaman berikutnya.
 
 ## Arsip tersimpan dan hasil kuis
-Tanpa akun, arsip yang kamu simpan dan jawaban kuismu hanya tinggal di perangkatmu. Begitu kamu masuk, keduanya dipindahkan ke akun. Dari kuis, yang disimpan di akun hanya nilai terbaik.
+Tanpa akun, arsip yang kamu simpan dan jawaban kuismu hanya tinggal di browser yang kamu pakai. Begitu kamu masuk, keduanya dipindahkan ke akun. Dari kuis, yang disimpan di akun hanya nilai terbaik.
 
 ## Kiriman arsip
 Nama, tulisan, dan rekaman yang kamu kirim dibaca kurator. Bila disetujui, semuanya tampil untuk umum di halaman arsip, termasuk namamu sebagai kontributor.
@@ -287,8 +287,8 @@ Tanpa pilihan AI, jawaban diambil langsung dari koleksi dan tidak ada yang dikir
 
 Opus tidak menyimpan isi obrolan; riwayatnya hilang saat halaman ditutup atau dimuat ulang. Untuk membatasi pemakaian, alamat IP dicatat sementara dalam bentuk teracak.
 
-## Cookie dan penyimpanan peramban
-Opus memakai cookie hanya untuk menjaga sesi masuk. Penyimpanan peramban dipakai untuk simpanan tanpa akun dan bilah yang kamu kumpulkan di planet. Tidak ada iklan atau pelacak.
+## Cookie dan penyimpanan browser
+Opus memakai cookie hanya untuk menjaga sesi masuk. Penyimpanan browser dipakai untuk simpanan tanpa akun dan bilah yang kamu kumpulkan di planet. Tidak ada iklan atau pelacak.
 
 ## Penyimpanan dan penghapusan
 Situs ini berjalan di Vercel dan datanya disimpan di Turso. Data tidak dijual atau dipakai untuk iklan. Untuk menghapus akun atau kiriman, hubungi tim lewat halaman Issues di GitHub, https://github.com/fitrahmoef/opus/issues. Halaman itu terbuka untuk umum, jadi cukup tulis permintaannya tanpa data pribadi.`],
