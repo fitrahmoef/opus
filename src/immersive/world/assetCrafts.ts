@@ -323,3 +323,99 @@ export function createBisj(): THREE.Group {
   for (const [x, y] of [[0.32, 2.62], [0.62, 2.75]]) addMesh(group, new THREE.TorusGeometry(0.09, 0.025, 6, 14), paint, [x, y, 0.05])
   return group
 }
+
+export function createNgarot(): THREE.Group {
+  const group = new THREE.Group()
+  const skin = createToon({ color: '#c98a5e' })
+  const ink = createToon({ color: PALETTE.tinta })
+  const black = createToon({ color: '#2b2a33' })
+  const batik = createToon({ color: '#8a5a34' })
+  const flowers = ['#ffffff', GOLD, '#d8527a', '#6fae4e'].map((color) => createToon({ color }))
+
+  function addPerson(x: number, z: number, top: THREE.Material, skirt: THREE.Material): THREE.Group {
+    const person = new THREE.Group()
+    person.position.set(x, 0, z)
+    group.add(person)
+    addMesh(person, new THREE.CylinderGeometry(0.25, 0.33, 0.95, 16), skirt, [0, 0.48, 0])
+    addMesh(person, new THREE.CylinderGeometry(0.2, 0.27, 0.62, 16), top, [0, 1.22, 0])
+    addMesh(person, new THREE.CylinderGeometry(0.09, 0.1, 0.16, 10), skin, [0, 1.58, 0])
+    addMesh(person, new THREE.SphereGeometry(0.26, 20, 16), skin, [0, 1.83, 0])
+    for (const side of [-1, 1]) {
+      addMesh(person, new THREE.CylinderGeometry(0.07, 0.085, 0.62, 9), top, [side * 0.29, 1.2, 0.04], [-0.12, 0, side * 0.2])
+      addMesh(person, new THREE.SphereGeometry(0.075, 10, 8), skin, [side * 0.35, 0.87, 0.09])
+      addMesh(person, new THREE.SphereGeometry(0.03, 8, 6), ink, [side * 0.09, 1.84, 0.245])
+    }
+    return person
+  }
+
+  for (const [x, kebaya, sash] of [[-0.85, '#d8527a', GOLD], [0.85, '#3f8a55', '#d8394b']] as const) {
+    const girl = addPerson(x, 0.25, createToon({ color: kebaya }), batik)
+    addMesh(girl, new THREE.SphereGeometry(0.275, 18, 14), ink, [0, 1.87, -0.05])
+    addMesh(girl, new THREE.BoxGeometry(0.11, 0.75, 0.04), createToon({ color: sash }), [0, 1.2, 0.25], [-0.1, 0, 0.55])
+    // Untaian bunga bersusun melingkari kepala, dengan ujung menjuntai di kedua sisi.
+    for (let ring = 0; ring < 3; ring += 1) {
+      const radius = 0.29 - ring * 0.06
+      for (let index = 0; index < 12; index += 1) {
+        const angle = (index / 12) * Math.PI * 2 + ring * 0.26
+        addMesh(girl, new THREE.SphereGeometry(0.065, 8, 6), flowers[(index + ring) % 4], [Math.cos(angle) * radius, 2 + ring * 0.1, Math.sin(angle) * radius])
+      }
+    }
+    for (const side of [-1, 1]) {
+      for (let bead = 0; bead < 4; bead += 1) addMesh(girl, new THREE.SphereGeometry(0.045, 8, 6), flowers[bead % 2], [side * 0.29, 1.9 - bead * 0.09, 0.05])
+    }
+  }
+
+  const boy = addPerson(0, -0.35, black, black)
+  addMesh(boy, new THREE.CylinderGeometry(0.255, 0.275, 0.16, 18), batik, [0, 1.99, 0])
+  addMesh(boy, new THREE.ConeGeometry(0.1, 0.26, 4), batik, [0, 2.13, 0.2], [-0.25, Math.PI / 4, 0])
+  addMesh(boy, new THREE.BoxGeometry(0.06, 0.6, 0.03), skin, [0, 1.25, 0.225], [-0.1, 0, 0])
+  return group
+}
+
+// Bait pertama pupuh Pangkur, sama dengan teks di arsipnya.
+const WEDHATAMA_PAGES = [
+  ['Mingkar-mingkur', 'ing angkara,', 'akarana', 'karenan mardi siwi,', 'sinawung', 'resmining kidung,'],
+  ['sinuba sinukarta,', 'mrih kretarta pakartining', 'ngèlmu luhung,', 'kang tumrap nèng', 'tanah Jawa,', 'agama ageming aji.'],
+]
+
+function paintPage(lines: readonly string[]): THREE.CanvasTexture {
+  return paintTexture(384, 512, (context) => {
+    context.fillStyle = '#f4e6c1'
+    context.fillRect(0, 0, 384, 512)
+    context.strokeStyle = '#a3202a'
+    context.lineWidth = 12
+    context.strokeRect(20, 20, 344, 472)
+    context.strokeStyle = GOLD
+    context.lineWidth = 7
+    context.strokeRect(36, 36, 312, 440)
+    context.fillStyle = PALETTE.tinta
+    context.font = '600 31px serif'
+    context.textAlign = 'center'
+    lines.forEach((line, index) => context.fillText(line, 192, 108 + index * 64, 286))
+  })
+}
+
+export function createWedhatama(): THREE.Group {
+  const group = new THREE.Group()
+  const wood = createWood('#7a3a24', 491)
+  const gold = createToon({ color: GOLD })
+  addMesh(group, new THREE.BoxGeometry(2.3, 0.14, 1.2), wood, [0, 0.07, 0])
+  for (const x of [-0.8, 0.8]) {
+    addMesh(group, new THREE.BoxGeometry(0.14, 0.95, 0.7), wood, [x, 0.6, -0.05])
+    addMesh(group, new THREE.BoxGeometry(0.16, 0.08, 0.8), gold, [x, 0.24, -0.05])
+  }
+  const desk = new THREE.Group()
+  desk.position.set(0, 1.55, 0)
+  desk.rotation.x = -0.45
+  group.add(desk)
+  addMesh(desk, new THREE.BoxGeometry(2.6, 1.75, 0.1), wood, [0, 0, -0.16])
+  addMesh(desk, new THREE.BoxGeometry(2.6, 0.12, 0.34), wood, [0, -0.86, 0.02])
+  addMesh(desk, new THREE.BoxGeometry(2.36, 1.56, 0.05), createToon({ color: '#a3202a' }), [0, 0, -0.08])
+  const paper = createToon({ color: '#e3cf9f' })
+  for (const [index, side] of [-1, 1].entries()) {
+    addMesh(desk, new THREE.BoxGeometry(1.1, 1.46, 0.1), paper, [side * 0.565, 0, 0.02], [0, side * -0.1, 0])
+    addMesh(desk, new THREE.PlaneGeometry(1.08, 1.44), createToon({ map: paintPage(WEDHATAMA_PAGES[index]) }), [side * 0.56, 0, 0.075], [0, side * -0.1, 0])
+  }
+  addMesh(desk, new THREE.BoxGeometry(0.06, 1.7, 0.02), createToon({ color: PALETTE.tali }), [0, -0.12, 0.05])
+  return group
+}

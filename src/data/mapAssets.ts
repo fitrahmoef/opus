@@ -1,6 +1,6 @@
 import type { MapAssetInput } from '@/lib/mapPlaces'
 
-// Satu aset untuk tiap provinsi di luar tujuh pameran.
+// Satu aset untuk tiap provinsi di luar tujuh pameran, ditambah Ngarot dan Wedhatama.
 export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
   {
     slug: 'aceh',
@@ -404,6 +404,32 @@ export const SEED_MAP_ASSETS: readonly (MapAssetInput & { slug: string })[] = [
       'Tiang ukir berisi sosok leluhur yang bersusun ke atas, dibuat untuk mengenang orang yang meninggal.',
     sourceName: 'Wikipedia, Bisj pole',
     sourceUrl: 'https://en.wikipedia.org/wiki/Bisj_pole',
+  },
+  {
+    slug: 'ngarot',
+    name: 'Arak-arakan Ngarot',
+    model: 'ngarot',
+    region: 'Jawa Barat',
+    archiveSlug: 'ngarot-lelea',
+    east: -1.13,
+    north: -0.39,
+    description:
+      'Muda-mudi Desa Lelea di Indramayu berarak keliling desa menyambut musim tanam. Para gadis berkebaya dengan mahkota bunga segar.',
+    sourceName: 'RRI, Mengenal Ngarot',
+    sourceUrl: 'https://rri.co.id/budaya/2620315/mengenal-ngarot-tradisi-unik-warga-indramayu-menyambut-musim-tanam',
+  },
+  {
+    slug: 'wedhatama',
+    name: 'Serat Wedhatama',
+    model: 'wedhatama',
+    region: 'Jawa Tengah',
+    archiveSlug: 'wedhatama-pangkur',
+    east: -0.38,
+    north: -0.45,
+    description:
+      'Karya Mangkunegara IV berisi seratus bait tembang tentang budi luhur. Bait pertamanya terbuka di meja ini.',
+    sourceName: 'Perpustakaan UGM, Wedatama',
+    sourceUrl: 'https://langka.lib.ugm.ac.id/viewer/index/1110',
   },
 ]
 

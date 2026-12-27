@@ -40,6 +40,8 @@ export const MAP_MODELS = {
   megalit: 'Arca megalit',
   sasi: 'Tanda sasi',
   bisj: 'Patung bisj',
+  ngarot: 'Muda-mudi Ngarot',
+  wedhatama: 'Kitab di atas meja',
   papan: 'Papan bergambar',
 } as const
 export type MapModel = keyof typeof MAP_MODELS

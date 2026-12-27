@@ -31,6 +31,8 @@ const ASSET_SCALE = 0.85
 const WILD_GAP = { station: 6.5, asset: 3.8 }
 // Titik kamera saat pemain memandang aset. Pohon di sini akan menutupi layar.
 const ASSET_CAMERA_DISTANCE = 6.5
+// Titik-titik dari aset ke kamera yang tidak boleh tertutup pohon pameran di dekatnya.
+const ASSET_VIEW = { steps: [0, 2.2, 4.4, ASSET_CAMERA_DISTANCE], gap: 1.8 }
 const PLANT_ATTEMPTS = 40
 const PLANTS_PER_ISLAND = 9
 const WILD_PLANTS = 44
@@ -114,6 +116,14 @@ export function createIslands(
   const obstacles: Obstacle[] = []
   const buildings: THREE.Object3D[] = []
 
+  const assetViews = assets.flatMap(({ east, north }) => {
+    const frame = createFrame(toDirection([east, north]))
+    return ASSET_VIEW.steps.map((distance) => directionAt(frame, 0, distance))
+  })
+  const canPlant = (spot: THREE.Vector3) =>
+    shoreDistance(spot) > 0.02 &&
+    assetViews.every((view) => view.angleTo(spot) * PLANET_RADIUS > ASSET_VIEW.gap)
+
   const islands = STATIONS.map(({ slug }, index): Island => {
     const direction = stationDirection(slug)
     const frame = createFrame(direction)
@@ -135,7 +145,7 @@ export function createIslands(
     obstacles.push({ center: keeperDirection, radius: 0.45 })
     group.add(exhibit.group, building, keeper.group)
 
-    for (const plant of scatterPlants(index, style, (x, z) => shoreDistance(directionAt(frame, x, z)) > 0.02)) {
+    for (const plant of scatterPlants(index, style, (x, z) => canPlant(directionAt(frame, x, z)))) {
       obstacles.push({ center: place(plant.object, frame, plant.x, plant.z, plant.turn), radius: 0.4 })
       group.add(plant.object)
     }
@@ -184,7 +194,7 @@ export function createIslands(
   return { group, islands, assetPlaces, obstacles, buildings }
 }
 
-function scatterPlants(seed: number, style: IslandStyle, isDry: (x: number, z: number) => boolean) {
+function scatterPlants(seed: number, style: IslandStyle, canPlant: (x: number, z: number) => boolean) {
   const random = createRandom(seed * 97 + 13)
   const [buildingX, buildingZ] = style.building
   const plants: { object: THREE.Object3D; x: number; z: number; turn: number }[] = []
@@ -198,7 +208,7 @@ function scatterPlants(seed: number, style: IslandStyle, isDry: (x: number, z: n
     const isInFront = z > 0 && Math.abs(x) < 2.8
     const isInBuilding = Math.hypot(x - buildingX, z - buildingZ) < 2.1
     const isCrowded = plants.some((plant) => Math.hypot(x - plant.x, z - plant.z) < 1)
-    if (isInFront || isInBuilding || isCrowded || !isDry(x, z)) continue
+    if (isInFront || isInBuilding || isCrowded || !canPlant(x, z)) continue
     const kind = style.plants[Math.floor(random() * style.plants.length)]
     plants.push({ object: createPlant(kind, 0.75 + random() * 0.4), x, z, turn: random() * Math.PI * 2 })
   }

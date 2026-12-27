@@ -21,6 +21,7 @@ test('arsip menunjuk ke pameran atau aset budayanya di planet', () => {
   const arrival = findArrival('pacu-jalur', SEED_MAP_ASSETS)
   expect(arrival?.isAsset && SEED_MAP_ASSETS[arrival.index].name).toBe('Pacu Jalur')
   expect(findArrival('', SEED_MAP_ASSETS)).toBeNull()
+  for (const { slug } of SEED_ARCHIVES) expect(findArrival(slug, SEED_MAP_ASSETS), slug).not.toBeNull()
 })
 
 const islands = STATIONS.map(({ slug }) => stationDirection(slug))

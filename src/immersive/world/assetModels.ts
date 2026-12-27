@@ -19,12 +19,14 @@ import {
   createKolintang,
   createLembuswana,
   createMegalit,
+  createNgarot,
   createOndelOndel,
   createReog,
   createSasando,
   createSasi,
   createSiger,
   createTalawang,
+  createWedhatama,
 } from '@/immersive/world/assetCrafts'
 import {
   createBaileo,
@@ -77,6 +79,8 @@ const MODELS: Record<MapModel, (asset: PlacedAsset) => THREE.Group> = {
   megalit: createMegalit,
   sasi: createSasi,
   bisj: createBisj,
+  ngarot: createNgarot,
+  wedhatama: createWedhatama,
   papan: createBoard,
 }
 
