@@ -15,7 +15,7 @@ import {
   toDirection,
 } from '@/immersive/world/terrain'
 import { createWalker } from '@/immersive/world/walker'
-import type { PlacedAsset } from '@/lib/mapPlaces'
+import type { Arrival, PlacedAsset } from '@/lib/mapPlaces'
 
 const NEAR_DISTANCE = 4.2
 const NEAR_ASSET_DISTANCE = 3.3
@@ -29,6 +29,7 @@ export interface StageOptions {
   scriptFont: string
   prefersReducedMotion: boolean
   assets: readonly PlacedAsset[]
+  arrival: Arrival | null
   playNote: (frequency: number) => void
   onNear: (index: number | null) => void
   onNearAsset: (index: number | null) => void
@@ -79,8 +80,10 @@ export function createStage(container: HTMLElement, options: StageOptions): Stag
   const planet = createPlanet([...islands, ...assetPlaces].map(({ direction }) => direction))
   const player = createPlayer()
   const companion = createCompanion(obstacles)
-  const walker = createWalker(islands[0].standing, obstacles)
-  walker.face(islands[0].direction)
+  const { arrival } = options
+  const start = arrival ? (arrival.isAsset ? assetPlaces : islands)[arrival.index] : islands[0]
+  const walker = createWalker(start.standing, obstacles)
+  walker.face(start.direction)
 
   const sun = new THREE.DirectionalLight('#fff3dc', 2.6)
   sun.castShadow = true

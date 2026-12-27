@@ -12,6 +12,8 @@ import { findVerifiedArchive } from '@/lib/archives'
 import { CATEGORY_CLASS } from '@/lib/category'
 import { getDatabase } from '@/lib/db'
 import { imageUrl } from '@/lib/images'
+import { listMapAssets } from '@/lib/mapAssets'
+import { findArrival } from '@/lib/mapPlaces'
 import { findNarration } from '@/lib/narration'
 import { getText, loadSiteContent } from '@/lib/siteContent'
 
@@ -32,7 +34,9 @@ export default async function ArchivePage({ params }: PageProps) {
   const t = await getText()
   const archive = await loadArchive((await params).slug)
   if (!archive) notFound()
-  const photo = imageUrl((await loadSiteContent()).images, `arsip/${archive.id}`)
+  const [{ images }, assets] = await Promise.all([loadSiteContent(), listMapAssets(await getDatabase())])
+  const photo = imageUrl(images, `arsip/${archive.id}`)
+  const isOnPlanet = findArrival(archive.slug, assets) !== null
 
   return (
     <article className={CATEGORY_CLASS[archive.category]}>
@@ -44,6 +48,13 @@ export default async function ArchivePage({ params }: PageProps) {
           <h1>{archive.title}</h1>
           <p>{archive.summary}</p>
           <VerifiedBadge />
+          {isOnPlanet && (
+            <div className="actions">
+              <Link className="button button-light" href={`/jelajah?tuju=${archive.slug}`}>
+                {t('arsip.jelajah')}
+              </Link>
+            </div>
+          )}
         </div>
         {archive.script && (
           <p className="archive-script" aria-hidden="true">

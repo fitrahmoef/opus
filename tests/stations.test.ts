@@ -1,5 +1,6 @@
 import { Vector3 } from 'three'
 import { expect, test } from 'vitest'
+import { SEED_MAP_ASSETS } from '@/data/mapAssets'
 import { SEED_ARCHIVES } from '@/data/seed'
 import { STATIONS, stepStation, type StationSlug } from '@/immersive/stations'
 import {
@@ -13,6 +14,14 @@ import {
   tangentToward,
 } from '@/immersive/world/terrain'
 import { createWalker } from '@/immersive/world/walker'
+import { findArrival } from '@/lib/mapPlaces'
+
+test('arsip menunjuk ke pameran atau aset budayanya di planet', () => {
+  expect(findArrival('angklung', SEED_MAP_ASSETS)).toEqual({ index: 0, isAsset: false })
+  const arrival = findArrival('pacu-jalur', SEED_MAP_ASSETS)
+  expect(arrival?.isAsset && SEED_MAP_ASSETS[arrival.index].name).toBe('Pacu Jalur')
+  expect(findArrival('', SEED_MAP_ASSETS)).toBeNull()
+})
 
 const islands = STATIONS.map(({ slug }) => stationDirection(slug))
 

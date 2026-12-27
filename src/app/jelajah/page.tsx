@@ -3,6 +3,7 @@ import { ExplorationLoader } from '@/components/immersive/ExplorationLoader'
 import { STATIONS } from '@/immersive/stations'
 import { imageUrl } from '@/lib/images'
 import { listMapAssets } from '@/lib/mapAssets'
+import { findArrival } from '@/lib/mapPlaces'
 import { loadSiteContent } from '@/lib/siteContent'
 import { listArchives } from '@/lib/archives'
 import { getDatabase } from '@/lib/db'
@@ -14,7 +15,12 @@ export const metadata: Metadata = {
   description: 'Berjalan dan berlayar dari Sumatra sampai Papua, sentuh pamerannya, dan kumpulkan bilah lontar.',
 }
 
-export default async function ExplorationPage() {
+interface PageProps {
+  searchParams: Promise<{ tuju?: string | string[] }>
+}
+
+export default async function ExplorationPage({ searchParams }: PageProps) {
+  const target = String((await searchParams).tuju ?? '')
   const db = await getDatabase()
   const [archives, assets, { images }] = await Promise.all([
     listArchives(db, 'verified'),
@@ -37,5 +43,12 @@ export default async function ExplorationPage() {
         return [slug, { title, region, summary, language, speechLang, contentLocal, files }]
       }),
   )
-  return <ExplorationLoader texts={texts} assets={placedAssets} />
+  return (
+    <ExplorationLoader
+      key={target}
+      texts={texts}
+      assets={placedAssets}
+      arrival={findArrival(target, placedAssets)}
+    />
+  )
 }

@@ -44,6 +44,19 @@ export const MAP_MODELS = {
 } as const
 export type MapModel = keyof typeof MAP_MODELS
 
+// Tempat di planet yang bisa langsung didatangi dari halaman arsip.
+export interface Arrival {
+  index: number
+  isAsset: boolean
+}
+
+export function findArrival(slug: string, assets: readonly Pick<MapAsset, 'archiveSlug'>[]): Arrival | null {
+  const station = STATIONS.findIndex((item) => item.slug === slug)
+  if (station !== -1) return { index: station, isAsset: false }
+  const asset = assets.findIndex(({ archiveSlug }) => archiveSlug === slug)
+  return asset === -1 ? null : { index: asset, isAsset: true }
+}
+
 export interface MapAsset {
   id: string
   name: string

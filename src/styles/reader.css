@@ -16,7 +16,8 @@
   margin-bottom: 1rem;
 }
 
-.archive-heading .verified {
+.archive-heading .verified,
+.archive-heading .actions {
   margin-top: 1.25rem;
 }
 

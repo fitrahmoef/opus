@@ -10,7 +10,7 @@ import { useStoredSlugs } from '@/components/useStoredSlugs'
 import { createSoundscape, type Soundscape } from '@/immersive/soundscape'
 import { createStage, type Stage } from '@/immersive/stage'
 import { STATIONS, stepStation, type StationSlug } from '@/immersive/stations'
-import type { PlacedAsset } from '@/lib/mapPlaces'
+import type { Arrival, PlacedAsset } from '@/lib/mapPlaces'
 import type { Archive } from '@/lib/types'
 
 export type StationText = Pick<Archive, 'title' | 'region' | 'summary' | 'language' | 'speechLang' | 'contentLocal'> & {
@@ -22,12 +22,14 @@ const TOUR_ACTION_MS = 2500
 const TOUR_LEAVE_MS = 9000
 const SCRIPT_SAMPLE = 'ꦲꦤꦕꦫꦏ'
 
-interface ExplorationProps {
+export interface ExplorationProps {
   texts: StationTexts
   assets: PlacedAsset[]
+  // Terisi bila pengunjung datang dari halaman arsip.
+  arrival: Arrival | null
 }
 
-export function Exploration({ texts, assets }: ExplorationProps) {
+export function Exploration({ texts, assets, arrival }: ExplorationProps) {
   const t = useText()
   const containerRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<Stage | null>(null)
@@ -61,6 +63,14 @@ export function Exploration({ texts, assets }: ExplorationProps) {
     const container = containerRef.current
     if (!container) return
     let isCancelled = false
+    const soundStart = new AbortController()
+
+    // Peramban hanya mengizinkan suara setelah pengunjung menekan sesuatu di situs ini.
+    function startSound() {
+      soundStart.abort()
+      soundRef.current ??= createSoundscape()
+      soundRef.current.setEnabled(true)
+    }
 
     async function prepare(host: HTMLElement) {
       const styles = getComputedStyle(document.documentElement)
@@ -79,10 +89,20 @@ export function Exploration({ texts, assets }: ExplorationProps) {
           },
           onNearAsset: setNearAsset,
           assets,
+          arrival,
           onInteract: collect,
           onTakeover: () => setTourStop(null),
         })
         setStatus('ready')
+        if (!arrival) return
+        stageRef.current.enter()
+        setHasEntered(true)
+        if (navigator.userActivation?.hasBeenActive) startSound()
+        else {
+          const listening = { capture: true, signal: soundStart.signal }
+          window.addEventListener('click', startSound, listening)
+          window.addEventListener('keydown', startSound, listening)
+        }
       } catch (error) {
         console.error('Adegan 3D gagal dibuat:', error)
         setStatus('unsupported')
@@ -92,12 +112,13 @@ export function Exploration({ texts, assets }: ExplorationProps) {
 
     return () => {
       isCancelled = true
+      soundStart.abort()
       stageRef.current?.dispose()
       stageRef.current = null
       soundRef.current?.dispose()
       soundRef.current = null
     }
-  }, [collect, assets])
+  }, [collect, assets, arrival])
 
   useEffect(() => {
     if (tourStop !== null) stageRef.current?.travelTo(tourStop)

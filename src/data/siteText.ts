@@ -73,6 +73,7 @@ const TEXTS = {
   'beranda.ikutiKuis': ['Tombol kuis', 'Ikuti kuis'],
   'arsip.kembali': ['Tautan kembali', 'Kembali ke koleksi'],
   'arsip.kuis': ['Tombol kuis', 'Ikuti kuis'],
+  'arsip.jelajah': ['Tombol ke planet', 'Lihat di planet 3D'],
   'arsip.modeDaerah': ['Pilihan bahasa daerah', 'Bahasa {bahasa}'],
   'arsip.modeIndonesia': ['Pilihan bahasa Indonesia', 'Bahasa Indonesia'],
   'arsip.modeBerdampingan': ['Pilihan berdampingan', 'Berdampingan'],
