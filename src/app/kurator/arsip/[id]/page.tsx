@@ -97,7 +97,7 @@ function listGroups(archive: Archive | null, photo: string | null): FormGroup[] 
     },
     {
       title: 'Isi',
-      hint: 'Suara bawaan hanya diputar selama teksnya belum diubah. Setelah diubah, teks dibacakan suara peramban.',
+      hint: 'Suara bawaan hanya diputar selama teksnya belum diubah. Setelah diubah, teks dibacakan suara browser.',
       fields: [
         { name: 'script', label: 'Aksara daerah (boleh kosong)', value: archive?.script },
         {
