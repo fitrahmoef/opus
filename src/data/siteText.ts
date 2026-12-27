@@ -110,7 +110,7 @@ const TEXTS = {
   'kuis.adaSalah': ['Saat ada yang salah', 'Cek lagi jawaban di bawah, lalu coba sekali lagi.'],
   'kuis.jawabanmu': ['Jawaban pengunjung', 'Jawabanmu: {jawaban}'],
   'kuis.jawabanBenar': ['Jawaban benar', 'Jawaban benar: {jawaban}'],
-  'kuis.simpanTamu': ['Ajakan daftar setelah kuis', 'Hasil ini tersimpan di browser ini saja. Kalau mau, buat akun supaya bisa dilihat dari HP atau laptop lain.'],
+  'kuis.simpanTamu': ['Ajakan daftar setelah kuis', 'Tanpa akun, nilai ini tidak bisa dilihat lagi nanti. Kalau mau menyimpannya, buat akun.'],
   'kuis.tersimpan': ['Nilai terbaik di akun', 'Nilai terbaikmu di akun: {benar} dari {jumlah} benar.'],
   'kuis.ulangi': ['Tombol ulangi', 'Ulangi kuis'],
   'kuis.bacaArsip': ['Tombol baca arsip', 'Baca arsip'],
