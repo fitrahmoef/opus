@@ -94,13 +94,13 @@ Siapa pun bisa mengirim teks dan merekam suara langsung dari peramban, lalu mema
 
 ### Situs diurus dari panel kurator
 
-Setelah masuk dengan nama pengguna dan kata sandi, kurator bisa menambah, mengubah, dan menghapus arsip serta buku, mengganti tulisan, warna, logo, dan motif, juga menaruh aset budaya baru di planet. Ada 38 bentuk 3D, dari rumah gadang sampai perahu pinisi, dan papan bergambar untuk aset yang bentuknya belum tersedia.
+Setelah masuk dengan nama pengguna dan kata sandi, kurator bisa menambah, mengubah, dan menghapus arsip serta buku, mengganti tulisan, warna, logo, dan motif, juga menaruh aset budaya baru di planet. Ada 40 bentuk 3D, dari rumah gadang sampai perahu pinisi, dan papan bergambar untuk aset yang bentuknya belum tersedia.
 
 <img src="docs/gambar/kontribusi.jpg" alt="Formulir kontribusi" width="100%">
 
 ### Nyaman di ponsel
 
-<img src="docs/gambar/ponsel.jpg" alt="Katalog, rak perpustakaan, dan planet di layar ponsel" width="100%">
+<img src="docs/gambar/ponsel.jpg" alt="Katalog, perpustakaan, planet, dan Tanya Harimau di layar ponsel" width="100%">
 
 ### Daftar halaman
 
